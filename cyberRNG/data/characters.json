@@ -1,0 +1,44 @@
+{
+  "names": [
+    "Kenji Sato", "Nadia Rahman", "Tessa Vance", "Darius Lin", "Aina Rosli",
+    "Mateo Cruz", "Hana Mori", "Viktor Novak", "Zara Malik", "Liam Park",
+    "Sora Takahashi", "Amira Aziz", "Roman Keller", "Chloe Wong", "Idris Hakim",
+    "Elena Reyes", "Ren Watanabe", "Priya Nair", "Kai Bennett", "Farah Zainal",
+    "Juno Hayes", "Arif Hidayat", "Mina Chen", "Dante Moreau", "Yuna Kim",
+    "Aidan Lim", "Laila Mansor", "Nico Santos", "Rina Kato", "Tariq Nizam"
+  ],
+  "codenames": [
+    "Cipher", "Vex", "Static", "Zero-Pulse", "Neon-Kestrel", "Ghostline",
+    "Sable", "Vector", "Nyx", "Glitch-9", "Echo", "Mirage", "Kuro",
+    "Cobalt", "Prism", "Relay", "Drift", "Flux", "Spectre", "Circuit",
+    "Volt", "Aether", "Null-Key", "Quasar", "Vanta", "Pulse", "Rift", "Onyx"
+  ],
+  "genders": ["Male", "Female", "Non-Binary", "Androgynous", "Fluid"],
+  "origins": [
+    "Malaysia", "Japan", "South Korea", "Singapore", "United Kingdom",
+    "Brazil", "Germany", "Canada", "Philippines", "Indonesia",
+    "Australia", "Sweden", "Morocco", "Mexico", "Thailand"
+  ],
+  "occupations": [
+    "Freelance Net-Courier", "Corporate Security Consultant", "Neon-District Technician",
+    "Street-Level Med-Tech", "Synthetic Ethics Auditor", "Drone Logistics Pilot",
+    "Archive Restoration Specialist", "Underground Sound Designer", "Night-Shift Transit Ops",
+    "Black-Market Hardware Appraiser", "Holo-Ad Art Director", "Independent Scout",
+    "Cyber-Kinetics Coach", "Sub-Grid Cartographer", "Private Missing-Persons Tracer"
+  ],
+  "personalities": [
+    "Pragmatic and calm under flashing neon",
+    "Witty, restless, and fiercely loyal to a small circle",
+    "Quietly observant with dry midnight humor",
+    "Charismatic negotiator who reads rooms instantly",
+    "Driven perfectionist living on synth-coffee",
+    "Rebellious optimist defending overlooked districts",
+    "Stoic minimalist who speaks only when it matters",
+    "Curious tinkerer fascinated by obsolete analog tech"
+  ],
+  "archetypes": [
+    "The Neon Ronin", "The Quiet Fixer", "The Disillusioned Insider",
+    "The Street Virtuoso", "The Reluctant Hero", "The Shadow Archivist",
+    "The Chrome Nomad", "The Signal Seeker"
+  ]
+}

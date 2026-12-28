@@ -1,0 +1,60 @@
+{
+  "bySpecialization": {
+    "Cybernetic Specialist": [
+      { "name": "Overclocked Reflex", "category": "Augment", "rarity": "Rare", "description": "Briefly boosts reaction speed by syncing internal motion dampeners." },
+      { "name": "Chrome Calibration", "category": "Utility", "rarity": "Common", "description": "Tunes mismatched prosthetics on the fly to restore peak balance." },
+      { "name": "EMP Shrug", "category": "Defense", "rarity": "Epic", "description": "Shielded cabling keeps core augments steady through static bursts." }
+    ],
+    "Digital Analyst": [
+      { "name": "Pattern Whisper", "category": "Insight", "rarity": "Uncommon", "description": "Spots subtle contradictions hidden inside sprawling public archives." },
+      { "name": "Ghost Audit", "category": "Utility", "rarity": "Rare", "description": "Reads metadata trails to reconstruct where a missing package went." },
+      { "name": "Signal Clarifier", "category": "Support", "rarity": "Common", "description": "Filters city-wide static to recover clear voice recordings." }
+    ],
+    "Street Enforcer": [
+      { "name": "Iron Stance", "category": "Defense", "rarity": "Uncommon", "description": "Braces through heavy crowds and sudden impacts without yielding ground." },
+      { "name": "Crowd Read", "category": "Awareness", "rarity": "Common", "description": "Senses rising tension in neon alleys moments before trouble erupts." },
+      { "name": "Kinetic Guard", "category": "Defense", "rarity": "Epic", "description": "Activates wrist stabilizers to deflect incoming debris cleanly." }
+    ],
+    "Corporate Agent": [
+      { "name": "Velvet Leverage", "category": "Social", "rarity": "Rare", "description": "Turns awkward boardroom silences into favorable contract terms." },
+      { "name": "Clean Clearance", "category": "Utility", "rarity": "Uncommon", "description": "Knows the exact badge etiquette to walk calmly through busy lobbies." },
+      { "name": "Crisis Poise", "category": "Mental", "rarity": "Epic", "description": "Maintains flawless composure while negotiating high-stakes deals." }
+    ],
+    "Tech Engineer": [
+      { "name": "Jury-Rig Spark", "category": "Craft", "rarity": "Common", "description": "Restores stalled drones or transit locks with whatever scrap is handy." },
+      { "name": "Micro-Drone Relay", "category": "Utility", "rarity": "Rare", "description": "Deploys a palm-sized scout drone to map rooftop ventilation routes." },
+      { "name": "Harmonic Tuning", "category": "Support", "rarity": "Uncommon", "description": "Boosts battery efficiency across an entire squad's field gear." }
+    ],
+    "Information Broker": [
+      { "name": "Six Degrees", "category": "Social", "rarity": "Rare", "description": "Always knows a noodle-stall regular who heard the rumor first." },
+      { "name": "Cipher Etiquette", "category": "Insight", "rarity": "Uncommon", "description": "Reads coded neon sign patterns used by nocturnal market circles." },
+      { "name": "Debt Ledger", "category": "Social", "rarity": "Legendary", "description": "Cashes in a forgotten favor to unlock impossible meetings overnight." }
+    ],
+    "Nomad": [
+      { "name": "Dustline Instinct", "category": "Navigation", "rarity": "Common", "description": "Reads shifting highway winds and storm fronts miles ahead." },
+      { "name": "Convoy Heartbeat", "category": "Craft", "rarity": "Uncommon", "description": "Diagnoses sputtering hover-engines purely by vibration and sound." },
+      { "name": "Off-Grid Haven", "category": "Survival", "rarity": "Rare", "description": "Sets up a shielded camp relay invisible to casual sky scanners." }
+    ],
+    "Synthetic Intelligence Researcher": [
+      { "name": "Empathy Bridge", "category": "Insight", "rarity": "Rare", "description": "Interprets emotional drift in aging companion AIs with patience." },
+      { "name": "Logic Mirror", "category": "Mental", "rarity": "Uncommon", "description": "Predicts how automated city systems will reroute under stress." },
+      { "name": "Awakening Protocol", "category": "Arcane-Tech", "rarity": "Mythic", "description": "Unlocks dormant creative subroutines inside forgotten archival sprites." }
+    ],
+    "Urban Explorer": [
+      { "name": "Rooftop Flow", "category": "Mobility", "rarity": "Uncommon", "description": "Reads rain-slick pipes and fire escapes like a natural highway." },
+      { "name": "Sub-Level Sense", "category": "Awareness", "rarity": "Common", "description": "Never loses orientation inside labyrinthine maintenance tunnels." },
+      { "name": "Echo Step", "category": "Stealth", "rarity": "Rare", "description": "Times footsteps to city train rumbles for near-silent traversal." }
+    ],
+    "Combat Athlete": [
+      { "name": "Flow State", "category": "Agility", "rarity": "Rare", "description": "Enters rhythmic focus that chains evasive dashes smoothly." },
+      { "name": "Adrenaline Pace", "category": "Stamina", "rarity": "Uncommon", "description": "Recovers wind far quicker after intense rooftop sprints." },
+      { "name": "Showstopper", "category": "Morale", "rarity": "Epic", "description": "Dazzling acrobatics rally spectators and unsettle rivals alike." }
+    ]
+  },
+  "general": [
+    { "name": "Neon Intuition", "category": "Awareness", "rarity": "Common", "description": "Spots subtle shifts in streetlamp rhythm and crowd mood." },
+    { "name": "Backup Stash", "category": "Survival", "rarity": "Uncommon", "description": "Always keeps spare power cells and transit tokens hidden nearby." },
+    { "name": "Midnight Focus", "category": "Mental", "rarity": "Rare", "description": "Performs sharpest when the rest of the skyline finally sleeps." },
+    { "name": "Lucky Static", "category": "Fortune", "rarity": "Epic", "description": "Conveniently timed signal hiccups happen right when needed most." }
+  ]
+}

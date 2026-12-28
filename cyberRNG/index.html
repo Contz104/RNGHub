@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER RNG — Cyberpunk Identity Terminal | RNGHub</title>
+  <meta name="description" content="CYBER RNG by Starless Studio (CONTZ104). Generate fictional cyberpunk identities, factions, cybernetic tech, specializations, abilities, and stats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="assets/cyber-emblem.svg" alt="Cyber RNG emblem" width="40" height="40" class="pixel-img brand-emblem" />
+        <div>
+          <div class="brand-title">CYBER <span class="cyan">RNG</span></div>
+          <div class="brand-sub">Futuristic Identity Database Terminal</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Hero -->
+    <section class="term-card hero-card">
+      <p class="eyebrow">STARLESS STUDIO // NEURAL ARCHIVE</p>
+      <h1 class="hero-title">BOOT NEW <span class="cyan">IDENTITY</span></h1>
+      <p class="hero-desc">
+        Generate fictional cyberpunk citizens, operatives, factions, cybernetic companions, specializations, narrative abilities, and weighted stats from a local database terminal.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">GENERATE IDENTITY</button>
+    </section>
+
+    <!-- Mode Controls -->
+    <section class="term-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">QUERY PARAMETERS</p>
+          <h2 class="section-title">TERMINAL CONTROLS</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="faction">Faction Focused</option>
+            <option value="specialization">Specialization Focused</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="factionTypeWrap">
+          <label for="factionTypeSelect">Faction Type</label>
+          <select id="factionTypeSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="specWrap">
+          <label for="specSelect">Specialization</label>
+          <select id="specSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">RUN GENERATOR</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">RESET FILTERS</button>
+      </div>
+    </section>
+
+    <section class="term-card empty-card" id="emptyState">
+      <p>No active dossier loaded. Press <strong>GENERATE IDENTITY</strong> to query the archive.</p>
+    </section>
+
+    <!-- Result Terminal -->
+    <section class="term-card result-card hidden" id="resultSection" aria-label="Cyberpunk Character Profile">
+      <div class="result-header">
+        <div>
+          <div class="result-id"><span id="resId">CYBR-0000</span> · <span id="resModeTag" class="gold">FULL RANDOM</span></div>
+          <h2 class="char-name" id="resName">Character Name</h2>
+          <div class="char-code cyan" id="resCodename">"CODENAME"</div>
+        </div>
+        <span class="rarity-badge" id="resRarity">COMMON</span>
+      </div>
+
+      <div class="dossier-grid">
+        <!-- 1. Identity -->
+        <div class="panel">
+          <h3 class="panel-title">01 // IDENTITY</h3>
+          <div class="kv-grid">
+            <div class="kv"><span class="k">GENDER</span><span class="v" id="resGender">--</span></div>
+            <div class="kv"><span class="k">AGE</span><span class="v" id="resAge">--</span></div>
+            <div class="kv"><span class="k">ORIGIN</span><span class="v" id="resOrigin">--</span></div>
+            <div class="kv"><span class="k">ARCHETYPE</span><span class="v gold" id="resArchetype">--</span></div>
+            <div class="kv kv-span"><span class="k">OCCUPATION</span><span class="v" id="resOccupation">--</span></div>
+            <div class="kv kv-span"><span class="k">PERSONALITY</span><span class="v" id="resPersonality">--</span></div>
+          </div>
+        </div>
+
+        <!-- 2. Background & Reputation -->
+        <div class="panel">
+          <h3 class="panel-title">02 // BACKGROUND &amp; STATUS</h3>
+          <div class="kv-grid">
+            <div class="kv"><span class="k">CITY</span><span class="v cyan" id="resCity">--</span></div>
+            <div class="kv"><span class="k">DISTRICT</span><span class="v" id="resDistrict">--</span></div>
+            <div class="kv"><span class="k">SOCIAL CLASS</span><span class="v" id="resSocial">--</span></div>
+            <div class="kv"><span class="k">WANTED STATUS</span><span class="v gold" id="resWanted">--</span></div>
+            <div class="kv kv-span"><span class="k">REPUTATION</span><span class="v" id="resRep">--</span></div>
+            <div class="kv kv-span"><span class="k">HISTORY</span><span class="v" id="resHistory">--</span></div>
+            <div class="kv kv-span"><span class="k">MOTIVATION</span><span class="v" id="resMotivation">--</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Faction -->
+        <div class="panel">
+          <h3 class="panel-title">03 // FACTION</h3>
+          <div class="kv-grid">
+            <div class="kv"><span class="k">FACTION</span><span class="v gold" id="resFacName">--</span></div>
+            <div class="kv"><span class="k">TYPE</span><span class="v" id="resFacType">--</span></div>
+            <div class="kv kv-span"><span class="k">RELATIONSHIP</span><span class="v cyan" id="resFacRel">--</span></div>
+            <div class="kv kv-span"><span class="k">REPUTATION</span><span class="v" id="resFacRep">--</span></div>
+            <div class="kv kv-span"><span class="k">BACKGROUND</span><span class="v" id="resFacBg">--</span></div>
+          </div>
+        </div>
+
+        <!-- 4. Specialization & Attributes -->
+        <div class="panel">
+          <h3 class="panel-title">04 // SPECIALIZATION &amp; STATS</h3>
+          <div class="spec-head">
+            <div class="spec-name cyan" id="resSpecName">--</div>
+            <p class="spec-desc" id="resSpecDesc"></p>
+          </div>
+          <div class="stats-grid" id="resStatsGrid"></div>
+          <div class="stat-avg" id="resStatAvg">AVG -- / 100</div>
+        </div>
+
+        <!-- 5. Cybernetic Technology -->
+        <div class="panel panel-span">
+          <h3 class="panel-title">05 // CYBERNETIC TECHNOLOGY</h3>
+          <div class="kv-grid kv-3">
+            <div class="kv"><span class="k">ENHANCEMENT</span><span class="v" id="resTechEnh">--</span></div>
+            <div class="kv"><span class="k">AI COMPANION</span><span class="v cyan" id="resTechAi">--</span></div>
+            <div class="kv"><span class="k">NEURAL INTERFACE</span><span class="v" id="resTechNeural">--</span></div>
+            <div class="kv"><span class="k">VISUAL AUG</span><span class="v" id="resTechVisual">--</span></div>
+            <div class="kv"><span class="k">MECHANICAL LIMBS</span><span class="v" id="resTechLimb">--</span></div>
+            <div class="kv"><span class="k">EQUIPMENT</span><span class="v" id="resTechEquip">--</span></div>
+            <div class="kv kv-span-3"><span class="k">SIGNATURE TECH</span><span class="v gold" id="resTechSig">--</span></div>
+          </div>
+        </div>
+
+        <!-- 6. Abilities -->
+        <div class="panel panel-span">
+          <h3 class="panel-title">06 // FICTIONAL ABILITIES</h3>
+          <div class="ability-grid" id="resAbilities"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveCharBtn">SAVE CHARACTER</button>
+        <button type="button" class="btn btn-secondary" id="copyProfileBtn">COPY PROFILE</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <!-- Saved & History -->
+    <section class="term-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">LOCAL STORAGE</p>
+          <h2 class="section-title">ARCHIVE LOG</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>CYBER RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

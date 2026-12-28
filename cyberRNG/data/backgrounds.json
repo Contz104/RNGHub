@@ -1,0 +1,56 @@
+{
+  "cities": [
+    "Neo-Kuala", "Kowloon-9", "Aether Tokyo", "Veridian Harbor",
+    "Solis Dock", "Obsidian Bay", "Helios Spire", "Cinderport",
+    "Valkyr Metro", "Shinjuku Arc", "Lumen Peninsula", "Starless Ward"
+  ],
+  "districts": [
+    "Old Neon Market (Level 2)",
+    "Rain-Slick Transit Deck",
+    "Glass Tower Upper Ring",
+    "Abandoned Maglev Sub-City",
+    "Floating Dockside Bazaar",
+    "Bioluminescent Canal Quarter",
+    "Midnight Arcade Row",
+    "Solar Relay Rooftops"
+  ],
+  "socialClasses": [
+    "Skyline Executive",
+    "Licensed Tech Artisan",
+    "Independent Freelancer",
+    "Mid-Tier Civic Resident",
+    "Under-Grid Survivor",
+    "Nomad Outsider"
+  ],
+  "histories": [
+    "Grew up repairing flickering street holo-signs before catching the eye of a quiet neighborhood fixer.",
+    "Left a rigid corporate internship after discovering an archived pre-blackout music library worth protecting.",
+    "Built a reputation running midnight deliveries across flooded transit decks when every drone stayed grounded.",
+    "Survived an automated power-grid outage by wiring an entire apartment block to a homemade solar relay.",
+    "Traded a glittering upper-ring apartment for freedom, analog cassettes, and honest street-level friendships.",
+    "Inherited a dusty workshop packed with half-finished prototypes and a cryptic notebook signed by a stranger."
+  ],
+  "motivations": [
+    "Pay off a family augment contract and finally buy back full independence.",
+    "Track down a vanished childhood friend last seen near the old harbor relays.",
+    "Preserve authentic analog art and music before algorithms flatten everything.",
+    "Earn enough reputation to open a safe, debt-free clinic in the lower wards.",
+    "Uncover the truth behind a missing three-year gap in the city's public archives.",
+    "See the open horizon beyond the megacity walls at least once."
+  ],
+  "reputations": [
+    "Quietly respected — always delivers without asking extra questions.",
+    "Cult legend in underground transit forums and late-night ramen stalls.",
+    "Viewed with polite caution by corporate compliance officers.",
+    "Known as the friend you call when the power cuts out at 3 AM.",
+    "Rising wildcard drawing curious offers from rival factions."
+  ],
+  "wantedStatuses": [
+    "Clean Record (No Active Notices)",
+    "Minor Curfew Flag (Low Priority)",
+    "Person of Interest (Archival Inquiry)",
+    "Unlicensed Relay Fine (Unpaid)",
+    "Corporate Watchlist (Non-Violent)",
+    "Alias Unverified (Pending Scan)"
+  ]
+}

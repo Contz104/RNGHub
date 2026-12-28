@@ -1,0 +1,54 @@
+{
+  "specializations": [
+    {
+      "name": "Cybernetic Specialist",
+      "description": "Master of high-grade personal augmentations and precision bio-hardware.",
+      "statBias": { "intelligence": 10, "agility": 14, "strength": 14, "technical": 24, "charisma": 6, "awareness": 12, "luck": 8 }
+    },
+    {
+      "name": "Digital Analyst",
+      "description": "Sharp-eyed reader of archival records, signal trails, and civic datasets.",
+      "statBias": { "intelligence": 26, "agility": 6, "strength": 4, "technical": 22, "charisma": 8, "awareness": 18, "luck": 10 }
+    },
+    {
+      "name": "Street Enforcer",
+      "description": "Reliable protector keeping volatile neon wards calm and balanced.",
+      "statBias": { "intelligence": 6, "agility": 14, "strength": 26, "technical": 6, "charisma": 10, "awareness": 18, "luck": 8 }
+    },
+    {
+      "name": "Corporate Agent",
+      "description": "Composed operative navigating glass towers, contracts, and executive favors.",
+      "statBias": { "intelligence": 18, "agility": 10, "strength": 8, "technical": 12, "charisma": 26, "awareness": 14, "luck": 10 }
+    },
+    {
+      "name": "Tech Engineer",
+      "description": "Hands-on builder turning salvaged circuits into gleaming field tools.",
+      "statBias": { "intelligence": 20, "agility": 8, "strength": 12, "technical": 28, "charisma": 6, "awareness": 12, "luck": 8 }
+    },
+    {
+      "name": "Information Broker",
+      "description": "Connected whisper-trader linking distant factions through quiet favors.",
+      "statBias": { "intelligence": 18, "agility": 10, "strength": 4, "technical": 12, "charisma": 28, "awareness": 20, "luck": 14 }
+    },
+    {
+      "name": "Nomad",
+      "description": "Self-reliant traveler bridging isolated outposts beyond the city walls.",
+      "statBias": { "intelligence": 10, "agility": 18, "strength": 16, "technical": 16, "charisma": 10, "awareness": 20, "luck": 12 }
+    },
+    {
+      "name": "Synthetic Intelligence Researcher",
+      "description": "Thoughtful theorist studying empathy, memory, and ethics in smart machines.",
+      "statBias": { "intelligence": 28, "agility": 6, "strength": 4, "technical": 24, "charisma": 12, "awareness": 14, "luck": 8 }
+    },
+    {
+      "name": "Urban Explorer",
+      "description": "Agile cartographer mapping forgotten subways, rooftops, and dead-drop zones.",
+      "statBias": { "intelligence": 12, "agility": 26, "strength": 10, "technical": 12, "charisma": 8, "awareness": 24, "luck": 12 }
+    },
+    {
+      "name": "Combat Athlete",
+      "description": "Acrobatic arena contender famed for speed, discipline, and crowd flair.",
+      "statBias": { "intelligence": 6, "agility": 28, "strength": 22, "technical": 6, "charisma": 16, "awareness": 14, "luck": 10 }
+    }
+  ]
+}

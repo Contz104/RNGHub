@@ -1,0 +1,92 @@
+{
+  "factionTypes": [
+    "Megacorporation",
+    "Underground Syndicate",
+    "Cybernetic Resistance",
+    "Mercenary Organization",
+    "Information Guild",
+    "Street Gang",
+    "Independent Network",
+    "Government Division",
+    "Black Market Organization",
+    "Nomad Collective"
+  ],
+  "factions": [
+    {
+      "name": "Kurogane Dynamics",
+      "type": "Megacorporation",
+      "reputation": "Towering corporate titan controlling transit grids and consumer optics.",
+      "background": "Built from a mid-century robotics merger, now owning half the skyline's lit billboards."
+    },
+    {
+      "name": "Aegis Bio-Systems",
+      "type": "Megacorporation",
+      "reputation": "Polished biotech giant known for luxury neural sleeves and strict NDAs.",
+      "background": "Funds shining medical spires while quietly lobbying city councils for patent control."
+    },
+    {
+      "name": "Velvet Lotus Syndicate",
+      "type": "Underground Syndicate",
+      "reputation": "Discreet nocturnal broker network managing favors across dockside wards.",
+      "background": "Started as a cooperative of displaced dockworkers who kept old ledgers alive."
+    },
+    {
+      "name": "Iron Signal Collective",
+      "type": "Cybernetic Resistance",
+      "reputation": "Folk heroes to low-tier districts fighting unfair augment debt contracts.",
+      "background": "Operates mobile repair clinics inside decommissioned maglev depots."
+    },
+    {
+      "name": "Valkyrie Contract Group",
+      "type": "Mercenary Organization",
+      "reputation": "Disciplined escort specialists hired for high-stakes convoy protection.",
+      "background": "Strict internal code forbids unnecessary collateral damage during urban ops."
+    },
+    {
+      "name": "Glass Archive Guild",
+      "type": "Information Guild",
+      "reputation": "Neutral librarians safeguarding pre-blackout history and city blueprints.",
+      "background": "Charges in favors and rare vintage tapes rather than standard credits."
+    },
+    {
+      "name": "Chromatic Jackals",
+      "type": "Street Gang",
+      "reputation": "Flashy neon-bike couriers ruling rooftop shortcuts in Sector 4.",
+      "background": "More interested in street racing pride and turf murals than corporate feuds."
+    },
+    {
+      "name": "Null-Horizon Mesh",
+      "type": "Independent Network",
+      "reputation": "Decentralized hobbyists keeping unlicensed community comms online.",
+      "background": "Linked through solar relays tucked behind forgotten apartment water tanks."
+    },
+    {
+      "name": "Metro Compliance Bureau",
+      "type": "Government Division",
+      "reputation": "Overworked municipal regulators trying to enforce tech safety codes.",
+      "background": "Frequently caught in the crossfire between civic duty and corporate pressure."
+    },
+    {
+      "name": "Night Bazaar Exchange",
+      "type": "Black Market Organization",
+      "reputation": "Shifting flea-market bazaar dealing in rare parts and vintage vinyl.",
+      "background": "Changes warehouse locations every lunar cycle using coded neon signs."
+    },
+    {
+      "name": "Horizon Drift Convoy",
+      "type": "Nomad Collective",
+      "reputation": "Resourceful desert and coastal travelers maintaining out-of-city relays.",
+      "background": "Valued for honest mechanical skill and unforgettable campfire stories."
+    }
+  ],
+  "relationships": [
+    "Trusted Operative",
+    "Independent Contractor",
+    "Rising Prospect",
+    "Reluctant Ally",
+    "Former Member",
+    "Quiet Informant",
+    "Neutral Outsider",
+    "Key Liaison"
+  ]
+}

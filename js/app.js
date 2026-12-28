@@ -329,12 +329,21 @@
       weight: parseNum(els.userWeight.value),
       lifestyle: els.userLifestyle.value || "Balanced",
       reason: els.userReason ? els.userReason.value : "",
-      reasonNote: els.userReasonNote ? els.userReasonNote.value.trim() : "",
+      reasonNote: (els.userReason && els.userReason.value === "Other" && els.userReasonNote)
+        ? els.userReasonNote.value.trim()
+        : "",
       personalities: state.selectedPersonalities.slice(),
       interests: state.selectedInterests.slice(),
       hobbies: state.hobbies.slice(),
       updatedAt: new Date().toISOString(),
     };
+  }
+
+  function toggleReasonNoteVisibility() {
+    if (!els.userReason || !els.userReasonNote) return;
+    const isOther = els.userReason.value === "Other";
+    els.userReasonNote.classList.toggle("hidden", !isOther);
+    if (!isOther) els.userReasonNote.value = "";
   }
 
   function populateForm(profile) {
@@ -347,6 +356,7 @@
       els.userLifestyle.value = "Balanced";
       if (els.userReason) els.userReason.value = "";
       if (els.userReasonNote) els.userReasonNote.value = "";
+      toggleReasonNoteVisibility();
       state.selectedPersonalities = [];
       state.selectedInterests = [];
       state.hobbies = [];
@@ -360,6 +370,7 @@
       els.userLifestyle.value = profile.lifestyle || "Balanced";
       if (els.userReason) els.userReason.value = profile.reason || "";
       if (els.userReasonNote) els.userReasonNote.value = profile.reasonNote || "";
+      toggleReasonNoteVisibility();
       state.selectedPersonalities = Array.isArray(profile.personalities) ? profile.personalities.slice() : [];
       state.selectedInterests = Array.isArray(profile.interests) ? profile.interests.slice() : [];
       state.hobbies = Array.isArray(profile.hobbies) ? profile.hobbies.slice() : [];
@@ -607,7 +618,9 @@
     els.resBackground.textContent = character.background || "";
     els.resBfReason.textContent = character.bfReason || "Wants someone warm and genuine to share everyday moments with.";
     const savedProfile = STORAGE.getProfile();
-    const myReason = savedProfile && (savedProfile.reasonNote || savedProfile.reason);
+    const myReason = savedProfile
+      ? (savedProfile.reason === "Other" ? savedProfile.reasonNote : savedProfile.reason)
+      : "";
     els.resUserReasonHint.textContent = myReason ? `Your reason: "${myReason}"` : "";
 
     // Interests
@@ -835,9 +848,14 @@
     });
 
     [els.userName, els.userAge, els.userOccupation, els.userHeight, els.userWeight, els.userLifestyle, els.userReason, els.userReasonNote].forEach((input) => {
+      if (!input) return;
       input.addEventListener("input", markProfileUnsaved);
       input.addEventListener("change", markProfileUnsaved);
     });
+
+    if (els.userReason) {
+      els.userReason.addEventListener("change", toggleReasonNoteVisibility);
+    }
 
     els.saveProfileOnlyBtn.addEventListener("click", () => {
       const profile = readProfileFromForm();

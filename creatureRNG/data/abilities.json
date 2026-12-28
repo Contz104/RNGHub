@@ -1,0 +1,22 @@
+{
+  "abilities": [
+    { "name": "Ember Breath", "category": "Elemental", "rarity": "Uncommon", "elements": ["Fire", "Cosmic"], "description": "Exhales a swirling arc of glowing sparks and scorching heat." },
+    { "name": "Tidal Surge", "category": "Elemental", "rarity": "Uncommon", "elements": ["Water", "Ice"], "description": "Calls forth a surging wave that sweeps obstacles aside cleanly." },
+    { "name": "Arc Discharge", "category": "Elemental", "rarity": "Rare", "elements": ["Lightning", "Metal"], "description": "Releases crackling golden lightning between nearby metallic points." },
+    { "name": "Frost Lattice", "category": "Elemental", "rarity": "Rare", "elements": ["Ice", "Water"], "description": "Crystallizes surrounding moisture into glittering barrier shards." },
+    { "name": "Void Ripple", "category": "Special", "rarity": "Mythic", "elements": ["Void", "Darkness", "Cosmic"], "description": "Bends nearby space for a heartbeat, silencing sound and light." },
+    { "name": "Verdant Bloom", "category": "Support", "rarity": "Uncommon", "elements": ["Nature", "Light"], "description": "Sprouts gentle soothing flora that calms startled creatures." },
+    { "name": "Umbral Veil", "category": "Defensive", "rarity": "Rare", "elements": ["Darkness", "Void"], "description": "Wraps its body in twilight mist to disappear from casual sight." },
+    { "name": "Crushing Sweep", "category": "Physical", "rarity": "Common", "elements": [], "description": "Delivers a heavy tail or limb swipe capable of cracking loose stone." },
+    { "name": "Aegis Shell", "category": "Defensive", "rarity": "Common", "elements": ["Earth", "Metal"], "description": "Tucks behind hardened plates to shrug off sudden impacts." },
+    { "name": "Starlight Pulse", "category": "Magical", "rarity": "Epic", "elements": ["Light", "Cosmic", "Arcane"], "description": "Emits a ringing chime of soft radiance that reveals hidden illusions." },
+    { "name": "Miasma Mist", "category": "Elemental", "rarity": "Uncommon", "elements": ["Poison", "Nature"], "description": "Releases a warning cloud of pungent spores to discourage intruders." },
+    { "name": "Crimson Mend", "category": "Support", "rarity": "Epic", "elements": ["Blood", "Light", "Nature"], "description": "Slowly knits shallow scratches using stored inner vitality." },
+    { "name": "Gale Dash", "category": "Physical", "rarity": "Common", "elements": ["Wind"], "description": "Propels itself cleanly across wide gaps on a sudden burst of air." },
+    { "name": "Runic Echo", "category": "Magical", "rarity": "Rare", "elements": ["Arcane", "Metal"], "description": "Repeats the last ambient spell pattern as a harmless shimmer." },
+    { "name": "Prism Shift", "category": "Transformation", "rarity": "Legendary", "elements": ["Cosmic", "Light", "Arcane"], "description": "Briefly shifts its silhouette into translucent crystalline glass." },
+    { "name": "Silent Glide", "category": "Passive", "rarity": "Common", "elements": [], "description": "Moves effortlessly with barely a rustle across rough terrain." },
+    { "name": "Ley-Line Sense", "category": "Passive", "rarity": "Rare", "elements": [], "description": "Feels distant magical currents and storms hours before arrival." },
+    { "name": "Astral Roar", "category": "Special", "rarity": "Divine", "elements": ["Cosmic", "Light", "Arcane"], "description": "Resonates like a distant choir, lighting the night sky in brief aurora ribbons." }
+  ]
+}

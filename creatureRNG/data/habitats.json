@@ -1,0 +1,22 @@
+{
+  "habitats": [
+    { "name": "Volcanic Peaks", "region": "Ashspine Ridge", "climate": "Volcanic Heat", "environment": "Basalt spires and warm lava-lit caverns", "population": "Rare" },
+    { "name": "Skyward Cliffs", "region": "Aerie Reach", "climate": "Windy Alpine", "environment": "Vertical limestone pillars rising through low clouds", "population": "Uncommon" },
+    { "name": "Ancient Ruins", "region": "Fallen Spire Basin", "climate": "Temperate Mist", "environment": "Overgrown marble arches and sunken courtyards", "population": "Rare" },
+    { "name": "Starlit Forests", "region": "Silverpine Wilds", "climate": "Cool Temperate", "environment": "Bioluminescent canopy glades and mossy streams", "population": "Common" },
+    { "name": "Endless Plains", "region": "Golden Steppe", "climate": "Continental Breeze", "environment": "Wide windswept grasslands beneath huge skies", "population": "Common" },
+    { "name": "Frozen Tundra", "region": "Pale Aurora North", "climate": "Arctic", "environment": "Glacial ridges and sparkling snowfields", "population": "Uncommon" },
+    { "name": "Twilight Marsh", "region": "Whisperfen", "climate": "Humid Monsoon", "environment": "Lantern-lit reeds and winding mirror waterways", "population": "Uncommon" },
+    { "name": "Underground Caverns", "region": "Deepvault Hollows", "climate": "Cool Subterranean", "environment": "Glowing mineral vaults and echoing stone bridges", "population": "Rare" },
+    { "name": "Floating Isles", "region": "Cloudcrest Archipelago", "climate": "Magical Mild", "environment": "Drifting sky-islands anchored by ancient crystals", "population": "Very Rare" },
+    { "name": "Crystal Caves", "region": "Prism Depths", "climate": "Crystalline Cool", "environment": "Resonant quartz chambers reflecting dim light", "population": "Rare" },
+    { "name": "Deep Ocean Trench", "region": "Obsidian Sea", "climate": "Frigid Abyssal", "environment": "High-pressure trenches lit by soft bioluminescence", "population": "Elusive" },
+    { "name": "Desert Canyons", "region": "Amber Dunes", "climate": "Arid", "environment": "Sun-carved red sandstone arches and cool oases", "population": "Uncommon" },
+    { "name": "Coral Archipelagos", "region": "Saffron Atolls", "climate": "Tropical", "environment": "Warm turquoise lagoons teeming with reef life", "population": "Common" },
+    { "name": "Subterranean Lakes", "region": "Quiet Mirror Grotto", "climate": "Damp Cool", "environment": "Still underground pools framed by glowing fungi", "population": "Rare" },
+    { "name": "Ashland Valleys", "region": "Cinderdrift", "climate": "Dry Ash", "environment": "Grey soot basins warmed by distant fissures", "population": "Rare" },
+    { "name": "Misty Highlands", "region": "Dewveil Moors", "climate": "Cool Highland", "environment": "Heather-covered ridges blanketed in dawn fog", "population": "Uncommon" },
+    { "name": "Sunlit Citadel Ruins", "region": "Dawncrest Heights", "climate": "Mediterranean", "environment": "Collapsed white stone terraces facing open sky", "population": "Very Rare" },
+    { "name": "Astral Observatory Peaks", "region": "Starless Summit", "climate": "High Thin Air", "environment": "Ancient brass rings aligned with distant constellations", "population": "Mythic Sighting" }
+  ]
+}

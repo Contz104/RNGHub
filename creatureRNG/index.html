@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATURE RNG — Fantasy Creature Generator | RNGHub</title>
+  <meta name="description" content="CREATURE RNG by Starless Studio (CONTZ104). Generate original fantasy creatures with elements, rarities, AI pixel-art artwork, collectible PNG cards, and lore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="assets/icons/creature-icon.svg" alt="Creature RNG icon" width="40" height="40" class="pixel-img brand-emblem" />
+        <div>
+          <div class="brand-title">CREATURE <span class="gold">RNG</span></div>
+          <div class="brand-sub">Fantasy Creature Bestiary &amp; Card Generator</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Hero -->
+    <section class="pixel-card hero-card">
+      <p class="eyebrow">STARLESS STUDIO // MYTHIC BESTIARY</p>
+      <h1 class="hero-title">DISCOVER NEW <span class="gold">CREATURES</span></h1>
+      <p class="hero-desc">
+        Generate original fantasy beasts, dragons, spirits, and cosmic entities across 16 families, 15 elements (with dual-element combos), 7 rarity tiers, AI pixel-art sprites, and downloadable collectible cards.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">GENERATE CREATURE</button>
+    </section>
+
+    <!-- Generation Panel -->
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">BESTIARY PARAMETERS</p>
+          <h2 class="section-title">GENERATION PANEL</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="type">Type Focused</option>
+            <option value="element">Element Focused</option>
+            <option value="rarity">Rarity Hunt (Boosted Odds)</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="typeWrap">
+          <label for="typeSelect">Creature Family</label>
+          <select id="typeSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="elemWrap">
+          <label for="elemSelect">Preferred Element</label>
+          <select id="elemSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">SUMMON CREATURE</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">RESET OPTIONS</button>
+      </div>
+    </section>
+
+    <section class="pixel-card empty-card" id="emptyState">
+      <p>No creature recorded yet. Press <strong>GENERATE CREATURE</strong> to reveal your first entry.</p>
+    </section>
+
+    <!-- Result Card -->
+    <section class="pixel-card result-card hidden" id="resultSection" aria-label="Generated Creature Profile">
+      <div class="result-header">
+        <div>
+          <div class="result-id" id="resId">CRTR-0000</div>
+          <h2 class="creature-name" id="resName">Creature Name</h2>
+          <div class="creature-sub">
+            <span id="resSpeciesType" class="gold">Species ◆ Type</span>
+            <span class="sep">·</span>
+            <span id="resAlignment">Alignment</span>
+          </div>
+          <div class="elem-row" id="resElements"></div>
+        </div>
+        <span class="rarity-badge" id="resRarity">COMMON</span>
+      </div>
+
+      <div class="top-result-grid">
+        <!-- Artwork & AI Controls -->
+        <div class="art-col">
+          <div class="art-frame">
+            <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
+            <img
+              src="assets/placeholders/creature-placeholder.svg"
+              alt="Generated creature pixel artwork"
+              id="resArtImg"
+              class="art-img"
+            />
+            <div class="art-loading hidden" id="resArtLoading" aria-live="polite">
+              <span class="loading-orb">◆</span>
+              <span>GENERATING CREATURE ART...</span>
+            </div>
+            <span class="art-cap" id="resImgCaption">DEFAULT PIXEL PLACEHOLDER</span>
+          </div>
+
+          <div class="img-controls-grid">
+            <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">GENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">REGENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">UPLOAD IMAGE</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">RESTORE DEFAULT</button>
+            <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+          </div>
+          <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
+          <p class="quota-note" id="uploadQuotaText">Stored images: 0 / 10 max</p>
+        </div>
+
+        <!-- Attributes & Prompt -->
+        <div class="stats-col">
+          <div class="detail-box">
+            <h3 class="box-title">CREATURE ATTRIBUTES (1–100)</h3>
+            <div class="stats-grid" id="resStatsGrid"></div>
+            <div class="stat-avg" id="resStatAvg">AVG -- / 100</div>
+          </div>
+
+          <div class="detail-box prompt-box">
+            <div class="prompt-head">
+              <h3 class="box-title">PIXEL ART CREATURE PROMPT</h3>
+              <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
+            </div>
+            <p class="prompt-text" id="resPromptText"></p>
+            <p class="prompt-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown per IP). Creature art only — no human portraits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Bestiary Dossiers (align-items: start + clear + OPEN / - HIDE badges) -->
+      <div class="dossier-grid">
+        <details class="dossier" open>
+          <summary>PHYSICAL APPEARANCE</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">BODY STRUCTURE</span><span class="v" id="resStructure">--</span></div>
+            <div class="kv"><span class="k">SIZE</span><span class="v" id="resSize">--</span></div>
+            <div class="kv"><span class="k">LIMBS</span><span class="v" id="resLimbs">--</span></div>
+            <div class="kv"><span class="k">SKIN / SCALE / FUR</span><span class="v" id="resCovering">--</span></div>
+            <div class="kv"><span class="k">COLOURS</span><span class="v" id="resColors">--</span></div>
+            <div class="kv"><span class="k">EYES</span><span class="v" id="resEyes">--</span></div>
+            <div class="kv kv-span"><span class="k">SPECIAL FEATURE</span><span class="v gold" id="resFeature">--</span></div>
+            <div class="kv kv-span"><span class="k">DISTINCTIVE</span><span class="v" id="resDistinctive">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier" open>
+          <summary>ABILITIES</summary>
+          <div class="dossier-body ability-list" id="resAbilities"></div>
+        </details>
+
+        <details class="dossier">
+          <summary>HABITAT &amp; REGION</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">NATURAL HABITAT</span><span class="v" id="resHabName">--</span></div>
+            <div class="kv"><span class="k">NATIVE REGION</span><span class="v" id="resHabRegion">--</span></div>
+            <div class="kv"><span class="k">CLIMATE</span><span class="v" id="resHabClimate">--</span></div>
+            <div class="kv"><span class="k">POPULATION</span><span class="v gold" id="resHabPop">--</span></div>
+            <div class="kv kv-span"><span class="k">ENVIRONMENT</span><span class="v" id="resHabEnv">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>BEHAVIOUR &amp; DIET</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">TEMPERAMENT</span><span class="v" id="resTemp">--</span></div>
+            <div class="kv"><span class="k">INTELLIGENCE</span><span class="v" id="resIntel">--</span></div>
+            <div class="kv"><span class="k">SOCIAL</span><span class="v" id="resSocial">--</span></div>
+            <div class="kv"><span class="k">ACTIVITY</span><span class="v" id="resActivity">--</span></div>
+            <div class="kv kv-span"><span class="k">DIET</span><span class="v" id="resDiet">--</span></div>
+            <div class="kv kv-span"><span class="k">DEFENSE</span><span class="v" id="resDefense">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>CREATURE RELATIONSHIPS</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">RELATIONSHIP</span><span class="v gold" id="resRelType">--</span></div>
+            <div class="kv"><span class="k">WITH</span><span class="v" id="resRelWith">--</span></div>
+            <div class="kv kv-span"><span class="k">NOTES</span><span class="v" id="resRelDetail">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier dossier-span" open>
+          <summary>LORE &amp; MYTHOLOGY</summary>
+          <div class="dossier-body">
+            <p class="lore-summary" id="resLoreSummary"></p>
+            <div class="kv-grid">
+              <div class="kv kv-span"><span class="k">ORIGIN</span><span class="v" id="resLoreOrigin">--</span></div>
+              <div class="kv kv-span"><span class="k">MYTHOLOGY</span><span class="v" id="resLoreMyth">--</span></div>
+              <div class="kv kv-span"><span class="k">HISTORY</span><span class="v" id="resLoreHist">--</span></div>
+              <div class="kv"><span class="k">UNIQUE TRAIT</span><span class="v gold" id="resLoreTrait">--</span></div>
+              <div class="kv"><span class="k">INTERESTING FACT</span><span class="v" id="resLoreFact">--</span></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveCreatureBtn">SAVE CREATURE</button>
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">DOWNLOAD CARD (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="printPdfBtn">SAVE / PRINT PDF</button>
+        <button type="button" class="btn btn-secondary" id="copyProfileBtn">COPY PROFILE</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <!-- Saved & History -->
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">BESTIARY LOG</p>
+          <h2 class="section-title">CREATURE COLLECTION</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>CREATURE RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

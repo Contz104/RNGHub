@@ -1,0 +1,19 @@
+{
+  "elements": [
+    { "name": "Fire", "color": "#E06A4B", "effect": "flickering embers and warm soot trails" },
+    { "name": "Water", "color": "#5CA4D9", "effect": "shimmering droplets and swirling mist" },
+    { "name": "Earth", "color": "#A38A5C", "effect": "floating pebbles and mossy mineral dust" },
+    { "name": "Wind", "color": "#7AC4A8", "effect": "curling silver air currents" },
+    { "name": "Lightning", "color": "#E5C84B", "effect": "crackling golden arcs of static" },
+    { "name": "Ice", "color": "#8FD1E8", "effect": "glittering frost crystals and cold vapor" },
+    { "name": "Nature", "color": "#79B88C", "effect": "drifting glowing leaves and tiny blossoms" },
+    { "name": "Light", "color": "#F0DC9A", "effect": "warm radiant motes and soft halos" },
+    { "name": "Darkness", "color": "#8B69B8", "effect": "curling violet-black dusk wisps" },
+    { "name": "Arcane", "color": "#A67CE2", "effect": "orbiting geometric rune sparks" },
+    { "name": "Poison", "color": "#8BC34A", "effect": "faint emerald-tinted vapor clouds" },
+    { "name": "Metal", "color": "#B8C0CC", "effect": "gleaming metallic shavings and polished reflections" },
+    { "name": "Void", "color": "#7D5AA6", "effect": "quiet starless rifts and warped dust" },
+    { "name": "Blood", "color": "#C95264", "effect": "crimson-tinted mist and ember sheen" },
+    { "name": "Cosmic", "color": "#D4A5F9", "effect": "miniature nebula swirls and twinkling stardust" }
+  ]
+}

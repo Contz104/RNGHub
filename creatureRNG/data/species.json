@@ -1,0 +1,22 @@
+{
+  "byType": {
+    "Dragon": ["Cinderwyrm", "Obsidian Drake", "Starcrest Dragon"],
+    "Wyvern": ["Galeclaw Wyvern", "Sablewing", "Ashridge Flyer"],
+    "Beast": ["Mirefang", "Sunmane Stalker", "Frostpelt Hound"],
+    "Undead": ["Hollow Lantern-Bearer", "Bone-Grove Stag", "Dusk Revenant"],
+    "Demon": ["Emberhorn Fiend", "Cinder Imp", "Vellum Stalker"],
+    "Angelic Being": ["Aureole Seraph", "Dawnfeather Messenger", "Chimebearer"],
+    "Elemental": ["Prism Golemlet", "Tide-Wisp", "Pyreheart"],
+    "Spirit": ["Foxfire Lantern", "Moss-Echo", "Mistwalker"],
+    "Mythical Creature": ["Astral Kirin", "Gilded Griffin", "Moonlit Manticore"],
+    "Aquatic Creature": ["Abyssal Leviathan", "Glassfin Eel", "Tidecrown Turtle"],
+    "Insectoid": ["Shard-Carapace Beetle", "Moth-Oracle", "Spire Mantis"],
+    "Plant Creature": ["Briarling", "Lantern-Bloom Dryad", "Rootback Tortoise"],
+    "Construct": ["Bronze Sentinel", "Clockwork Owl", "Runeward Automaton"],
+    "Celestial Creature": ["Nebula Fox", "Comet Whale", "Solstice Stag"],
+    "Shadow Creature": ["Inkfang Panther", "Gloom-Raven", "Umbra Weaver"],
+    "Ancient Being": ["Monolith Tortoise", "Elder Tide-Keeper", "Eon Wyrm"]
+  },
+  "namePrefixes": ["Aeth", "Cind", "Vex", "Solv", "Nyx", "Thal", "Brum", "Kor", "Mire", "Lyra", "Oryn", "Zeph", "Drak", "Vael", "Kael", "Syr"],
+  "nameSuffixes": ["ix", "or", "yn", "ara", "oth", "el", "is", "um", "aen", "ok", "ira", "os", "ex", "on", "ul"]
+}

@@ -1,0 +1,11 @@
+{
+  "rarities": [
+    { "id": "common", "name": "Common", "chance": 40, "huntChance": 20, "bonus": 0, "color": "#B8B8B8", "loreDepth": "Documented regularly in regional field guides." },
+    { "id": "uncommon", "name": "Uncommon", "chance": 25, "huntChance": 24, "bonus": 3, "color": "#79B88C", "loreDepth": "Spotted occasionally by patient travelers and scouts." },
+    { "id": "rare", "name": "Rare", "chance": 16, "huntChance": 22, "bonus": 6, "color": "#5CA4D9", "loreDepth": "Prized sightings recorded carefully in guild archives." },
+    { "id": "epic", "name": "Epic", "chance": 10, "huntChance": 16, "bonus": 9, "color": "#9B6FD4", "loreDepth": "Known across provinces through tall tales and sketches." },
+    { "id": "legendary", "name": "Legendary", "chance": 5, "huntChance": 10, "bonus": 12, "color": "#E2C46D", "loreDepth": "Feared and revered in equal measure across centuries." },
+    { "id": "mythic", "name": "Mythic", "chance": 3, "huntChance": 6, "bonus": 15, "color": "#E06A4B", "loreDepth": "Thought by most scholars to be pure folklore until now." },
+    { "id": "divine", "name": "Divine", "chance": 1, "huntChance": 2, "bonus": 18, "color": "#F5E4A8", "loreDepth": "An extraordinary starless omen witnessed once an age." }
+  ]
+}

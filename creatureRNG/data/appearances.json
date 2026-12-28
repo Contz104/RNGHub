@@ -1,0 +1,23 @@
+{
+  "primaryColors": ["Obsidian Black", "Muted Gold", "Dark Violet", "Silver Frost", "Crimson Ember", "Moss Emerald", "Ocean Teal", "Ivory Pearl", "Slate Blue", "Amber Bronze"],
+  "secondaryColors": ["Gold Trim", "Amethyst Glow", "Pale Cyan", "Charcoal Grey", "Ash White", "Copper Sheen", "Rose Mist", "Deep Indigo"],
+  "coverings": ["Layered armored scales", "Velvet midnight fur", "Iridescent feathers", "Chitinous crystal carapace", "Moss-woven bark hide", "Smooth polished stone plates", "Translucent glowing membrane", "Wisp-like ethereal shroud"],
+  "eyeTypes": ["Luminous golden slit eyes", "Calm star-flecked orbs", "Multiple tiny amber eyes", "Blindfolded radiant sockets", "Reflective obsidian mirrors", "Glowing twin cyan pupils"],
+  "features": [
+    "Curved obsidian horns tipped with gold dust",
+    "Floating crystalline halo orbiting the shoulders",
+    "Ribbon-like tail trailing soft sparks",
+    "Delicate bioluminescent wing membranes",
+    "Ancient rune markings etched naturally across the brow",
+    "Mantle of glowing mushrooms or drifting petals",
+    "Long ear tufts sensitive to distant tremors",
+    "Feathered crest that fans open when alert"
+  ],
+  "distinctive": [
+    "Leaves faint glowing footprints that fade after a few seconds",
+    "Hums softly like a distant glass wind chime when calm",
+    "Its shadow moves half a heartbeat slower than its body",
+    "Reflects the colors of the night sky across its back",
+    "Carries tiny harmless motes of elemental energy around its horns"
+  ]
+}

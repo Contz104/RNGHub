@@ -1,0 +1,11 @@
+{
+  "types": [
+    { "label": "Natural Predator", "detail": "Hunts smaller drifting species across its territory during peak activity hours." },
+    { "label": "Natural Prey", "detail": "Evades colossal aerial hunters using clever camouflage and rapid retreats." },
+    { "label": "Symbiotic Partner", "detail": "Shares shelter with tiny lantern-sprites that clean dust from its coat." },
+    { "label": "Rival Species", "detail": "Engages in harmless territorial display contests with neighboring wanderers." },
+    { "label": "Ancient Enemy", "detail": "Avoids corrupted void-born echoes remembered from forgotten legends." },
+    { "label": "Guardian Relationship", "detail": "Quietly watches over fragile flora and young critters nesting nearby." },
+    { "label": "Neutral Relationship", "detail": "Coexists calmly alongside other local wildlife without unnecessary friction." }
+  ]
+}

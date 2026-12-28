@@ -1,0 +1,74 @@
+/* ==========================================================================
+   CREATURE RNG — Clean Print / Save-as-PDF Stylesheet
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    background-image: none !important;
+  }
+
+  .topbar,
+  .hero-card,
+  .pixel-card:not(.result-card),
+  .img-controls-grid,
+  .img-status-msg,
+  .quota-note,
+  .img-mode-badge,
+  .art-loading,
+  .prompt-box,
+  .result-actions,
+  .footer,
+  .toast {
+    display: none !important;
+  }
+
+  .app-shell {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .result-card {
+    display: block !important;
+    box-shadow: none !important;
+    border: 2px solid #222222 !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .top-result-grid {
+    grid-template-columns: 240px 1fr !important;
+  }
+
+  .art-img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .detail-box,
+  .dossier,
+  .art-frame,
+  .ability-item {
+    background: #F6F6F6 !important;
+    border-color: #CCCCCC !important;
+    color: #111111 !important;
+  }
+
+  .dossier summary::after {
+    display: none !important;
+  }
+
+  .creature-name,
+  .v,
+  .lore-summary,
+  .ability-desc {
+    color: #111111 !important;
+  }
+
+  .box-title,
+  .ability-name,
+  .gold {
+    color: #7D6424 !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "temperaments": ["Gentle & Curious", "Stoic & Territorial", "Playful & Mischievous", "Calm & Wise", "Shy & Elusive", "Fierce Protector", "Proud & Noble", "Unpredictable"],
+  "intelligences": ["Instinctual", "Clever Animal", "Tactical Pack Mind", "Sentient", "Scholar-Level", "Ancient Sage"],
+  "social": ["Solitary wanderer", "Small bonded pairs", "Tight-knit pack or flock", "Loose seasonal gatherings", "Solitary guardian of one site"],
+  "activity": ["Nocturnal", "Diurnal", "Crepuscular (Dawn & Dusk)", "Active during storms", "Always watchful"],
+  "defenses": [
+    "Emits a blinding pulse of light or mist to slip away cleanly",
+    "Hunkers behind thickened natural armor until danger passes",
+    "Uses sudden bursts of speed and illusions to confuse pursuers",
+    "Issues a deep resonant warning call that echoes for miles",
+    "Creates temporary elemental barriers around its nest"
+  ],
+  "alignments": ["Lawful Good", "Neutral Good", "Chaotic Good", "True Neutral", "Lawful Neutral", "Chaotic Neutral", "Neutral Shadow"]
+}

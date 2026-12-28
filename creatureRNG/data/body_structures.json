@@ -1,0 +1,5 @@
+{
+  "structures": ["Serpentine & sinuous", "Quadruped hunter", "Avian winged", "Compact & bulbous", "Towering bipedal guardian", "Multi-limbed crawler", "Floating ethereal core", "Armored shell-bearer"],
+  "sizes": ["Tiny (Pocket-sized)", "Small (Fox-sized)", "Medium (Wolf-sized)", "Large (Horse-sized)", "Huge (House-sized)", "Colossal (Landmark-sized)"],
+  "limbCounts": ["0 (Serpentine / Floating)", "2 limbs", "4 limbs", "6 limbs", "8 limbs", "4 limbs + 2 wings"]
+}

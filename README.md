@@ -5,7 +5,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
 - **Version:** 1.0.0 (Phase 3 — HER RNG & CLASS RNG Available)
-- **Hosting:** GitHub Pages (`https://contz104.github.io/RNGHub/`)
+- **Hosting:** GitHub Pages ([https://contz104.github.io/RNGHub/](https://contz104.github.io/RNGHub/))
 - **Target Cost:** RM0 (Free-First)
 
 ---

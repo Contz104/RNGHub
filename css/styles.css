@@ -357,6 +357,38 @@ body {
     0 12px 32px rgba(0, 0, 0, 0.65);
 }
 
+/* Decorative corner pixel brackets */
+.pixel-card::before,
+.pixel-card::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.pixel-card::before {
+  top: -3px;
+  left: -3px;
+  border-top: 3px solid var(--gold-light);
+  border-left: 3px solid var(--gold-light);
+}
+
+.pixel-card::after {
+  bottom: -3px;
+  right: -3px;
+  border-bottom: 3px solid var(--gold-light);
+  border-right: 3px solid var(--gold-light);
+}
+
+/* Accessible focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px dashed var(--gold-light);
+  outline-offset: 2px;
+}
+
 .eyebrow {
   font-family: var(--font-pixel);
   font-size: 9px;
@@ -1460,5 +1492,83 @@ select:focus {
   .btn-chip {
     font-size: 8px;
     padding: 7px 8px;
+  }
+}
+
+/* ==========================================================================
+   Phase 3 Polish: History Highlights, Subtle Hovers, Small Mobile & Motion
+   ========================================================================== */
+
+.feat-box,
+.detail-panel,
+.stat-tile {
+  transition: border-color 0.16s ease, transform 0.14s ease;
+}
+
+.feat-box:hover,
+.detail-panel:hover {
+  border-color: var(--purple-light);
+}
+
+.history-item.is-current {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.history-current-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: #120e07;
+  background: var(--gold);
+  vertical-align: middle;
+}
+
+.modal-backdrop {
+  animation: pixelFadeIn 0.18s ease both;
+}
+
+.compat-box {
+  box-shadow: 4px 4px 0 0 rgba(125, 100, 36, 0.35);
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 14px 10px 28px;
+  }
+
+  .pixel-card {
+    padding: 16px 12px;
+  }
+
+  .btn-lg {
+    width: 100%;
+    font-size: 11px;
+    padding: 14px 16px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .result-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .compat-score {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

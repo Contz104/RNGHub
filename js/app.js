@@ -568,14 +568,15 @@
       els.resFavourites.appendChild(div);
     });
 
-    // Compatibility Box
-    els.resCompatScore.textContent = `${compat.total}%`;
+    // Compatibility Box (with smooth count-up reveal)
+    const targetScore = Number(compat.total) || 0;
     els.resCompatTier.textContent = compat.tier;
     els.resCompatDesc.textContent = compat.description || "";
     els.resCompatFill.style.width = "0%";
+    animateScoreCounter(els.resCompatScore, targetScore);
     window.requestAnimationFrame(() => {
       window.setTimeout(() => {
-        els.resCompatFill.style.width = `${compat.total}%`;
+        els.resCompatFill.style.width = `${targetScore}%`;
       }, 40);
     });
 
@@ -586,6 +587,28 @@
       div.innerHTML = `<span>${row.label}</span><span>${row.score} / ${row.max}</span>`;
       els.resCompatBreakdown.appendChild(div);
     });
+  }
+
+  function animateScoreCounter(el, target) {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || target <= 0) {
+      el.textContent = `${target}%`;
+      return;
+    }
+    const duration = 520;
+    const startTime = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}%`;
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = `${target}%`;
+      }
+    };
+    window.requestAnimationFrame(tick);
   }
 
   function formatDate(iso) {
@@ -612,12 +635,20 @@
     history.forEach((entry) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "history-item";
+      const isCurrent = state.currentCharacter && state.currentCharacter.id === entry.id;
+      btn.className = isCurrent ? "history-item is-current" : "history-item";
       const score = entry.compatibilityScore != null ? `${entry.compatibilityScore}%` : "--";
       const dateStr = formatDate(entry.generatedAt);
+
       const safeName = document.createElement("div");
       safeName.className = "history-name";
       safeName.textContent = entry.name || "Unknown";
+      if (isCurrent) {
+        const tag = document.createElement("span");
+        tag.className = "history-current-tag";
+        tag.textContent = "CURRENT";
+        safeName.appendChild(tag);
+      }
 
       const meta = document.createElement("div");
       meta.className = "history-meta";

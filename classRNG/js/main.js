@@ -415,10 +415,19 @@
       }
     });
 
-    els.downloadPngBtn.addEventListener("click", () => {
+    els.downloadPngBtn.addEventListener("click", async () => {
       if (!state.currentChar || !window.ClassRngExport) return;
-      const ok = window.ClassRngExport.downloadCardPng(state.currentChar);
-      showToast(ok ? "Character card PNG downloaded!" : "Could not generate PNG card");
+      showToast("Building character card PNG...");
+      const savedImg = STORAGE.getCharacterImage(state.currentChar.id);
+      const portraitSrc = (savedImg && savedImg.url) || els.resPortrait.currentSrc || els.resPortrait.getAttribute("src");
+      const res = await window.ClassRngExport.downloadCardPng(state.currentChar, portraitSrc);
+      if (res && res.ok) {
+        showToast("Card PNG with portrait downloaded!");
+      } else if (res && res.tainted) {
+        showToast("Browser blocked external AI image export — use Save/Print PDF or upload image.");
+      } else {
+        showToast("Could not generate PNG card");
+      }
     });
 
     els.printPdfBtn.addEventListener("click", () => {

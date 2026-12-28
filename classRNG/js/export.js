@@ -1,5 +1,5 @@
 /**
- * CLASS RNG — Character Card Export (PNG via Canvas + PDF via Print)
+ * CLASS RNG — Character Card Export (PNG via Canvas WITH Portrait + PDF via Print)
  * Zero external libraries — 100% browser-native & GitHub Pages compatible.
  */
 (function (window, document) {
@@ -31,11 +31,46 @@
     return y;
   }
 
-  function downloadCardPng(char) {
-    if (!char) return false;
+  function loadImageForCanvas(src) {
+    return new Promise((resolve) => {
+      if (!src) {
+        resolve(null);
+        return;
+      }
+      const img = new window.Image();
+      if (!src.startsWith("data:") && !src.startsWith("assets/")) {
+        img.crossOrigin = "anonymous";
+      }
+      const timer = window.setTimeout(() => resolve(null), 8000);
+      img.onload = () => {
+        window.clearTimeout(timer);
+        resolve(img);
+      };
+      img.onerror = () => {
+        window.clearTimeout(timer);
+        resolve(null);
+      };
+      img.src = src;
+    });
+  }
+
+  function drawCoverImage(ctx, img, x, y, w, h) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    const scale = Math.max(w / iw, h / ih);
+    const sw = w / scale;
+    const sh = h / scale;
+    const sx = (iw - sw) / 2;
+    const sy = (ih - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  async function downloadCardPng(char, portraitSrc) {
+    if (!char) return { ok: false, tainted: false };
 
     const width = 900;
-    const height = 1180;
+    const height = 1220;
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -91,39 +126,61 @@
     ctx.fillStyle = rarityColor;
     ctx.fillText(rarityLabel, width - 62 - badgeW + 16, 75);
 
-    // Name & Class Title
+    // Top Hero Row: Portrait on Left + Name/Meta on Right
+    const pX = 62;
+    const pY = 104;
+    const pW = 220;
+    const pH = 264;
+
+    ctx.fillStyle = "#0E0C14";
+    ctx.fillRect(pX, pY, pW, pH);
+    ctx.strokeStyle = rarityColor;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(pX, pY, pW, pH);
+
+    let portraitDrawn = false;
+    let img = await loadImageForCanvas(portraitSrc);
+    if (!img) {
+      img = await loadImageForCanvas("assets/portraits/class-placeholder.svg");
+    }
+    if (img) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pX + 3, pY + 3, pW - 6, pH - 6);
+      ctx.clip();
+      ctx.imageSmoothingEnabled = false;
+      drawCoverImage(ctx, img, pX + 3, pY + 3, pW - 6, pH - 6);
+      ctx.restore();
+      portraitDrawn = true;
+    }
+
+    // Right column beside portrait
+    const rX = pX + pW + 28;
+    const rW = width - 62 - rX;
+    let ry = pY + 26;
+
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = 'bold 30px "Courier New", monospace';
-    let y = wrapText(ctx, char.name, 62, 126, width - 124, 38, 2);
+    ctx.font = 'bold 26px "Courier New", monospace';
+    ry = wrapText(ctx, char.name, rX, ry, rW, 32, 2);
 
     ctx.fillStyle = "#C9A84C";
-    ctx.font = 'bold 20px "Courier New", monospace';
-    ctx.fillText(`${char.classTitle}  ◆  ${char.classDef.role}`, 62, y + 6);
-    y += 32;
+    ctx.font = 'bold 18px "Courier New", monospace';
+    ry = wrapText(ctx, `${char.classTitle}  ◆  ${char.classDef.role}`, rX, ry + 4, rW, 24, 2);
+    ry += 12;
 
-    // Divider
-    ctx.strokeStyle = "#2D1847";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(62, y);
-    ctx.lineTo(width - 62, y);
-    ctx.stroke();
-    y += 28;
-
-    // Core Info Boxes (2x2)
     const infoItems = [
       { k: "RACE", v: `${char.race.name} (${char.race.trait})`, c: "#FFFFFF" },
       { k: "ORIGIN", v: char.origin.name, c: "#FFFFFF" },
       { k: "ELEMENT", v: char.element.name, c: elemColor },
       { k: "SPECIALIZATION", v: char.classDef.combatSpecialization, c: "#E2C46D" },
     ];
-    const boxW = (width - 140) / 2;
-    const boxH = 70;
+    const boxW = (rW - 12) / 2;
+    const boxH = 66;
     infoItems.forEach((item, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
-      const bx = 62 + col * (boxW + 16);
-      const by = y + row * (boxH + 12);
+      const bx = rX + col * (boxW + 12);
+      const by = Math.max(ry, pY + pH - 144) + row * (boxH + 10);
       ctx.fillStyle = "#1B1B1B";
       ctx.fillRect(bx, by, boxW, boxH);
       ctx.strokeStyle = "#2D1847";
@@ -131,13 +188,14 @@
       ctx.strokeRect(bx, by, boxW, boxH);
 
       ctx.fillStyle = "#7C7C7C";
-      ctx.font = 'bold 12px "Courier New", monospace';
-      ctx.fillText(item.k, bx + 14, by + 24);
+      ctx.font = 'bold 11px "Courier New", monospace';
+      ctx.fillText(item.k, bx + 12, by + 22);
       ctx.fillStyle = item.c;
-      ctx.font = 'bold 15px "Courier New", monospace';
-      wrapText(ctx, item.v, bx + 14, by + 48, boxW - 28, 18, 1);
+      ctx.font = 'bold 13.5px "Courier New", monospace';
+      wrapText(ctx, item.v, bx + 12, by + 44, boxW - 24, 16, 1);
     });
-    y += (boxH + 12) * 2 + 16;
+
+    let y = pY + pH + 26;
 
     // Statistics Box
     ctx.fillStyle = "#1B1B1B";
@@ -182,9 +240,9 @@
 
     // Abilities Box
     ctx.fillStyle = "#1B1B1B";
-    ctx.fillRect(62, y, width - 124, 240);
+    ctx.fillRect(62, y, width - 124, 248);
     ctx.strokeStyle = "#2D1847";
-    ctx.strokeRect(62, y, width - 124, 240);
+    ctx.strokeRect(62, y, width - 124, 248);
 
     ctx.fillStyle = "#C9A84C";
     ctx.font = 'bold 15px "Courier New", monospace';
@@ -208,10 +266,10 @@
       ctx.font = '13px "Courier New", monospace';
       ay = wrapText(ctx, ab.description, 98, ay + 18, width - 190, 17, 1) + 6;
     });
-    y += 260;
+    y += 268;
 
     // Background Story Box
-    const storyH = 148;
+    const storyH = 152;
     ctx.fillStyle = "#1B1B1B";
     ctx.fillRect(62, y, width - 124, storyH);
     ctx.strokeStyle = "#2D1847";
@@ -232,17 +290,26 @@
     ctx.textAlign = "left";
 
     // Trigger download
+    let dataUrl;
+    let tainted = false;
+    try {
+      dataUrl = canvas.toDataURL("image/png");
+    } catch (_err) {
+      tainted = true;
+      return { ok: false, tainted };
+    }
+
     const safeName = String(char.name || "character")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
     const link = document.createElement("a");
     link.download = `class-rng-${safeName || "card"}.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.href = dataUrl;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    return true;
+    return { ok: true, portraitDrawn, tainted };
   }
 
   function printPdfCard() {

@@ -746,9 +746,22 @@ select:focus { outline: none; border-color: var(--gold); }
   .empty-card,
   .history-panel,
   .result-actions,
+  .img-controls-grid,
+  .img-status-msg,
+  .img-mode-badge,
+  .portrait-loading,
+  .prompt-head button,
+  .prompt-note,
   .footer,
   .toast {
     display: none !important;
+  }
+
+  .portrait-img {
+    max-width: 240px !important;
+    max-height: 290px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .app-shell {

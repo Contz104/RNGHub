@@ -1,0 +1,42 @@
+{
+  "userPersonalities": [
+    "Introvert",
+    "Extrovert",
+    "Ambivert",
+    "Quiet",
+    "Funny",
+    "Serious",
+    "Creative",
+    "Analytical"
+  ],
+  "interests": [
+    "Gaming",
+    "Programming",
+    "Anime",
+    "Music",
+    "Reading",
+    "Sports",
+    "Technology",
+    "Travelling",
+    "Art"
+  ],
+  "suggestedHobbies": [
+    "Gaming",
+    "Coding",
+    "Drawing",
+    "Reading",
+    "Coffee Hunting",
+    "Music",
+    "Gym",
+    "Photography",
+    "Cooking",
+    "Writing"
+  ],
+  "lifestyles": [
+    "Night Owl",
+    "Early Bird",
+    "Balanced",
+    "Cozy Homebody",
+    "Spontaneous"
+  ]
+}

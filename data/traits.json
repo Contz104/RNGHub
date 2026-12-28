@@ -1,0 +1,85 @@
+{
+  "interests": [
+    "Gaming",
+    "Programming",
+    "Anime",
+    "Music",
+    "Reading",
+    "Sports",
+    "Technology",
+    "Travelling",
+    "Art"
+  ],
+  "hobbiesByInterest": {
+    "Gaming": ["Co-op RPGs", "Retro arcade runs", "Indie puzzle games", "Building custom keyboards", "Speedrun watching"],
+    "Programming": ["Weekend game jams", "Tinkering with side projects", "Open-source UI themes", "Debugging with lo-fi beats", "Learning shader art"],
+    "Anime": ["Rewatching classic slice-of-life", "Collecting vinyl soundtracks", "Drawing fan concepts", "Cosplay prop crafting", "Ranking seasonal openings"],
+    "Music": ["Making late-night playlists", "Practicing acoustic guitar", "Crate digging for vinyl", "Attending small indie gigs", "Lo-fi beat sketching"],
+    "Reading": ["Annotating mystery novels", "Visiting secondhand bookshops", "Journaling book quotes", "Reading graphic novels", "Late-night sci-fi chapters"],
+    "Sports": ["Evening badminton", "Scenic cycling", "Morning jogs", "Casual bouldering", "Watching tournament finals"],
+    "Technology": ["Customizing desk setups", "Exploring retro handhelds", "Testing new productivity apps", "Soldering small kits", "Following hardware leaks"],
+    "Travelling": ["Collecting train tickets", "Hunting hidden street food", "Keeping travel scrapbooks", "Weekend coastal drives", "Night-market wandering"],
+    "Art": ["Watercolor postcards", "Sketching café regulars", "Pottery workshops", "Pixel-art doodling", "Collage journaling"]
+  },
+  "extraHobbies": [
+    "Brewing pour-over coffee",
+    "Collecting enamel pins",
+    "Stargazing from rooftops",
+    "Baking cinnamon rolls",
+    "Taking film photographs",
+    "Thrifting vintage jackets",
+    "Caring for desk succulents",
+    "Doing crossword puzzles",
+    "Origami folding",
+    "Board game nights"
+  ],
+  "favouriteThings": [
+    "Rainy afternoons with a warm mug",
+    "Golden-hour walks with headphones on",
+    "Midnight instant noodles after a long project",
+    "Freshly opened sketchbooks",
+    "Quiet corner booths at small cafés",
+    "Retro chiptune soundtracks",
+    "Neon reflections after rain",
+    "Handwritten sticky notes",
+    "Finding a forgotten song on shuffle",
+    "Warm arcade tokens",
+    "Clean desk setups with soft purple lighting",
+    "Strawberry milk and convenience-store snacks",
+    "Stargazing away from city lights",
+    "Scented cedar candles",
+    "Cracked spine paperback books",
+    "Crispy garlic bread",
+    "Old Polaroid cameras",
+    "Thunderstorms heard from indoors"
+  ],
+  "favouriteActivities": [
+    "Sharing headphones on a late bus ride",
+    "Racing to finish a weekend side project together",
+    "Hunting down the best hidden bakery in town",
+    "Playing couch co-op until midnight",
+    "Trading book or anime recommendations",
+    "Exploring a night market with no plan",
+    "Taking blurry film photos of city lights",
+    "Having quiet parallel-work café sessions",
+    "Building absurdly specific playlists",
+    "Stargazing with snacks and a blanket"
+  ],
+  "lifestyles": [
+    { "id": "Night Owl", "label": "Night Owl", "compatibleWith": ["Night Owl", "Balanced", "Spontaneous"] },
+    { "id": "Early Bird", "label": "Early Bird", "compatibleWith": ["Early Bird", "Balanced"] },
+    { "id": "Balanced", "label": "Balanced", "compatibleWith": ["Balanced", "Night Owl", "Early Bird", "Cozy Homebody", "Spontaneous"] },
+    { "id": "Cozy Homebody", "label": "Cozy Homebody", "compatibleWith": ["Cozy Homebody", "Balanced", "Night Owl"] },
+    { "id": "Spontaneous", "label": "Spontaneous", "compatibleWith": ["Spontaneous", "Balanced", "Night Owl"] }
+  ],
+  "backgrounds": [
+    "Grew up above a small corner bookshop and learned to appreciate quiet stories, dusty records, and rainy-day conversations.",
+    "Moved to the city to pursue creative projects and now splits her time between cafés, late-night playlists, and half-finished notebooks.",
+    "Started out tinkering with old handheld consoles and never quite outgrew the thrill of figuring out how things tick.",
+    "Loves collecting small memories from weekend train trips, keeping tickets and sketches tucked inside a worn travel journal.",
+    "Former campus radio volunteer who still curates oddly specific playlists for every mood, season, and late-night drive.",
+    "Known among friends as the calm organizer who somehow always knows the best hidden dessert spot in the neighbourhood.",
+    "Balances structured daytime work with wonderfully chaotic midnight hobbies involving sketchbooks, cables, and iced tea.",
+    "Believes the best moments are unhurried—good coffee, honest banter, and sharing a favorite song with someone who actually listens."
+  ]
+}

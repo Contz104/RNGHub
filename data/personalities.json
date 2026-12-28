@@ -1,0 +1,80 @@
+{
+  "personalities": [
+    {
+      "id": "Cheerful",
+      "label": "Cheerful",
+      "description": "Happy and energetic. Brings warmth and upbeat energy to everyday moments.",
+      "synergy": ["Extrovert", "Ambivert", "Funny", "Quiet", "Introvert"],
+      "clash": []
+    },
+    {
+      "id": "Shy",
+      "label": "Shy",
+      "description": "Quiet and reserved. Takes a little time to open up, then becomes deeply loyal and thoughtful.",
+      "synergy": ["Introvert", "Quiet", "Creative", "Ambivert"],
+      "clash": []
+    },
+    {
+      "id": "Calm",
+      "label": "Calm",
+      "description": "Relaxed and peaceful. Enjoys slow evenings, steady conversations, and unhurried routines.",
+      "synergy": ["Introvert", "Quiet", "Serious", "Analytical", "Ambivert"],
+      "clash": []
+    },
+    {
+      "id": "Intelligent",
+      "label": "Intelligent",
+      "description": "Analytical and curious. Loves diving into rabbit holes, trivia, and late-night problem solving.",
+      "synergy": ["Analytical", "Serious", "Introvert", "Creative", "Ambivert"],
+      "clash": []
+    },
+    {
+      "id": "Playful",
+      "label": "Playful",
+      "description": "Enjoys joking and having fun. Turns ordinary errands into mini-adventures and inside jokes.",
+      "synergy": ["Funny", "Extrovert", "Ambivert", "Creative"],
+      "clash": []
+    },
+    {
+      "id": "Independent",
+      "label": "Independent",
+      "description": "Self-reliant and confident. Appreciates personal space and admires people with their own goals.",
+      "synergy": ["Serious", "Analytical", "Ambivert", "Introvert"],
+      "clash": []
+    },
+    {
+      "id": "Creative",
+      "label": "Creative",
+      "description": "Imaginative and artistic. Always sketching, crafting, or dreaming up new stories and playlists.",
+      "synergy": ["Creative", "Quiet", "Introvert", "Ambivert", "Funny"],
+      "clash": []
+    },
+    {
+      "id": "Adventurous",
+      "label": "Adventurous",
+      "description": "Enjoys exploring new experiences. Always has a list of hidden cafés, trails, and weekend trips.",
+      "synergy": ["Extrovert", "Ambivert", "Funny", "Creative"],
+      "clash": []
+    },
+    {
+      "id": "Mysterious",
+      "label": "Mysterious",
+      "description": "Quiet and unpredictable. Keeps a small journal of odd thoughts and surprises you when least expected.",
+      "synergy": ["Quiet", "Introvert", "Analytical", "Creative"],
+      "clash": []
+    },
+    {
+      "id": "Social",
+      "label": "Social",
+      "description": "Friendly and outgoing. Remembers everyone's favourite drink and effortlessly connects people.",
+      "synergy": ["Extrovert", "Ambivert", "Funny", "Creative"],
+      "clash": []
+    }
+  ],
+  "secondaryTraits": [
+    "Loyal", "Witty", "Curious", "Gentle", "Spontaneous", "Observant",
+    "Detail-Oriented", "Encouraging", "Daydreamer", "Resourceful",
+    "Optimistic", "Thoughtful", "Wry Humour", "Patient", "Passionate",
+    "Organized", "Night Owl", "Early Riser", "Empathetic", "Sharp-Tongued"
+  ]
+}

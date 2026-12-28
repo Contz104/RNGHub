@@ -31,12 +31,42 @@
     return y;
   }
 
-  function loadImageForCanvas(src) {
-    return new Promise((resolve) => {
-      if (!src) {
-        resolve(null);
-        return;
+  async function loadImageForCanvas(src) {
+    if (!src) return null;
+
+    // For remote AI URLs, prefer fetch -> blob -> objectURL so canvas export isn't tainted
+    if (/^https?:\/\//i.test(src)) {
+      try {
+        const res = await fetch(src, { mode: "cors", cache: "force-cache" });
+        if (res.ok) {
+          const blob = await res.blob();
+          const objUrl = URL.createObjectURL(blob);
+          const blobImg = await new Promise((resolve) => {
+            const img = new window.Image();
+            const timer = window.setTimeout(() => {
+              URL.revokeObjectURL(objUrl);
+              resolve(null);
+            }, 8000);
+            img.onload = () => {
+              window.clearTimeout(timer);
+              URL.revokeObjectURL(objUrl);
+              resolve(img);
+            };
+            img.onerror = () => {
+              window.clearTimeout(timer);
+              URL.revokeObjectURL(objUrl);
+              resolve(null);
+            };
+            img.src = objUrl;
+          });
+          if (blobImg) return blobImg;
+        }
+      } catch (_err) {
+        /* fallback to Image element below */
       }
+    }
+
+    return new Promise((resolve) => {
       const img = new window.Image();
       if (!src.startsWith("data:") && !src.startsWith("assets/")) {
         img.crossOrigin = "anonymous";

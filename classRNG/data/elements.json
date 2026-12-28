@@ -1,0 +1,16 @@
+{
+  "elements": [
+    { "id": "fire", "name": "Fire", "description": "Blazing aggression and relentless momentum.", "characteristic": "Ignites targets with searing thermal force", "color": "#E06A4B", "associatedAbilities": ["Cinder Cleave", "Ember Ward", "Solar Flare"] },
+    { "id": "water", "name": "Water", "description": "Fluid grace that bends around impact and restores stamina.", "characteristic": "Adapts seamlessly between healing and pressure", "color": "#5CA4D9", "associatedAbilities": ["Tidal Surge", "Mist Veil", "Undertow Pulse"] },
+    { "id": "earth", "name": "Earth", "description": "Unmoving grit forged from bedrock and patience.", "characteristic": "Fortifies defenses and shatters enemy footing", "color": "#A38A5C", "associatedAbilities": ["Granite Aegis", "Tectonic Slam", "Ironroot Stance"] },
+    { "id": "wind", "name": "Wind", "description": "Razor-sharp speed and effortless verticality.", "characteristic": "Accelerates strikes and deflects projectiles", "color": "#7AC4A8", "associatedAbilities": ["Gale Step", "Cyclone Cut", "Whispering Drift"] },
+    { "id": "lightning", "name": "Lightning", "description": "Instantaneous voltage that rewards bold timing.", "characteristic": "Chains crackling energy across clustered foes", "color": "#E5C84B", "associatedAbilities": ["Volt Lance", "Thunder Blink", "Arc Overload"] },
+    { "id": "ice", "name": "Ice", "description": "Crystalline discipline that slows time and movement.", "characteristic": "Freezes openings for punishing precision hits", "color": "#8FD1E8", "associatedAbilities": ["Frost Fang", "Glacier Prison", "Rime Mirror"] },
+    { "id": "shadow", "name": "Shadow", "description": "Silent misdirection woven from dusk and secrecy.", "characteristic": "Conceals intent and strikes blind spots", "color": "#8B69B8", "associatedAbilities": ["Umbral Slip", "Nightfall Strike", "Dusk Shroud"] },
+    { "id": "light", "name": "Light", "description": "Pure brilliance that purifies curses and rallies allies.", "characteristic": "Exposes stealth and restores faltering resolve", "color": "#F0DC9A", "associatedAbilities": ["Dawnbreaker", "Halo Barrier", "Radiant Pulse"] },
+    { "id": "nature", "name": "Nature", "description": "Quiet vitality rooted in ancient forests and seasons.", "characteristic": "Regenerates allies while entangling foes", "color": "#79B88C", "associatedAbilities": ["Thorn Snare", "Verdant Bloom", "Briar Guard"] },
+    { "id": "arcane", "name": "Arcane", "description": "Pure geometric mana unshackled from nature.", "characteristic": "Amplifies spell precision and cooldown flow", "color": "#A67CE2", "associatedAbilities": ["Runic Volley", "Aether Blink", "Starweave Nova"] },
+    { "id": "blood", "name": "Blood", "description": "Forbidden crimson pact fueling daring risk-reward play.", "characteristic": "Converts sacrifice into explosive siphon power", "color": "#C95264", "associatedAbilities": ["Crimson Tithe", "Scarlet Leech", "Hemo Surge"] },
+    { "id": "void", "name": "Void", "description": "Quiet abyssal emptiness that unravels magic itself.", "characteristic": "Distorts space and erodes protective wards", "color": "#7D5AA6", "associatedAbilities": ["Rift Sever", "Null Sphere", "Eventide Collapse"] }
+  ]
+}

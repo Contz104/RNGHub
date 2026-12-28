@@ -1,0 +1,14 @@
+{
+  "origins": [
+    { "id": "forgotten-kingdom", "name": "Forgotten Kingdom", "description": "A ruined realm erased from maps, remembered only in weathered coins and broken banners.", "hook": "carries a faded seal from a fallen throne" },
+    { "id": "ancient-empire", "name": "Ancient Empire", "description": "Built on towering marble arches and lost treaties that once spanned continents.", "hook": "trains with tactics preserved from imperial archives" },
+    { "id": "cursed-forest", "name": "Cursed Forest", "description": "A mist-wrapped woodland where lanterns flicker blue and paths rearrange at dusk.", "hook": "learned survival under whispering canopy shadows" },
+    { "id": "frozen-wasteland", "name": "Frozen Wasteland", "description": "Endless pale tundra lashed by screaming winds and buried glacial ruins.", "hook": "endures storms that would freeze ordinary travelers solid" },
+    { "id": "lost-civilization", "name": "Lost Civilization", "description": "Submerged monoliths and humming brass doors left behind by vanished scholars.", "hook": "deciphers fragments of forgotten runic engineering" },
+    { "id": "sacred-temple", "name": "Sacred Temple", "description": "Hilltop sanctuary illuminated by tall incense braziers and silent morning vows.", "hook": "keeps a quiet oath sworn before the temple altar" },
+    { "id": "shadow-realm", "name": "Shadow Realm", "description": "A dim mirror-plane where twilight never ends and secrets carry real weight.", "hook": "walks calmly where daylight never dares to follow" },
+    { "id": "desert-nomad", "name": "Desert Nomad", "description": "Sun-bleached dunes traversed by star-reading caravans and hidden oasis guilds.", "hook": "reads changing winds and hidden tracks effortlessly" },
+    { "id": "underground-city", "name": "Underground City", "description": "Tiered cavern metropolis glowing with amber crystals and echoing forge hammers.", "hook": "grew up navigating labyrinthine tunnels and lantern bridges" },
+    { "id": "floating-kingdom", "name": "Floating Kingdom", "description": "Skyborne bastions drifting above sea-clouds on ancient levitation crystals.", "hook": "views the grounded world from the heights of cloud-spires" }
+  ]
+}

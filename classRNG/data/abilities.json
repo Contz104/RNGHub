@@ -1,0 +1,58 @@
+{
+  "mainByCategory": {
+    "Vanguard": [
+      { "name": "Bastion Guard", "type": "Defensive", "description": "Raises an unyielding stance that absorbs heavy frontal blows." },
+      { "name": "Vanguard Charge", "type": "Offensive", "description": "Lunges forward with crushing force, staggering enemies in line." },
+      { "name": "Iron Challenge", "type": "Support", "description": "Draws enemy focus and bolsters nearby allies' resolve." },
+      { "name": "Shattering Sweep", "type": "Special", "description": "Delivers a wide arc strike that cracks enemy armor plating." }
+    ],
+    "Striker": [
+      { "name": "Phantom Flurry", "type": "Offensive", "description": "Executes a blinding burst of rapid precision strikes." },
+      { "name": "Evasive Pivot", "type": "Defensive", "description": "Slips past incoming attacks to line up a counter opening." },
+      { "name": "Mark of Ruin", "type": "Support", "description": "Pinpoints a target's weak spot, amplifying follow-up hits." },
+      { "name": "Apex Finisher", "type": "Special", "description": "Channels all momentum into a devastating critical strike." }
+    ],
+    "Arcane": [
+      { "name": "Sigil Barrage", "type": "Offensive", "description": "Launches a volley of guided glyphs toward a chosen zone." },
+      { "name": "Mana Aegis", "type": "Defensive", "description": "Weaves a crystalline ward that dissipates incoming energy." },
+      { "name": "Aether Conduit", "type": "Support", "description": "Overcharges nearby spellcraft and hastens recovery flow." },
+      { "name": "Grand Convergence", "type": "Special", "description": "Compresses volatile mana into a sweeping arcane detonation." }
+    ],
+    "Support": [
+      { "name": "Graceful Mend", "type": "Support", "description": "Restores vitality and clears lingering afflictions from an ally." },
+      { "name": "Sanctuary Circle", "type": "Defensive", "description": "Projects a calming field that softens incoming damage." },
+      { "name": "Warding Rebuke", "type": "Offensive", "description": "Repels encroaching enemies with a crisp shockwave." },
+      { "name": "Beacon of Renewal", "type": "Special", "description": "Revitalizes the entire party during critical turning points." }
+    ],
+    "Hybrid": [
+      { "name": "Runeblade Combo", "type": "Offensive", "description": "Chains steel slashes directly into close-range spell bursts." },
+      { "name": "Phase Guard", "type": "Defensive", "description": "Deflects an incoming blow and converts it into a quick dash." },
+      { "name": "Tactical Infusion", "type": "Support", "description": "Coats weapons with elemental energy to exploit weaknesses." },
+      { "name": "Eclipse Strike", "type": "Special", "description": "Merges physical and magical force into one piercing blow." }
+    ]
+  },
+  "mainByElement": {
+    "Fire": { "name": "Cinder Nova", "type": "Offensive", "description": "Ignites the ground in a swirling burst of scorching embers." },
+    "Water": { "name": "Tidal Veil", "type": "Defensive", "description": "Wraps the wielder in pressurized currents that soften blows." },
+    "Earth": { "name": "Granite Spike", "type": "Offensive", "description": "Drives jagged stone upward to break enemy formations." },
+    "Wind": { "name": "Gale Step", "type": "Special", "description": "Rides a sudden gust to reposition instantly across the field." },
+    "Lightning": { "name": "Arc Lance", "type": "Offensive", "description": "Fires a crackling spear that leaps between nearby targets." },
+    "Ice": { "name": "Rime Shackle", "type": "Support", "description": "Freezes terrain underfoot to halt aggressive charges." },
+    "Shadow": { "name": "Umbral Slip", "type": "Defensive", "description": "Melts into darkness briefly, breaking enemy targeting." },
+    "Light": { "name": "Dawnbreaker Ray", "type": "Offensive", "description": "Calls down a focused shaft of purifying radiant light." },
+    "Nature": { "name": "Verdant Bind", "type": "Support", "description": "Summons grasping roots that snare foes and soothe allies." },
+    "Arcane": { "name": "Starweave Bolt", "type": "Offensive", "description": "Releases a homing prism of condensed raw mana." },
+    "Blood": { "name": "Crimson Siphon", "type": "Special", "description": "Drains enemy vitality to restore the caster's stamina." },
+    "Void": { "name": "Rift Sever", "type": "Special", "description": "Tears a brief spatial crease that slices straight through wards." }
+  },
+  "passives": [
+    { "name": "Enhanced Perception", "tag": "Utility", "description": "Spots hidden traps, ambushes, and subtle flaws before others notice." },
+    { "name": "Elemental Resistance", "tag": "Defense", "description": "Naturally dampens harsh damage from opposing elemental surges." },
+    { "name": "Improved Endurance", "tag": "Stamina", "description": "Sustains peak combat focus far longer during grueling battles." },
+    { "name": "Magical Affinity", "tag": "Arcane", "description": "Draws ambient mana effortlessly to sharpen spell consistency." },
+    { "name": "Combat Instincts", "tag": "Reflex", "description": "Reacts instinctively to sudden flanks and feints in close quarters." },
+    { "name": "Ancient Knowledge", "tag": "Lore", "description": "Recognizes forgotten runes, monsters, and lost tactical weaknesses." },
+    { "name": "Iron Discipline", "tag": "Will", "description": "Resists fear, fatigue, and disorienting hexes under heavy pressure." },
+    { "name": "Fortune's Whisper", "tag": "Luck", "description": "Slightly tilts narrow escapes and desperate strikes in their favor." }
+  ]
+}

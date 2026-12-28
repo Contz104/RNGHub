@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASS RNG — Fantasy RPG Character Identity Generator | RNGHub</title>
+  <meta name="description" content="CLASS RNG by Starless Studio (CONTZ104). Generate fantasy RPG classes, races, origins, elements, abilities, stats, rarity tiers, and lore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/responsive.css?v=1.0.0" />
+</head>
+<body>
+  <!-- A. Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-icon" aria-hidden="true">⚔</span>
+        <div>
+          <div class="brand-title">CLASS <span class="gold">RNG</span></div>
+          <div class="brand-sub">Fantasy RPG Identity Generator</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- B. Hero Section -->
+    <section class="pixel-card hero-card" aria-label="CLASS RNG Introduction">
+      <p class="eyebrow">STARLESS STUDIO // DARK FANTASY</p>
+      <h1 class="hero-title">FORGE YOUR <span class="gold">LEGEND</span></h1>
+      <p class="hero-desc">
+        Roll complete fantasy RPG character identities across 20 classes, 14 races, 10 origins, 12 elements, balanced stats, compatible abilities, and 7 rarity tiers from Common to Divine.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">
+        GENERATE CHARACTER
+      </button>
+    </section>
+
+    <!-- C. Generation Panel -->
+    <section class="pixel-card gen-panel" aria-label="Generation Options">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">ROLL CONFIGURATION</p>
+          <h2 class="section-title">GENERATION PANEL</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="class">Class Focused (by Category)</option>
+            <option value="element">Element Focused</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="classCategoryWrap">
+          <label for="classCategorySelect">Preferred Class Category</label>
+          <select id="classCategorySelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="elementWrap">
+          <label for="elementSelect">Preferred Element</label>
+          <select id="elementSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">GENERATE</button>
+        <button type="button" class="btn btn-ghost" id="resetPrefsBtn">RESET OPTIONS</button>
+      </div>
+    </section>
+
+    <!-- Empty Prompt Before First Roll -->
+    <section class="pixel-card empty-card" id="emptyState">
+      <p class="empty-text">No character rolled yet. Press <strong>GENERATE CHARACTER</strong> above to awaken your first fantasy identity.</p>
+    </section>
+
+    <!-- D. Result Panel -->
+    <section class="pixel-card result-card hidden" id="resultSection" aria-label="Generated Character Result">
+      <div class="result-header">
+        <div>
+          <div class="result-id" id="resId">CRNG-0000</div>
+          <h2 class="char-name" id="resName">Character Name</h2>
+          <div class="char-subtitle">
+            <span id="resClassTitle" class="gold">Class Title</span>
+            <span class="sep">◆</span>
+            <span id="resRole">Role</span>
+          </div>
+        </div>
+        <span class="rarity-badge rarity-common" id="resRarityBadge">COMMON</span>
+      </div>
+
+      <div class="result-layout">
+        <!-- Left Column: Portrait & Core Attributes -->
+        <div class="result-left">
+          <div class="portrait-frame">
+            <img
+              src="assets/portraits/class-placeholder.svg"
+              alt="Character class portrait placeholder"
+              id="resPortrait"
+              class="portrait-img"
+            />
+            <span class="portrait-cap">PIXEL PORTRAIT PLACEHOLDER</span>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-tile">
+              <span class="meta-k">RACE</span>
+              <span class="meta-v" id="resRace">--</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-k">ORIGIN</span>
+              <span class="meta-v" id="resOrigin">--</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-k">ELEMENT</span>
+              <span class="meta-v" id="resElement">--</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-k">SPECIALIZATION</span>
+              <span class="meta-v" id="resSpec">--</span>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="box-title">CHARACTER STATISTICS</h3>
+            <div class="stats-grid" id="resStatsGrid"></div>
+            <div class="stat-avg" id="resStatAvg">AVG -- / 100</div>
+          </div>
+        </div>
+
+        <!-- Right Column: Class Details, Abilities & Lore -->
+        <div class="result-right">
+          <div class="detail-box">
+            <h3 class="box-title">CLASS OVERVIEW</h3>
+            <p class="box-text" id="resClassDesc"></p>
+            <div class="sw-grid">
+              <div>
+                <span class="mini-label">STRENGTHS</span>
+                <div class="tag-list" id="resStrengths"></div>
+              </div>
+              <div>
+                <span class="mini-label">WEAKNESSES</span>
+                <div class="tag-list" id="resWeaknesses"></div>
+              </div>
+            </div>
+            <p class="style-note"><strong>Combat Style:</strong> <span id="resCombatStyle"></span></p>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="box-title">MAIN ABILITIES</h3>
+            <div class="ability-list" id="resMainAbilities"></div>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="box-title">PASSIVE ABILITIES</h3>
+            <div class="ability-list" id="resPassiveAbilities"></div>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="box-title">BACKGROUND STORY</h3>
+            <p class="box-text" id="resStory"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveCharBtn">SAVE CHARACTER</button>
+        <button type="button" class="btn btn-secondary" id="copyDetailsBtn">COPY DETAILS</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <!-- E. Generation History & Saved Characters -->
+    <section class="pixel-card history-panel" aria-label="Saved Characters and History">
+      <div class="panel-head history-head">
+        <div>
+          <p class="eyebrow">LOCAL ARCHIVE</p>
+          <h2 class="section-title">CHARACTER LOG</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>CLASS RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/rarity.js?v=1.0.0"></script>
+  <script src="js/stats.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/main.js?v=1.0.0"></script>
+</body>
+</html>

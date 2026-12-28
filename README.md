@@ -4,7 +4,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** 1.0.0 (Phase 2 — HER RNG Integrated)
+- **Version:** 1.0.0 (Phase 3 — HER RNG & CLASS RNG Available)
 - **Hosting:** GitHub Pages (`https://contz104.github.io/RNGHub/`)
 - **Target Cost:** RM0 (Free-First)
 
@@ -15,7 +15,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 | # | Generator | Category | Status | Path |
 |---|---|---|---|---|
 | 1 | **HER RNG** | Character Generator | **Available** | `herRNG/index.html` |
-| 2 | **CLASS RNG** | Fantasy RPG | Coming Soon | Planned (`classRNG/`) |
+| 2 | **CLASS RNG** | Fantasy RPG | **Available** | `classRNG/index.html` |
 | 3 | **KINGDOM RNG** | World Generator | Coming Soon | Planned (`kingdomRNG/`) |
 | 4 | **CYBER RNG** | Cyberpunk | Coming Soon | Planned (`cyberRNG/`) |
 | 5 | **CREATURE RNG** | Fantasy Creature | Coming Soon | Planned (`creatureRNG/`) |

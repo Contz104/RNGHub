@@ -3,449 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HER RNG — Your Profile. Your Random Match.</title>
-  <meta name="description" content="HER RNG by Starless Studio (CONTZ). Fictional girlfriend character RNG generator powered by local JSON datasets and browser LocalStorage." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.2.0" />
+  <meta http-equiv="refresh" content="0; url=RNGHub/index.html" />
+  <title>RNGHub — Your World. Your Randomness.</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0B0B0B;
+      color: #FFFFFF;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding: 24px;
+    }
+    .box {
+      border: 3px solid #C9A84C;
+      background: #151515;
+      padding: 28px 24px;
+      max-width: 420px;
+    }
+    h1 { color: #C9A84C; margin: 0 0 8px; letter-spacing: 0.08em; }
+    p { color: #AAAAAA; font-size: 14px; margin: 0 0 18px; }
+    a {
+      display: inline-block;
+      margin: 6px;
+      padding: 10px 14px;
+      color: #120E07;
+      background: #C9A84C;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a.alt {
+      background: #2D1847;
+      color: #FFFFFF;
+      border: 2px solid #9B6FD4;
+    }
+  </style>
+  <script>
+    window.location.replace("RNGHub/index.html");
+  </script>
 </head>
 <body>
-  <div class="scanline-overlay" id="scanlineOverlay" aria-hidden="true"></div>
-
-  <!-- Top Navigation / Status Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button type="button" class="brand-mini" id="brandHomeBtn" aria-label="Return to HER RNG home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>HER RNG</span>
-      </button>
-
-      <div class="topbar-actions">
-        <span class="phase-pill">v1.1.0</span>
-        <button type="button" class="btn-chip" id="toggleScanlinesBtn" title="Toggle CRT scanlines" aria-pressed="true">
-          CRT: ON
-        </button>
-        <button type="button" class="btn-chip" id="openHistoryBtn" title="View recent generation history">
-          HISTORY (<span id="historyCount">0</span>)
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Step Navigation Bar -->
-  <nav class="step-nav" aria-label="Application flow">
-    <div class="step-nav-inner">
-      <button type="button" class="step-btn is-active" data-nav-view="landing">01. LANDING</button>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <button type="button" class="step-btn" data-nav-view="profile">02. PROFILE</button>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <button type="button" class="step-btn" data-nav-view="generating">03. GENERATION</button>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <button type="button" class="step-btn" data-nav-view="result">04. RESULT</button>
-    </div>
-  </nav>
-
-  <main class="app-shell">
-    <!-- A. LANDING PAGE -->
-    <section id="view-landing" class="view view-active" aria-label="Landing Page">
-      <div class="pixel-card hero-card">
-        <div class="hero-badge">STARLESS STUDIO // v1.1.0 PIXEL GIRLFRIEND UPDATE</div>
-
-        <div class="logo-wrap" aria-label="HER RNG Logo Placeholder">
-          <div class="logo-icon">
-            <img src="assets/placeholders/logo-placeholder.svg" alt="HER RNG logo placeholder" width="52" height="52" class="pixel-img" />
-          </div>
-          <h1 class="logo-title">HER <span class="gold">RNG</span></h1>
-        </div>
-
-        <p class="tagline">Your Profile. Your Random Match.</p>
-
-        <p class="hero-intro">
-          Enter your personal profile, pick your personality and interests, and let the RNG engine roll a unique fictional adult character—complete with traits, background, favourite things, and an entertainment-only compatibility score.
-        </p>
-
-        <div class="hero-features">
-          <div class="feat-box">
-            <span class="feat-key">01</span>
-            <span>Profile + RNG Blend</span>
-          </div>
-          <div class="feat-box">
-            <span class="feat-key">02</span>
-            <span>100% Local Browser</span>
-          </div>
-          <div class="feat-box">
-            <span class="feat-key">03</span>
-            <span>Purely For Fun</span>
-          </div>
-        </div>
-
-        <div class="hero-cta-group">
-          <button type="button" class="btn btn-primary btn-lg" id="startGeneratingBtn">
-            START GENERATING
-          </button>
-          <button type="button" class="btn btn-secondary hidden" id="viewLastMatchBtn">
-            VIEW LAST MATCH
-          </button>
-        </div>
-
-        <p class="privacy-note">
-          Developer: <strong>CONTZ</strong> · Studio: <strong>STARLESS STUDIO</strong><br />
-          No server, no database, no login. Everything stays locally in your browser.
-        </p>
-      </div>
-    </section>
-
-    <!-- B. PROFILE SETUP PAGE (Phase 1 Intact) -->
-    <section id="view-profile" class="view" aria-label="Profile Setup Page">
-      <div class="pixel-card">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">STEP 02 // USER PROFILE SYSTEM</p>
-            <h2 class="section-title">PROFILE SETUP</h2>
-          </div>
-          <span class="saved-indicator" id="profileSavedBadge">UNSAVED</span>
-        </div>
-
-        <form id="profileForm" novalidate>
-          <!-- Basic Info Grid -->
-          <div class="form-grid">
-            <div class="field-group">
-              <label for="userName">Name <span class="req">*</span></label>
-              <input type="text" id="userName" name="name" maxlength="40" placeholder="e.g. Contz" required />
-              <span class="field-error" id="err-name"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="userAge">Age <span class="req">*</span></label>
-              <input type="number" id="userAge" name="age" min="16" max="99" step="1" placeholder="e.g. 21" required />
-              <span class="field-error" id="err-age"></span>
-            </div>
-
-            <div class="field-group field-span-2">
-              <label for="userOccupation">Occupation / Study Status <span class="req">*</span></label>
-              <input type="text" id="userOccupation" name="occupation" maxlength="60" placeholder="e.g. CS Student / Indie Developer" required />
-              <span class="field-error" id="err-occupation"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="userHeight">Height (cm) <span class="req">*</span></label>
-              <input type="number" id="userHeight" name="height" min="50" max="250" step="0.1" placeholder="e.g. 170" required />
-              <span class="field-error" id="err-height"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="userWeight">Weight (kg) <span class="req">*</span></label>
-              <input type="number" id="userWeight" name="weight" min="20" max="300" step="0.1" placeholder="e.g. 62" required />
-              <span class="field-error" id="err-weight"></span>
-            </div>
-          </div>
-
-          <div class="info-callout">
-            Height and weight are stored as profile information only and are <strong>never</strong> used to judge physical attractiveness, personal worth, or compatibility.
-          </div>
-
-          <!-- Lifestyle Selector -->
-          <div class="field-block">
-            <label class="block-label" for="userLifestyle">Lifestyle Rhythm <span class="opt">Optional</span></label>
-            <select id="userLifestyle" name="lifestyle">
-              <option value="Balanced">Balanced</option>
-              <option value="Night Owl">Night Owl</option>
-              <option value="Early Bird">Early Bird</option>
-              <option value="Cozy Homebody">Cozy Homebody</option>
-              <option value="Spontaneous">Spontaneous</option>
-            </select>
-          </div>
-
-          <!-- Why Looking For a Girlfriend -->
-          <div class="field-block">
-            <label class="block-label" for="userReason">Why Are You Looking For a Girlfriend? <span class="opt">Optional</span></label>
-            <select id="userReason" name="reason">
-              <option value="">-- Choose a reason --</option>
-              <option value="Want someone to share daily life with">Want someone to share daily life with</option>
-              <option value="Looking for a gaming / hobby partner">Looking for a gaming / hobby partner</option>
-              <option value="Tired of being single, ready to meet someone">Tired of being single, ready to meet someone</option>
-              <option value="Want genuine support & deep late-night talks">Want genuine support &amp; deep late-night talks</option>
-              <option value="Looking for someone who matches my vibe">Looking for someone who matches my vibe</option>
-              <option value="Want a partner for cafés & weekend adventures">Want a partner for cafés &amp; weekend adventures</option>
-              <option value="Just curious to see my random match">Just curious to see my random match</option>
-              <option value="Apparently, the only reason I'm single is because I don't have a gaming laptop.">Apparently, the only reason I'm single is because I don't have a gaming laptop.</option>
-              <option value="Other">Other</option>
-            </select>
-            <input type="text" id="userReasonNote" name="reasonNote" class="hidden" maxlength="100" placeholder="Write your own reason..." />
-          </div>
-
-          <!-- Personality Multi-select -->
-          <div class="field-block">
-            <div class="block-label-row">
-              <label class="block-label">Personality <span class="req">*</span></label>
-              <span class="helper-count">Select 1–3 traits (<span id="personalityCount">0</span>/3)</span>
-            </div>
-            <div class="chip-grid" id="personalityChips" role="group" aria-label="Personality options"></div>
-            <span class="field-error" id="err-personalities"></span>
-          </div>
-
-          <!-- Interest Multi-select -->
-          <div class="field-block">
-            <div class="block-label-row">
-              <label class="block-label">Interests <span class="req">*</span></label>
-              <span class="helper-count">Select 1 or more (<span id="interestCount">0</span> selected)</span>
-            </div>
-            <div class="chip-grid" id="interestChips" role="group" aria-label="Interest options"></div>
-            <span class="field-error" id="err-interests"></span>
-          </div>
-
-          <!-- Hobbies Input + Tags -->
-          <div class="field-block">
-            <div class="block-label-row">
-              <label class="block-label" for="hobbyInput">Hobbies <span class="opt">Optional</span></label>
-              <span class="helper-count">Press Enter or Add</span>
-            </div>
-            <div class="hobby-input-row">
-              <input type="text" id="hobbyInput" maxlength="32" placeholder="e.g. Retro gaming, sketching" />
-              <button type="button" class="btn btn-secondary btn-sm" id="addHobbyBtn">ADD</button>
-            </div>
-            <div class="selected-tags" id="selectedHobbies" aria-live="polite"></div>
-            <div class="quick-hobbies" id="quickHobbies">
-              <span class="quick-label">Quick add:</span>
-            </div>
-          </div>
-
-          <!-- Actions -->
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-lg" id="confirmProfileBtn">
-              GENERATE MATCH
-            </button>
-            <div class="form-actions-sub">
-              <button type="button" class="btn btn-ghost" id="saveProfileOnlyBtn">SAVE PROFILE</button>
-              <button type="button" class="btn btn-ghost" id="resetProfileBtn">RESET FORM</button>
-              <button type="button" class="btn btn-danger-ghost" id="clearAllDataBtn">CLEAR STORED PROFILE</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- C. GENERATION PAGE -->
-    <section id="view-generating" class="view" aria-label="Generation Page" aria-live="polite">
-      <div class="pixel-card gen-card">
-        <p class="eyebrow">STEP 03 // RNG ENGINE</p>
-        <h2 class="section-title gen-title">ROLLING MATCH<span class="blink-dots">...</span></h2>
-
-        <div class="gen-viewport">
-          <div class="gen-sprite-frame" aria-hidden="true">
-            <span class="gen-qmark">?</span>
-          </div>
-          <div class="gen-cycle-info">
-            <div class="cycle-row">
-              <span class="cycle-key">NAME</span>
-              <span class="cycle-val gold" id="cycleName">--------</span>
-            </div>
-            <div class="cycle-row">
-              <span class="cycle-key">CLASS</span>
-              <span class="cycle-val" id="cycleOccupation">--------</span>
-            </div>
-            <div class="cycle-row">
-              <span class="cycle-key">TRAIT</span>
-              <span class="cycle-val purple-text" id="cyclePersonality">--------</span>
-            </div>
-            <div class="cycle-row">
-              <span class="cycle-key">SYNC</span>
-              <span class="cycle-val" id="cycleInterest">--------</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pixel-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="genProgressBar">
-          <div class="pixel-progress-fill" id="genProgressFill"></div>
-        </div>
-
-        <p class="gen-status" id="genStatusText">Reading local player profile...</p>
-      </div>
-    </section>
-
-    <!-- D. RESULT PAGE -->
-    <section id="view-result" class="view" aria-label="Character Result Page">
-      <div class="pixel-card result-card">
-        <div class="result-top-bar">
-          <div>
-            <p class="eyebrow">STEP 04 // CHARACTER GENERATED</p>
-            <h2 class="char-name" id="resName">Character Name</h2>
-          </div>
-          <div class="roll-badge" id="resCharId">HRNG-001-0000</div>
-        </div>
-
-        <div class="result-layout">
-          <!-- Left Column: Pixel-Art Portrait + Image Controls + Quick Stats + Compatibility -->
-          <div class="result-visual-col">
-            <div class="artwork-placeholder portrait-frame" aria-label="Character pixel-art portrait">
-              <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
-              <img
-                src="assets/placeholders/character-placeholder.svg"
-                alt="Generated character portrait"
-                id="resPortraitImg"
-                class="portrait-img"
-              />
-              <div class="portrait-loading hidden" id="resPortraitLoading" aria-live="polite">
-                <span class="gen-qmark small-q">?</span>
-                <span>GENERATING PIXEL ART...</span>
-              </div>
-              <span class="placeholder-sub" id="resImgCaption">Temporary placeholder — generate or upload artwork</span>
-            </div>
-
-            <div class="img-controls-grid">
-              <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">
-                GENERATE IMAGE
-              </button>
-              <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">
-                REGENERATE IMAGE
-              </button>
-              <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">
-                UPLOAD IMAGE
-              </button>
-              <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">
-                RESTORE DEFAULT
-              </button>
-              <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
-            </div>
-            <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
-
-            <div class="quick-stats-grid">
-              <div class="stat-tile">
-                <span class="stat-k">AGE</span>
-                <span class="stat-v" id="resAge">--</span>
-              </div>
-              <div class="stat-tile">
-                <span class="stat-k">HEIGHT</span>
-                <span class="stat-v" id="resHeight">-- cm</span>
-              </div>
-              <div class="stat-tile stat-span-2">
-                <span class="stat-k">OCCUPATION</span>
-                <span class="stat-v" id="resOccupation">--</span>
-              </div>
-              <div class="stat-tile stat-span-2">
-                <span class="stat-k">LIFESTYLE</span>
-                <span class="stat-v" id="resLifestyle">--</span>
-              </div>
-            </div>
-
-            <div class="compat-box">
-              <div class="compat-header">
-                <span class="compat-label">COMPATIBILITY</span>
-                <span class="compat-score" id="resCompatScore">0%</span>
-              </div>
-              <div class="pixel-progress compat-bar">
-                <div class="pixel-progress-fill compat-fill" id="resCompatFill"></div>
-              </div>
-              <div class="compat-tier" id="resCompatTier">CALCULATING...</div>
-              <p class="compat-desc" id="resCompatDesc"></p>
-              <div class="compat-breakdown" id="resCompatBreakdown"></div>
-              <p class="compat-disclaimer">
-                Fictional entertainment score only. Not a scientifically accurate relationship prediction.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right Column: Detailed Character Profile -->
-          <div class="result-info-col">
-            <div class="detail-panel">
-              <h3 class="panel-title">PERSONALITY</h3>
-              <div class="personality-row">
-                <span class="badge badge-gold" id="resPrimaryPersonality">Cheerful</span>
-                <div id="resSecondaryTraits" class="inline-badges"></div>
-              </div>
-              <p class="panel-text" id="resPersonalityDesc"></p>
-              <p class="shared-hint" id="resInteractionSummary"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">BACKGROUND</h3>
-              <p class="panel-text" id="resBackground"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">WHY SHE'S LOOKING FOR A BF</h3>
-              <p class="panel-text" id="resBfReason"></p>
-              <p class="shared-hint" id="resUserReasonHint"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">INTERESTS</h3>
-              <div class="tag-list" id="resInterests"></div>
-              <p class="shared-hint" id="resSharedInterestsHint"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">HOBBIES</h3>
-              <div class="tag-list" id="resHobbies"></div>
-              <p class="shared-hint" id="resSharedHobbiesHint"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">FAVOURITE THINGS</h3>
-              <div class="summary-grid" id="resFavourites"></div>
-            </div>
-
-            <div class="detail-panel">
-              <div class="prompt-panel-head">
-                <h3 class="panel-title">PIXEL ART IMAGE PROMPT</h3>
-                <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
-              </div>
-              <p class="prompt-text" id="resPromptText"></p>
-              <p class="compat-disclaimer">
-                Free provider: Pollinations.ai Classic (no API key, ~1 image / 45s per IP). You can also copy this prompt or upload your own artwork.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="result-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="generateAgainBtn">
-            GENERATE AGAIN
-          </button>
-          <button type="button" class="btn btn-secondary btn-lg" id="backToProfileBtn">
-            BACK TO PROFILE
-          </button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Generation History Modal -->
-  <div class="modal-backdrop hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
-    <div class="pixel-card modal-card">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">LOCAL LOG</p>
-          <h2 class="section-title" id="historyModalTitle">GENERATION HISTORY</h2>
-        </div>
-        <button type="button" class="btn-chip" id="closeHistoryBtn" aria-label="Close history">✕ CLOSE</button>
-      </div>
-      <div class="history-list" id="historyList"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">CLEAR HISTORY</button>
-      </div>
-    </div>
+  <div class="box">
+    <h1>RNGHUB</h1>
+    <p>Redirecting to RNGHub...</p>
+    <a href="RNGHub/index.html">Open RNGHub</a>
+    <a href="herRNG/index.html" class="alt">Open HER RNG</a>
   </div>
-
-  <!-- Toast Notification -->
-  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>HER RNG v1.1.0</span>
-      <span class="footer-sep">◆</span>
-      <span>DEV: CONTZ</span>
-      <span class="footer-sep">◆</span>
-      <span>STARLESS STUDIO</span>
-    </div>
-  </footer>
-
-  <script src="js/storage.js?v=1.2.1"></script>
-  <script src="js/compatibility.js?v=1.2.1"></script>
-  <script src="js/rng.js?v=1.2.1"></script>
-  <script src="js/image-generator.js?v=1.2.1"></script>
-  <script src="js/app.js?v=1.2.1"></script>
 </body>
 </html>

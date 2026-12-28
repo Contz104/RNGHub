@@ -184,6 +184,19 @@ body {
   border: 2px solid var(--gold-dark);
 }
 
+.back-hub-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  border-color: var(--gold-dark);
+  color: var(--gold-light);
+}
+
+.back-hub-link:hover {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
 /* ==========================================================================
    Step Navigation Bar (Phase 1 Flow)
    ========================================================================== */

@@ -483,6 +483,12 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.status-badge.is-available {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(121, 184, 140, 0.12);
+}
+
 .status-badge.is-pending {
   border-color: var(--gold-dark);
   color: var(--gold-light);

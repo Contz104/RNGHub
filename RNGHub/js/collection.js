@@ -8,18 +8,18 @@
 
   const GENERATOR_REGISTRY = [
     {
-      id: "herRNG",
+      id: "her-rng",
       name: "HER RNG",
       description: "Generate fictional character profiles.",
       category: "Character Generator",
-      folderPath: "../index.html",
+      folderPath: "../herRNG/index.html",
       plannedFolder: "herRNG/",
-      status: "existing_pending",
-      statusLabel: "Existing Project / Integration Pending",
+      status: "available",
+      statusLabel: "Available",
       featured: true,
       icon: "♥",
       accent: "gold",
-      thumbnailPath: "../assets/placeholders/logo-placeholder.svg",
+      thumbnailPath: "../herRNG/assets/placeholders/logo-placeholder.svg",
     },
     {
       id: "classRNG",
@@ -138,10 +138,10 @@
   let activeCategory = "All";
 
   function buildCard(gen, onComingSoon) {
-    const isExisting = gen.status === "existing_pending" && Boolean(gen.folderPath);
+    const isAvailable = gen.status === "available" && Boolean(gen.folderPath);
 
     const card = document.createElement("article");
-    card.className = isExisting ? "gen-card is-existing" : "gen-card";
+    card.className = isAvailable ? "gen-card is-existing" : "gen-card";
     card.dataset.generatorId = gen.id;
 
     const top = document.createElement("div");
@@ -153,7 +153,7 @@
     icon.textContent = gen.icon || "◆";
 
     const badge = document.createElement("span");
-    badge.className = isExisting ? "status-badge is-pending" : "status-badge";
+    badge.className = isAvailable ? "status-badge is-available" : "status-badge";
     badge.textContent = gen.statusLabel;
 
     top.appendChild(icon);
@@ -179,7 +179,7 @@
     desc.textContent = gen.description;
 
     let btn;
-    if (isExisting) {
+    if (isAvailable) {
       btn = document.createElement("a");
       btn.href = gen.folderPath;
       btn.className = "btn btn-primary";
@@ -248,7 +248,7 @@
     const existingEl = document.getElementById("statExisting");
     if (totalEl) totalEl.textContent = String(GENERATOR_REGISTRY.length);
     if (existingEl) {
-      const count = GENERATOR_REGISTRY.filter((g) => g.status === "existing_pending").length;
+      const count = GENERATOR_REGISTRY.filter((g) => g.status === "available").length;
       existingEl.textContent = String(count);
     }
   }

@@ -1,88 +1,81 @@
-# HER RNG v1.1.0 — Pixel Girlfriend Update
+# RNGHub — Your World. Your Randomness.
 
-> **Your Profile. Your Random Match.**
+A unified retro pixel-art collection platform bringing **nine independent RNG generators** together under one free-first static website.
 
-A retro pixel-art fictional girlfriend character RNG generator built with HTML5, CSS3, Vanilla JavaScript, local JSON datasets, and browser `LocalStorage`.
-
-- **Developer:** CONTZ
+- **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** **v1.1.0** (*Pixel Girlfriend Update*)
-- **Hosting:** GitHub Pages (static site, no backend required)
+- **Version:** 1.0.0 (Phase 2 — HER RNG Integrated)
+- **Hosting:** GitHub Pages (`https://contz104.github.io/RNGHub/`)
+- **Target Cost:** RM0 (Free-First)
 
 ---
 
-## What's New in v1.1.0
+## Available Generators
 
-- **Malaysian Female Name Database:** Replaced generic names with a diverse Malaysian female name generator featuring 60+ given names (including Alya, Aisyah, Nurin, Hana, Sofea, Amira, Balqis, Damia, Iman, Maisarah, Nadhirah, Qistina, Syafiqa, Farah, Natasha, Humaira, Zara, Batrisyia, Aqilah, Adelia, Nurul, Ain, Hani, Sabrina, Mariam, Aleesya, Insyirah, Yasmin, Dania, and more) with natural two-part combinations and anti-repeat logic.
-- **Malaysian-Inspired Character Identity:** Added subtle Malaysian background flavor (e.g., KL cafés, Penang/Melaka trips, local favourite foods) while keeping varied, believable fictional lifestyles.
-- **AI Pixel Art Character Image Generator (Modular):**
-  - Builds a detailed 2D anime-inspired retro pixel-art portrait prompt from each character's age, personality, occupation, interests, appearance descriptors, and backdrop.
-  - Supports **GENERATE IMAGE**, **REGENERATE IMAGE** (never alters character stats/personality), **UPLOAD IMAGE**, **RESTORE DEFAULT**, and **COPY PROMPT**.
-- **Image Upload & Compression:** Compresses user-uploaded PNG/JPG/WebP portraits via HTML5 `<canvas>` (max `480px`, JPEG quality `0.78`) and stores up to 10 recent character images separately in `LocalStorage` to protect quota.
-- **Backward Compatibility:** Preserves all v1.0.0 features — Landing Page, Profile Setup validation, 40/30/30 compatibility calculation (height/weight never used), generation history (up to 15 entries), CRT toggle, and reduced-motion accessibility.
+| # | Generator | Category | Status | Path |
+|---|---|---|---|---|
+| 1 | **HER RNG** | Character Generator | **Available** | `herRNG/index.html` |
+| 2 | **CLASS RNG** | Fantasy RPG | Coming Soon | Planned (`classRNG/`) |
+| 3 | **KINGDOM RNG** | World Generator | Coming Soon | Planned (`kingdomRNG/`) |
+| 4 | **CYBER RNG** | Cyberpunk | Coming Soon | Planned (`cyberRNG/`) |
+| 5 | **CREATURE RNG** | Fantasy Creature | Coming Soon | Planned (`creatureRNG/`) |
+| 6 | **ADVENTURER RNG** | Character Generator | Coming Soon | Planned (`adventurerRNG/`) |
+| 7 | **LIFE RNG** | Life Scenario | Coming Soon | Planned (`lifeRNG/`) |
+| 8 | **RELIC RNG** | Artifact Generator | Coming Soon | Planned (`relicRNG/`) |
+| 9 | **GUILD RNG** | Organization Generator | Coming Soon | Planned (`guildRNG/`) |
 
----
-
-## Free AI Image Generation Provider & Limitations
-
-- **Default Provider:** [Pollinations.ai](https://pollinations.ai) Classic free tier (no API key, no account, no backend, no secret keys exposed in browser).
-- **Endpoint Format:** `https://image.pollinations.ai/prompt/{encodedPrompt}?width=512&height=640&seed={seed}&nologo=true`
-- **Free-Tier Limitations:**
-  - Rate limit of roughly **1 image every 45 seconds per IP address** (enforced with a friendly cooldown message in the app).
-  - Resolution capped within `768×768` (the app requests `512×640` portrait ratio).
-  - Service availability can fluctuate on the free tier.
-- **Graceful Fallback:** If the provider is busy, rate-limited, or offline, the app remains 100% functional — users can copy the generated pixel-art prompt, upload their own artwork, or restore the default placeholder at any time.
-- **Modular Architecture:** Providers are registered inside [js/image-generator.js](file:///d:/projectRNG/js/image-generator.js) (`pollinations`, `prompt_only`) so future providers can be plugged in easily without rewriting the UI.
+### About HER RNG
+HER RNG (`herRNG/`) is a Malaysian-inspired fictional girlfriend character generator featuring user profile setup, validation, 40/30/30 entertainment-only compatibility scoring, "Why looking for a GF/BF" prompts, generation history, local JSON datasets, and optional free AI pixel-art portrait generation (Pollinations.ai Classic tier + prompt copy & compressed image upload fallbacks).
 
 ---
 
 ## Project Structure
 
 ```text
-.
-├── index.html
+projectRNG/
+├── .github/workflows/static.yml
 ├── .nojekyll
+├── index.html                  # Redirects to RNGHub/index.html
 ├── README.md
 ├── assets/
-│   └── placeholders/
-│       ├── logo-placeholder.svg
-│       └── character-placeholder.svg
-├── css/
-│   └── styles.css
-├── js/
-│   ├── storage.js          # LocalStorage wrapper (profile, history, capped images)
-│   ├── compatibility.js    # 40/30/30 entertainment-only compatibility calculator
-│   ├── rng.js              # Malaysian character RNG engine (ages 18–30)
-│   ├── image-generator.js  # Modular AI pixel-art generator, prompt builder & compressor
-│   └── app.js              # UI controller, animations & image controls
-└── data/
-    ├── config.json
-    ├── names.json          # Malaysian female name database
-    ├── occupations.json
-    ├── personalities.json
-    └── traits.json         # Interests, hobbies, favourites, appearance & backgrounds
+│   ├── logo/rnghub-logo.svg
+│   └── shared/theme.css
+├── RNGHub/                     # Central hub website
+│   ├── index.html
+│   ├── css/
+│   │   ├── style.css
+│   │   └── responsive.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── navigation.js
+│   │   └── collection.js
+│   └── assets/
+│       └── logo/rnghub-logo.svg
+└── herRNG/                     # Standalone integrated HER RNG v1.2.1
+    ├── index.html
+    ├── README.md
+    ├── css/
+    ├── js/
+    ├── data/
+    └── assets/
 ```
 
 ---
 
-## Local Development
+## Technologies Used
+
+- HTML5, CSS3 & Vanilla JavaScript (zero frameworks, zero mandatory backend)
+- Local JSON datasets per generator
+- Browser `LocalStorage` for profiles, preferences, and saved results
+- GitHub Pages static hosting
+
+---
+
+## Run Locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`.
-
----
-
-## Known Limitations
-
-- Pollinations.ai free tier rate-limits to ~1 image per 45 seconds per IP and may occasionally time out under heavy load.
-- AI-generated remote URLs require an internet connection to reload; compressed uploaded portraits work completely offline.
-- `LocalStorage` caps stored portrait entries at 10 recent characters to stay within browser storage limits.
-
----
-
-## Disclaimer
-
-HER RNG is built purely for entertainment and fictional character generation. Height and weight are profile fields only and are never used to judge physical attractiveness, personal worth, or compatibility. The compatibility percentage is fictional and not a scientific relationship prediction.
+- **RNGHub:** `http://localhost:8000/` (redirects to `RNGHub/index.html`)
+- **HER RNG directly:** `http://localhost:8000/herRNG/`

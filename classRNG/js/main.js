@@ -28,7 +28,7 @@
       "resClassDesc", "resStrengths", "resWeaknesses", "resCombatStyle",
       "resMainAbilities", "resPassiveAbilities",
       "resStatsGrid", "resStatAvg", "resStory",
-      "generateAgainBtn", "saveCharBtn", "copyDetailsBtn",
+      "generateAgainBtn", "saveCharBtn", "downloadPngBtn", "printPdfBtn", "copyDetailsBtn",
       "tabSavedBtn", "tabHistoryBtn", "savedCount", "historyCount",
       "historyList", "clearHistoryBtn",
       "toast",
@@ -345,6 +345,17 @@
       } else {
         showToast("Could not save character");
       }
+    });
+
+    els.downloadPngBtn.addEventListener("click", () => {
+      if (!state.currentChar || !window.ClassRngExport) return;
+      const ok = window.ClassRngExport.downloadCardPng(state.currentChar);
+      showToast(ok ? "Character card PNG downloaded!" : "Could not generate PNG card");
+    });
+
+    els.printPdfBtn.addEventListener("click", () => {
+      if (!state.currentChar || !window.ClassRngExport) return;
+      window.ClassRngExport.printPdfCard();
     });
 
     els.copyDetailsBtn.addEventListener("click", async () => {

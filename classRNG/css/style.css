@@ -631,3 +631,61 @@ select:focus { outline: none; border-color: var(--gold); }
   font-size: 8px;
   color: var(--text-muted);
 }
+
+/* Print-to-PDF: show only the character result card cleanly */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    background-image: none !important;
+  }
+
+  .topbar,
+  .hero-card,
+  .gen-panel,
+  .empty-card,
+  .history-panel,
+  .result-actions,
+  .footer,
+  .toast {
+    display: none !important;
+  }
+
+  .app-shell {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .result-card {
+    display: block !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: 3px solid #222222 !important;
+  }
+
+  .detail-box,
+  .meta-tile,
+  .portrait-frame,
+  .ability-item,
+  .tag {
+    background: #F6F6F6 !important;
+    color: #111111 !important;
+    border-color: #CCCCCC !important;
+  }
+
+  .char-name,
+  .box-text,
+  .ability-desc,
+  .stat-label,
+  .meta-v {
+    color: #111111 !important;
+  }
+
+  .box-title,
+  .ability-name,
+  .stat-val,
+  .gold {
+    color: #7D6424 !important;
+  }
+}

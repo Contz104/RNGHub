@@ -1,0 +1,9 @@
+{
+  "tiers": [
+    { "name": "Small Settlement", "min": 4500, "max": 28000, "settlements": "1 walled town and a handful of farming hamlets", "trait": "Close-knit community where families know each other by name." },
+    { "name": "Minor Kingdom", "min": 35000, "max": 180000, "settlements": "2–3 market towns and scattered border outposts", "trait": "Compact realm with agile administration and regional pride." },
+    { "name": "Established Kingdom", "min": 220000, "max": 950000, "settlements": "5–8 prosperous cities connected by paved roads", "trait": "Balanced urban artisans and steady rural heartlands." },
+    { "name": "Major Kingdom", "min": 1100000, "max": 4800000, "settlements": "A dozen major provinces and bustling port hubs", "trait": "Cosmopolitan population rich in guilds, scholars, and dialects." },
+    { "name": "Grand Empire", "min": 5200000, "max": 16500000, "settlements": "Sprawling regional capitals spanning vast territories", "trait": "Immense cultural diversity governed through layered provincial charters." }
+  ]
+}

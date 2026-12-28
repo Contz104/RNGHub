@@ -1,0 +1,154 @@
+{
+  "types": [
+    {
+      "id": "human-kingdom",
+      "name": "Human Kingdom",
+      "description": "A resilient realm built around fertile valleys, walled towns, and ambitious noble houses.",
+      "culture": ["Honor & Chivalry", "Craft Guilds", "Civic Pride"],
+      "preferredGovernments": ["Absolute Monarchy", "Feudal Monarchy", "Constitutional Monarchy"],
+      "typicalResources": ["Iron", "Agricultural Products", "Timber", "Silver"],
+      "specialTraits": ["Expansive trade roads linking distant borders", "Renowned knightly tournaments"],
+      "geoBias": ["Vast plains", "River basins", "Coastal regions"]
+    },
+    {
+      "id": "elven-kingdom",
+      "name": "Elven Kingdom",
+      "description": "An ancient woodland dominion where spire-cities weave seamlessly through towering canopies.",
+      "culture": ["Longevity & Patience", "Artistic Mastery", "Stewardship of Nature"],
+      "preferredGovernments": ["Council Government", "Elective Monarchy", "Absolute Monarchy"],
+      "typicalResources": ["Rare Herbs", "Timber", "Crystals", "Magical Minerals"],
+      "specialTraits": ["Living bridges grown from old-world trees", "Centuries-old botanical archives"],
+      "geoBias": ["Dense forests", "Ancient ruins", "River basins"]
+    },
+    {
+      "id": "dwarven-kingdom",
+      "name": "Dwarven Kingdom",
+      "description": "A fortified realm carved deep within granite peaks, echoing with hammers and furnace songs.",
+      "culture": ["Craftsmanship", "Ancestor Loyalty", "Oath-Keeping"],
+      "preferredGovernments": ["Council Government", "Elective Monarchy", "Feudal Monarchy"],
+      "typicalResources": ["Iron", "Gold", "Mithril", "Gemstones"],
+      "specialTraits": ["Great vaulted halls lit by amber braziers", "Unmatched stoneworking and metallurgy"],
+      "geoBias": ["Mountain ranges", "Underground caverns", "Volcanic lands"]
+    },
+    {
+      "id": "dark-kingdom",
+      "name": "Dark Kingdom",
+      "description": "A brooding domain shrouded in twilight mists, ruled through quiet intrigue and stern law.",
+      "culture": ["Resilience", "Secrecy", "Merit Through Strength"],
+      "preferredGovernments": ["Absolute Monarchy", "Imperial Rule", "Arcane Council"],
+      "typicalResources": ["Magical Minerals", "Iron", "Crystals", "Rare Herbs"],
+      "specialTraits": ["Obsidian watchtowers piercing permanent dusk", "Forbidden libraries guarded by wards"],
+      "geoBias": ["Magical wastelands", "Marshlands", "Volcanic lands"]
+    },
+    {
+      "id": "merchant-kingdom",
+      "name": "Merchant Kingdom",
+      "description": "A prosperous league of harbor towns and bustling plazas where trade contracts carry royal weight.",
+      "culture": ["Hospitality", "Innovation", "Civic Enterprise"],
+      "preferredGovernments": ["Merchant Council", "Constitutional Monarchy", "Elective Monarchy"],
+      "typicalResources": ["Silver", "Gold", "Gemstones", "Timber"],
+      "specialTraits": ["Grand spice and relic exchanges", "Coinage trusted across neighboring realms"],
+      "geoBias": ["Coastal regions", "Archipelagos", "River basins"]
+    },
+    {
+      "id": "ancient-empire",
+      "name": "Ancient Empire",
+      "description": "A storied sovereignty inheriting monumental aqueducts, marble roads, and forgotten doctrines.",
+      "culture": ["Legacy & Law", "Grand Architecture", "Scholarly Prestige"],
+      "preferredGovernments": ["Imperial Rule", "Absolute Monarchy", "Council Government"],
+      "typicalResources": ["Gold", "Iron", "Crystals", "Agricultural Products"],
+      "specialTraits": ["Monumental imperial highways still standing", "Vast codices of ancient history"],
+      "geoBias": ["Vast plains", "Ancient ruins", "River basins"]
+    },
+    {
+      "id": "desert-kingdom",
+      "name": "Desert Kingdom",
+      "description": "Sun-drenched citadels anchored around gleaming oases and ancient star-guided caravan trails.",
+      "culture": ["Astral Navigation", "Generosity to Travelers", "Storytelling"],
+      "preferredGovernments": ["Absolute Monarchy", "Tribal Confederation", "Merchant Council"],
+      "typicalResources": ["Gold", "Gemstones", "Rare Herbs", "Magical Minerals"],
+      "specialTraits": ["Subterranean aqueducts keeping oases lush", "Night markets illuminated by brass lanterns"],
+      "geoBias": ["Desert valleys", "Ancient ruins", "Mountain ranges"]
+    },
+    {
+      "id": "frozen-kingdom",
+      "name": "Frozen Kingdom",
+      "description": "A stoic northern domain framed by glacial fjords, hearthfire halls, and pale aurora skies.",
+      "culture": ["Endurance", "Community Warmth", "Oral Sagas"],
+      "preferredGovernments": ["Feudal Monarchy", "Tribal Confederation", "Absolute Monarchy"],
+      "typicalResources": ["Iron", "Silver", "Crystals", "Timber"],
+      "specialTraits": ["Hot-spring cities carved inside windbreaks", "Aurora festivals marking midwinter"],
+      "geoBias": ["Frozen tundra", "Mountain ranges", "Coastal regions"]
+    },
+    {
+      "id": "island-kingdom",
+      "name": "Island Kingdom",
+      "description": "A maritime crown uniting volcanic coves, coral harbors, and skilled open-sea navigators.",
+      "culture": ["Wayfaring", "Musical Tradition", "Coastal Harmony"],
+      "preferredGovernments": ["Constitutional Monarchy", "Merchant Council", "Elective Monarchy"],
+      "typicalResources": ["Timber", "Rare Herbs", "Agricultural Products", "Gemstones"],
+      "specialTraits": ["Fleet-wide lantern signals across straits", "Natural cliffside sea fortifications"],
+      "geoBias": ["Archipelagos", "Coastal regions", "Volcanic lands"]
+    },
+    {
+      "id": "mountain-kingdom",
+      "name": "Mountain Kingdom",
+      "description": "High-altitude keeps perched above sweeping clouds and winding switchback passes.",
+      "culture": ["Vigilance", "Independence", "Highland Craft"],
+      "preferredGovernments": ["Feudal Monarchy", "Elective Monarchy", "Council Government"],
+      "typicalResources": ["Iron", "Mithril", "Silver", "Crystals"],
+      "specialTraits": ["Signal beacons spanning every ridge", "Terraced valleys sheltered from storms"],
+      "geoBias": ["Mountain ranges", "Frozen tundra", "Ancient ruins"]
+    },
+    {
+      "id": "theocratic-kingdom",
+      "name": "Theocratic Kingdom",
+      "description": "A reverent state guided by sacred orders, tall bell-towers, and ancient civic vows.",
+      "culture": ["Devotion", "Charity & Healing", "Preservation of Relics"],
+      "preferredGovernments": ["Theocratic Rule", "Council Government", "Elective Monarchy"],
+      "typicalResources": ["Crystals", "Rare Herbs", "Gold", "Agricultural Products"],
+      "specialTraits": ["Sanctuary cities open to weary pilgrims", "Illuminated scriptoria preserving lore"],
+      "geoBias": ["River basins", "Mountain ranges", "Vast plains"]
+    },
+    {
+      "id": "arcane-kingdom",
+      "name": "Arcane Kingdom",
+      "description": "A luminous realm governed by academies where runic lanterns light every avenue.",
+      "culture": ["Curiosity", "Academic Merit", "Experimental Craft"],
+      "preferredGovernments": ["Arcane Council", "Council Government", "Constitutional Monarchy"],
+      "typicalResources": ["Crystals", "Magical Minerals", "Rare Herbs", "Silver"],
+      "specialTraits": ["Floating observatory towers above the capital", "Public mana conduits powering workshops"],
+      "geoBias": ["Floating islands", "Magical wastelands", "Ancient ruins"]
+    },
+    {
+      "id": "beastfolk-kingdom",
+      "name": "Beastfolk Kingdom",
+      "description": "A spirited realm of proud clans harmonized with wild plains, forests, and ancient totems.",
+      "culture": ["Kinship", "Respect for Nature", "Swift Honor"],
+      "preferredGovernments": ["Tribal Confederation", "Elective Monarchy", "Council Government"],
+      "typicalResources": ["Timber", "Rare Herbs", "Agricultural Products", "Gemstones"],
+      "specialTraits": ["Great seasonal gatherings uniting distant clans", "Natural scouts knowing every hidden trail"],
+      "geoBias": ["Dense forests", "Vast plains", "Marshlands"]
+    },
+    {
+      "id": "underground-kingdom",
+      "name": "Underground Kingdom",
+      "description": "A sprawling subterranean world glowing with bioluminescent flora and terraced caverns.",
+      "culture": ["Resourcefulness", "Quiet Solidarity", "Stone Artistry"],
+      "preferredGovernments": ["Council Government", "Absolute Monarchy", "Merchant Council"],
+      "typicalResources": ["Mithril", "Magical Minerals", "Gemstones", "Iron"],
+      "specialTraits": ["Glowing fungal gardens feeding entire districts", "Vast acoustic halls carrying distant chimes"],
+      "geoBias": ["Underground caverns", "Mountain ranges", "Volcanic lands"]
+    },
+    {
+      "id": "nomadic-confederation",
+      "name": "Nomadic Confederation",
+      "description": "A shifting alliance of mobile banner-clans united by seasonal routes and shared oaths.",
+      "culture": ["Freedom", "Oral History", "Equestrian Skill"],
+      "preferredGovernments": ["Tribal Confederation", "Elective Monarchy", "Council Government"],
+      "typicalResources": ["Agricultural Products", "Rare Herbs", "Silver", "Gemstones"],
+      "specialTraits": ["Portable pavilion capitals raised overnight", "Unmatched overland courier networks"],
+      "geoBias": ["Vast plains", "Desert valleys", "Frozen tundra"]
+    }
+  ]
+}

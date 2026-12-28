@@ -1,0 +1,14 @@
+{
+  "climates": [
+    { "name": "Tropical", "seasons": "Warm year-round with lush wet and brief dry seasons.", "challenge": "Heavy summer storms and humid storage conditions.", "description": "Sunlight and rain nurture vibrant flora across the entire calendar." },
+    { "name": "Temperate", "seasons": "Four balanced seasons with mild springs and crisp autumns.", "challenge": "Occasional winter frosts requiring steady harvests.", "description": "Even weather makes travel, farming, and settlement growth dependable." },
+    { "name": "Arctic", "seasons": "Long shimmering winters and brief silver summers.", "challenge": "Freezing gales and limited growing windows.", "description": "Cold brilliance paints the skies with auroras over quiet snowfields." },
+    { "name": "Desert", "seasons": "Scorching clear days followed by cool star-filled nights.", "challenge": "Scarce rainfall and sudden drifting sandstorms.", "description": "Dry horizons demand careful watercraft and nocturnal caravan rhythms." },
+    { "name": "Mediterranean", "seasons": "Bright dry summers and gentle rainy winters.", "challenge": "Dry mid-summer spells along outer hills.", "description": "Breezy coastal warmth favors orchards, vineyards, and open plazas." },
+    { "name": "Continental", "seasons": "Warm summers contrasting sharply with snowy winters.", "challenge": "Wide seasonal swings testing roads and supplies.", "description": "Strong seasonal rhythms shape sturdy timber homes and autumn fairs." },
+    { "name": "Subarctic", "seasons": "Cool evergreen summers and deep snowbound winters.", "challenge": "Short farming seasons and frozen river crossings.", "description": "Crisp northern air carries the scent of pine smoke and hearths." },
+    { "name": "Volcanic", "seasons": "Ash-dusted warmth punctuated by geothermal mist.", "challenge": "Periodic tremors and drifting sulfur haze.", "description": "Warm stone radiates constant heat even through overcast skies." },
+    { "name": "Magical Climate", "seasons": "Unpredictable cycles influenced by ambient ley-lines.", "challenge": "Sudden arcane fogs or brief gravity-light showers.", "description": "Twilight skies glimmer with floating motes and gentle static hum." },
+    { "name": "Monsoon", "seasons": "Humid breezes building into dramatic seasonal rains.", "challenge": "Flooded river crossings during peak monsoon weeks.", "description": "Abundant rains replenish terraces and keep the highlands vividly green." }
+  ]
+}

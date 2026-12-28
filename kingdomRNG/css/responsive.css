@@ -1,0 +1,47 @@
+/* ==========================================================================
+   KINGDOM RNG — Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 880px) {
+  .dossier-grid,
+  .ratings-grid,
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier-span {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .pixel-card {
+    padding: 18px 14px;
+  }
+
+  .kv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kv-span {
+    grid-column: span 1;
+  }
+
+  .gen-actions .btn,
+  .result-actions .btn {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .hero-card {
+    padding: 28px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

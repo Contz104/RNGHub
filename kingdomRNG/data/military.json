@@ -1,0 +1,31 @@
+{
+  "strengthTiers": [
+    { "name": "Very Weak", "ratingMin": 15, "ratingMax": 29, "armyMin": 400, "armyMax": 1500, "reputation": "Relies mostly on local watches and diplomatic goodwill." },
+    { "name": "Weak", "ratingMin": 30, "ratingMax": 44, "armyMin": 1800, "armyMax": 5000, "reputation": "Modest border garrisons suited for peaceful trade routes." },
+    { "name": "Average", "ratingMin": 45, "ratingMax": 61, "armyMin": 6000, "armyMax": 18000, "reputation": "Respectable standing force capable of steady regional defense." },
+    { "name": "Strong", "ratingMin": 62, "ratingMax": 76, "armyMin": 20000, "armyMax": 55000, "reputation": "Well-equipped legions respected across neighboring borders." },
+    { "name": "Very Strong", "ratingMin": 77, "ratingMax": 89, "armyMin": 60000, "armyMax": 140000, "reputation": "Formidable realm rarely challenged without grand alliances." },
+    { "name": "Legendary", "ratingMin": 90, "ratingMax": 99, "armyMin": 150000, "armyMax": 320000, "reputation": "Fabled defenders whose banners inspire songs across continents." }
+  ],
+  "specializations": [
+    "Heavy Infantry", "Cavalry", "Archers", "Naval Forces",
+    "Arcane Corps", "Royal Guard", "Beast Riders", "Defensive Legions"
+  ],
+  "defenses": [
+    "Concentric stone citadels guarded by ridge beacon towers",
+    "Fortified harbor chains and coastal sea bastions",
+    "Layered arcane wards shimmering faintly around the capital",
+    "Mountain gatehouses with narrow switchback approaches",
+    "Mobile patrol camps guarding sweeping trade highways"
+  ],
+  "eliteUnits": [
+    "Gilded Sentinel Order",
+    "Obsidian Lance Guard",
+    "Starless Watch",
+    "Ironpeak Shieldbearers",
+    "Silverwind Rangers",
+    "Dawnveil Wardens",
+    "Runebound Cohort",
+    "Stormtide Mariners"
+  ]
+}

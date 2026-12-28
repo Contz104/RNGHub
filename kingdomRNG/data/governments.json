@@ -1,0 +1,14 @@
+{
+  "governments": [
+    { "name": "Absolute Monarchy", "authority": "Crown & Royal Court", "structure": "Centralized decrees issued by the sovereign with loyal regional governors.", "stabilityBase": 66, "description": "Swift decisive leadership guided by royal tradition and lineage." },
+    { "name": "Constitutional Monarchy", "authority": "Crown & Civic Assembly", "structure": "Monarch shares legislative authority with elected civic representatives.", "stabilityBase": 76, "description": "Balanced rule pairing historic continuity with citizen voice." },
+    { "name": "Feudal Monarchy", "authority": "Sovereign & Noble Houses", "structure": "Landed houses pledge taxes and levies in exchange for regional autonomy.", "stabilityBase": 58, "description": "Decentralized web of sworn oaths binding distant provinces." },
+    { "name": "Elective Monarchy", "authority": "Council of Electors", "structure": "A new sovereign is chosen by regional nobles or elders upon succession.", "stabilityBase": 62, "description": "Merit and diplomacy weigh heavily whenever the throne opens." },
+    { "name": "Imperial Rule", "authority": "Imperial Throne & Ministries", "structure": "Layered bureaucracy administers distant provinces under standardized law.", "stabilityBase": 68, "description": "Grand centralized state built to coordinate vast populations." },
+    { "name": "Council Government", "authority": "High Council of Elders", "structure": "Seats divided among respected scholars, guild leads, and wardens.", "stabilityBase": 74, "description": "Deliberative governance valuing consensus over singular ambition." },
+    { "name": "Theocratic Rule", "authority": "Sacred Conclave", "structure": "Civic charters align closely with revered oaths and temple stewardship.", "stabilityBase": 72, "description": "Orderly realm shaped by shared spiritual ethics and public charity." },
+    { "name": "Merchant Council", "authority": "Syndicate of Charter Houses", "structure": "Wealthy trading leagues manage ports, currency, and diplomatic treaties.", "stabilityBase": 64, "description": "Pragmatic leadership focused on prosperity, contracts, and open lanes." },
+    { "name": "Tribal Confederation", "authority": "Gathering of Clan Speakers", "structure": "Independent clans govern internally while uniting for major decisions.", "stabilityBase": 60, "description": "Flexible alliance rooted in kinship and seasonal assemblies." },
+    { "name": "Arcane Council", "authority": "Assembly of Archmages", "structure": "Learned mages oversee wards, infrastructure, and civic research.", "stabilityBase": 65, "description": "Scholarly rule blending municipal craft with regulated magic." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "cityPrefixes": ["Val", "Sol", "Aeth", "Rav", "Eld", "Thal", "Drak", "Frost", "Ash", "Silv", "Star", "Dawn", "Iron", "Moon"],
+  "citySuffixes": ["haven", "spire", "gate", "mere", "crest", "hold", "watch", "vale", "port", "fall", "crown", "keep"],
+  "types": [
+    "Royal Capital", "Fortress City", "Trade City", "Sacred City",
+    "Arcane City", "Underground Capital", "Port Capital", "Mountain Stronghold"
+  ],
+  "architectures": [
+    "Tiered white marble terraces accented with muted gold domes",
+    "Heavy basalt ramparts framed by dark purple banner towers",
+    "Timber-framed guild halls topped with slate roofs and glowing lanterns",
+    "Carved canyon stone facades linked by high arched sky-bridges",
+    "Living ivory spires intertwined with ancient canopy branches",
+    "Octagonal crystal towers rising around sunken plaza fountains"
+  ],
+  "landmarks": [
+    "The Starless Observatory",
+    "Hall of Echoing Oaths",
+    "Grand Lantern Market",
+    "The Gilded Tide Gate",
+    "Terraced Citadel Library",
+    "Sovereign's Bell Tower",
+    "Bridge of Forgotten Kings",
+    "Crystal Cistern Gardens",
+    "The Old Forge Monument",
+    "Whispering Courtyard Archives"
+  ]
+}

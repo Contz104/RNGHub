@@ -1,0 +1,18 @@
+{
+  "features": [
+    { "name": "Vast plains", "terrain": "Rolling golden grasslands ideal for sprawling towns and cavalry routes.", "advantage": "Abundant farmland and clear visibility along borders.", "compatibleClimates": ["Temperate", "Continental", "Mediterranean"] },
+    { "name": "Dense forests", "terrain": "Layered ancient woods threaded with mossy trails and hidden glades.", "advantage": "Natural concealment and rich timber reserves.", "compatibleClimates": ["Temperate", "Tropical", "Monsoon", "Magical Climate"] },
+    { "name": "Mountain ranges", "terrain": "Jagged granite ridges towering above mist-filled passes.", "advantage": "Formidable natural walls guarding inner valleys.", "compatibleClimates": ["Continental", "Subarctic", "Arctic", "Temperate"] },
+    { "name": "Volcanic lands", "terrain": "Basalt plateaus veined with warm springs and glowing fissures.", "advantage": "Fertile ash soils and geothermal forge heat.", "compatibleClimates": ["Volcanic", "Tropical", "Mediterranean"] },
+    { "name": "Frozen tundra", "terrain": "Wide pale plains swept by crisp winds and crystalline snowdrifts.", "advantage": "Harsh seasons deter uninvited armies.", "compatibleClimates": ["Arctic", "Subarctic", "Magical Climate"] },
+    { "name": "Desert valleys", "terrain": "Carved sandstone canyons framing cool oasis basins.", "advantage": "Control of rare water routes gives immense leverage.", "compatibleClimates": ["Desert", "Mediterranean", "Volcanic"] },
+    { "name": "Coastal regions", "terrain": "Sweeping cliffside shores dotted with deep sheltered bays.", "advantage": "Direct access to thriving maritime trade lanes.", "compatibleClimates": ["Mediterranean", "Temperate", "Tropical", "Monsoon"] },
+    { "name": "Archipelagos", "terrain": "Scattering of sunlit isles bound by calm inner straits.", "advantage": "Sea barriers protect the heartland from overland threats.", "compatibleClimates": ["Tropical", "Monsoon", "Mediterranean"] },
+    { "name": "Underground caverns", "terrain": "Layered limestone vaults glowing with mineral veins and subterranean rivers.", "advantage": "Sheltered completely from surface storms and sieges.", "compatibleClimates": ["Subarctic", "Volcanic", "Magical Climate", "Temperate"] },
+    { "name": "Floating islands", "terrain": "Suspended plateaus drifting gently above sea-clouds on ancient currents.", "advantage": "Near-unmatched elevation and aerial vantage points.", "compatibleClimates": ["Magical Climate", "Temperate", "Mediterranean"] },
+    { "name": "Ancient ruins", "terrain": "Overgrown marble arches and weathered monoliths from vanished empires.", "advantage": "Hidden vaults yield forgotten knowledge and relics.", "compatibleClimates": ["Temperate", "Desert", "Tropical", "Magical Climate"] },
+    { "name": "River basins", "terrain": "Lush intersecting waterways nurturing terraced farms and port towns.", "advantage": "Swift internal shipping and reliable irrigation.", "compatibleClimates": ["Temperate", "Monsoon", "Tropical", "Continental"] },
+    { "name": "Marshlands", "terrain": "Misty wetlands woven with wooden causeways and reed islands.", "advantage": "Treacherous paths slow unfamiliar outsiders.", "compatibleClimates": ["Monsoon", "Tropical", "Temperate", "Magical Climate"] },
+    { "name": "Magical wastelands", "terrain": "Shimmering glass plains humming faintly with residual arcane energy.", "advantage": "Rich deposits of rare crystals and arcane anomalies.", "compatibleClimates": ["Magical Climate", "Volcanic", "Desert"] }
+  ]
+}

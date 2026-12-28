@@ -1,0 +1,6 @@
+{
+  "resources": [
+    "Iron", "Gold", "Silver", "Mithril", "Crystals",
+    "Timber", "Rare Herbs", "Gemstones", "Magical Minerals", "Agricultural Products"
+  ]
+}

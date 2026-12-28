@@ -1,0 +1,32 @@
+{
+  "relationships": [
+    "Peaceful", "Neutral", "Friendly", "Competitive",
+    "Tense", "Isolated", "Alliance-Oriented"
+  ],
+  "reputations": [
+    "Respected mediator in regional charter disputes",
+    "Pragmatic neighbor focused on mutual prosperity",
+    "Quiet enigma rarely revealing long-term ambitions",
+    "Generous host welcoming scholars and explorers",
+    "Cautious sovereign protecting hard-won autonomy"
+  ],
+  "policies": [
+    "Open trade treaties paired with strict border neutrality",
+    "Active cultural exchanges and scholarly alliances",
+    "Defensive mutual-aid pacts with nearby realms",
+    "Selective mercantilism safeguarding domestic guilds",
+    "Measured isolation focused on internal stability"
+  ],
+  "tradeRelations": [
+    "Flourishing maritime and caravan routes with three neighboring realms",
+    "Steady exchange of ore and grain along royal highways",
+    "Exclusive guild pacts supplying rare arcane components",
+    "Modest regional trade concentrated around seasonal fairs"
+  ],
+  "challenges": [
+    "Balancing rival merchant guilds vying for port rights",
+    "Negotiating fair water and pass access with neighboring lands",
+    "Countering old border misunderstandings through diplomacy",
+    "Adapting to shifting trade currents after recent discoveries"
+  ]
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINGDOM RNG — Fantasy Kingdom Generator | RNGHub</title>
+  <meta name="description" content="KINGDOM RNG by Starless Studio (CONTZ104). Generate coherent fantasy kingdoms with geography, capitals, royal families, military, economy, culture, diplomacy, and history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/responsive.css?v=1.0.0" />
+</head>
+<body>
+  <!-- A. Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="assets/maps/kingdom-emblem.svg" alt="Kingdom RNG crown emblem" width="40" height="40" class="pixel-img brand-emblem" />
+        <div>
+          <div class="brand-title">KINGDOM <span class="gold">RNG</span></div>
+          <div class="brand-sub">Fantasy Kingdom &amp; World Generator</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- B. Hero Section -->
+    <section class="pixel-card hero-card">
+      <p class="eyebrow">STARLESS STUDIO // WORLD BUILDER</p>
+      <h1 class="hero-title">RAISE YOUR <span class="gold">KINGDOM</span></h1>
+      <p class="hero-desc">
+        Generate complete fictional realms across 15 kingdom types, 14 terrains, 10 climates, capital cities, royal houses, governments, militaries, economies, cultures, diplomacy, and living histories.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">GENERATE KINGDOM</button>
+    </section>
+
+    <!-- C. Generation Panel -->
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">REALM PARAMETERS</p>
+          <h2 class="section-title">GENERATION PANEL</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="type">Kingdom Type Focused</option>
+            <option value="climate">Climate Focused</option>
+            <option value="government">Government Focused</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="typeWrap">
+          <label for="typeSelect">Kingdom Type Preference</label>
+          <select id="typeSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="climateWrap">
+          <label for="climateSelect">Climate Preference</label>
+          <select id="climateSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="govWrap">
+          <label for="govSelect">Government Preference</label>
+          <select id="govSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">GENERATE</button>
+        <button type="button" class="btn btn-ghost" id="resetPrefsBtn">RANDOMIZE ALL</button>
+      </div>
+    </section>
+
+    <section class="pixel-card empty-card" id="emptyState">
+      <p>No kingdom generated yet. Press <strong>GENERATE KINGDOM</strong> to found your first realm.</p>
+    </section>
+
+    <!-- D. Result Panel -->
+    <section class="pixel-card hidden" id="resultSection" aria-label="Generated Kingdom Profile">
+      <!-- A. Overview -->
+      <div class="result-header">
+        <div>
+          <div class="result-id" id="resId">KRNG-0000</div>
+          <h2 class="kingdom-name" id="resName">Kingdom Name</h2>
+          <div class="kingdom-sub" id="resClassification">Classification</div>
+        </div>
+        <span class="type-badge" id="resTypeBadge">KINGDOM TYPE</span>
+      </div>
+
+      <p class="lead-desc" id="resTypeDesc"></p>
+
+      <!-- Special Characteristics -->
+      <div class="detail-box highlight-box">
+        <h3 class="box-title">SPECIAL CHARACTERISTICS</h3>
+        <div class="tag-list" id="resCharacteristics"></div>
+      </div>
+
+      <!-- Ratings -->
+      <div class="detail-box">
+        <h3 class="box-title">KINGDOM RATINGS (1–100)</h3>
+        <div class="ratings-grid" id="resRatingsGrid"></div>
+      </div>
+
+      <!-- Collapsible World-Building Dossiers -->
+      <div class="dossier-grid">
+        <details class="dossier" open>
+          <summary>GEOGRAPHY &amp; CLIMATE</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv"><span class="k">PRIMARY TERRAIN</span><span class="v" id="resGeoPrimary">--</span></div>
+              <div class="kv"><span class="k">CLIMATE</span><span class="v" id="resClimate">--</span></div>
+              <div class="kv kv-span"><span class="k">SECONDARY FEATURES</span><span class="v" id="resGeoSecondary">--</span></div>
+              <div class="kv kv-span"><span class="k">TERRAIN</span><span class="v" id="resGeoTerrain">--</span></div>
+              <div class="kv kv-span"><span class="k">STRATEGIC ADVANTAGE</span><span class="v" id="resGeoAdv">--</span></div>
+              <div class="kv kv-span"><span class="k">SEASONS</span><span class="v" id="resClimateSeasons">--</span></div>
+              <div class="kv kv-span"><span class="k">CLIMATE CHALLENGE</span><span class="v" id="resClimateChallenge">--</span></div>
+              <div class="kv kv-span"><span class="k">DESCRIPTION</span><span class="v" id="resClimateDesc">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier" open>
+          <summary>POPULATION &amp; CAPITAL CITY</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv"><span class="k">POPULATION</span><span class="v gold" id="resPopTotal">--</span></div>
+              <div class="kv"><span class="k">TIER</span><span class="v" id="resPopTier">--</span></div>
+              <div class="kv kv-span"><span class="k">SETTLEMENTS</span><span class="v" id="resPopSettlements">--</span></div>
+              <div class="kv kv-span"><span class="k">POPULATION TRAIT</span><span class="v" id="resPopTrait">--</span></div>
+              <div class="kv"><span class="k">CAPITAL CITY</span><span class="v gold" id="resCapName">--</span></div>
+              <div class="kv"><span class="k">CITY TYPE</span><span class="v" id="resCapType">--</span></div>
+              <div class="kv kv-span"><span class="k">ARCHITECTURE</span><span class="v" id="resCapArch">--</span></div>
+              <div class="kv kv-span"><span class="k">LOCATION</span><span class="v" id="resCapLoc">--</span></div>
+              <div class="kv kv-span"><span class="k">LANDMARKS</span><span class="v" id="resCapLandmarks">--</span></div>
+              <div class="kv kv-span"><span class="k">CAPITAL NOTES</span><span class="v" id="resCapDesc">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier" open>
+          <summary>GOVERNMENT &amp; ROYAL FAMILY</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv"><span class="k">GOVERNMENT</span><span class="v" id="resGovType">--</span></div>
+              <div class="kv"><span class="k">AUTHORITY</span><span class="v" id="resGovAuth">--</span></div>
+              <div class="kv kv-span"><span class="k">STRUCTURE</span><span class="v" id="resGovStruct">--</span></div>
+              <div class="kv kv-span"><span class="k">GOVERNANCE</span><span class="v" id="resGovDesc">--</span></div>
+              <div class="kv"><span class="k">ROYAL HOUSE</span><span class="v gold" id="resHouse">--</span></div>
+              <div class="kv"><span class="k">DYNASTY AGE</span><span class="v" id="resDynastyAge">--</span></div>
+              <div class="kv"><span class="k">CURRENT RULER</span><span class="v" id="resRuler">--</span></div>
+              <div class="kv"><span class="k">HEIR</span><span class="v" id="resHeir">--</span></div>
+              <div class="kv kv-span"><span class="k">SUCCESSION</span><span class="v" id="resSuccession">--</span></div>
+              <div class="kv kv-span"><span class="k">ROYAL BACKGROUND</span><span class="v" id="resRoyalBg">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>MILITARY &amp; DEFENSE</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv"><span class="k">STRENGTH</span><span class="v gold" id="resMilStrength">--</span></div>
+              <div class="kv"><span class="k">ARMY SIZE</span><span class="v" id="resMilSize">--</span></div>
+              <div class="kv"><span class="k">SPECIALIZATION</span><span class="v" id="resMilSpec">--</span></div>
+              <div class="kv"><span class="k">ELITE UNIT</span><span class="v" id="resMilUnit">--</span></div>
+              <div class="kv kv-span"><span class="k">DEFENSES</span><span class="v" id="resMilDefense">--</span></div>
+              <div class="kv kv-span"><span class="k">REPUTATION</span><span class="v" id="resMilRep">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>ECONOMY &amp; RESOURCES</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv"><span class="k">ECONOMY TYPE</span><span class="v" id="resEconType">--</span></div>
+              <div class="kv"><span class="k">WEALTH LEVEL</span><span class="v gold" id="resEconWealth">--</span></div>
+              <div class="kv kv-span"><span class="k">KEY RESOURCES</span><div class="tag-list" id="resEconResources"></div></div>
+              <div class="kv kv-span"><span class="k">TRADE REPUTATION</span><span class="v" id="resEconTrade">--</span></div>
+              <div class="kv kv-span"><span class="k">ECONOMIC CHALLENGE</span><span class="v" id="resEconChallenge">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>CULTURE, BELIEFS &amp; DIPLOMACY</summary>
+          <div class="dossier-body">
+            <div class="kv-grid">
+              <div class="kv kv-span"><span class="k">CULTURAL VALUES</span><div class="tag-list" id="resCultValues"></div></div>
+              <div class="kv kv-span"><span class="k">BELIEF SYSTEM</span><span class="v" id="resCultBelief">--</span></div>
+              <div class="kv"><span class="k">TRADITION</span><span class="v" id="resCultTradition">--</span></div>
+              <div class="kv"><span class="k">FESTIVAL</span><span class="v" id="resCultFestival">--</span></div>
+              <div class="kv"><span class="k">CUSTOM</span><span class="v" id="resCultCustom">--</span></div>
+              <div class="kv"><span class="k">ARTISTIC IDENTITY</span><span class="v" id="resCultArt">--</span></div>
+              <div class="kv"><span class="k">RELATIONSHIP</span><span class="v gold" id="resDiploRel">--</span></div>
+              <div class="kv"><span class="k">POLICY</span><span class="v" id="resDiploPolicy">--</span></div>
+              <div class="kv kv-span"><span class="k">DIPLOMATIC REPUTATION</span><span class="v" id="resDiploRep">--</span></div>
+              <div class="kv kv-span"><span class="k">TRADE RELATIONS</span><span class="v" id="resDiploTrade">--</span></div>
+              <div class="kv kv-span"><span class="k">DIPLOMATIC CHALLENGE</span><span class="v" id="resDiploChallenge">--</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier dossier-span" open>
+          <summary>KINGDOM HISTORY</summary>
+          <div class="dossier-body">
+            <p class="lead-desc" id="resHistNarrative"></p>
+            <div class="kv-grid">
+              <div class="kv kv-span"><span class="k">ORIGIN &amp; FOUNDING</span><span class="v" id="resHistOrigin">--</span></div>
+              <div class="kv kv-span"><span class="k">HISTORICAL CRISIS</span><span class="v" id="resHistCrisis">--</span></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveKingdomBtn">SAVE KINGDOM</button>
+        <button type="button" class="btn btn-secondary" id="copyDetailsBtn">COPY DETAILS</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <!-- E. Kingdom History -->
+    <section class="pixel-card" aria-label="Saved Kingdoms and History">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">ROYAL ARCHIVE</p>
+          <h2 class="section-title">KINGDOM LOG</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>KINGDOM RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/nameGenerator.js?v=1.0.0"></script>
+  <script src="js/kingdomLogic.js?v=1.0.0"></script>
+  <script src="js/rating.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/main.js?v=1.0.0"></script>
+</body>
+</html>

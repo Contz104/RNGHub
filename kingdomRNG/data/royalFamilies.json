@@ -1,0 +1,26 @@
+{
+  "housePrefixes": ["Val", "Aure", "Rav", "Cael", "Drak", "Thorn", "Silver", "Ash", "Sol", "Morn", "Iron", "Vey"],
+  "houseSuffixes": ["mont", "vane", "crest", "hart", "wyn", "thorne", "vale", "guard", "bourne", "spire", "crest", "mere"],
+  "firstNames": [
+    "Alaric", "Aurelia", "Caelum", "Isolde", "Thoren", "Seraphina", "Garrick", "Lyra",
+    "Darius", "Mireille", "Ronan", "Elowen", "Baelor", "Vesper", "Alden", "Sylvia",
+    "Corvus", "Talia", "Lucan", "Freyja", "Cedric", "Nadia", "Kaelen", "Renna"
+  ],
+  "titles": [
+    "King", "Queen", "Emperor", "Empress",
+    "High Sovereign", "Grand Duke", "Archon", "Eternal Regent"
+  ],
+  "backgrounds": [
+    "Ascended after uniting rival provincial charters during a tense border winter.",
+    "Heirs to an ancient line remembered for funding public granaries and libraries.",
+    "Originally guardians of the royal pass before earning the crown through council acclaim.",
+    "Known for quiet diplomacy and keeping trade caravans moving through uncertain decades.",
+    "Rebuilt the ancestral citadel from ruins after a legendary natural calamity."
+  ],
+  "successionStates": [
+    { "label": "Stable & Clear", "stabilityMod": 12, "detail": "An officially recognized heir enjoys broad support across the realm." },
+    { "label": "Guided by Regents", "stabilityMod": 2, "detail": "Elders advise the young heir while formal rites are prepared." },
+    { "label": "Quietly Contested", "stabilityMod": -8, "detail": "Two noble branches politely debate ancient lineage charters." },
+    { "label": "Uncertain Future", "stabilityMod": -16, "detail": "No clear successor has been named, fueling tavern rumors and intrigue." }
+  ]
+}

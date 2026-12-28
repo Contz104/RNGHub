@@ -1,0 +1,21 @@
+{
+  "types": [
+    { "name": "Agriculture", "description": "Fertile harvests and grain stores sustain steady prosperity.", "wealthBias": 6, "challenge": "Seasonal weather swings affect annual surplus." },
+    { "name": "Trade", "description": "Bustling caravans and market charters drive royal revenue.", "wealthBias": 18, "challenge": "Dependent on peaceful roads and stable foreign tariffs." },
+    { "name": "Mining", "description": "Deep mountain shafts yield prized ores and refined ingots.", "wealthBias": 12, "challenge": "High upkeep costs for deep subterranean tunnels." },
+    { "name": "Maritime Commerce", "description": "Merchant fleets link distant archipelagos and coastal markets.", "wealthBias": 16, "challenge": "Heavy monsoon storms occasionally delay major shipments." },
+    { "name": "Craftsmanship", "description": "Master artisans forge renowned textiles, instruments, and tools.", "wealthBias": 14, "challenge": "Requires steady imports of rare raw materials." },
+    { "name": "Magical Industry", "description": "Enchanted workshops refine crystals and arcane utilities.", "wealthBias": 19, "challenge": "Strict regulation needed to contain volatile reagents." },
+    { "name": "Resource Extraction", "description": "Timber, stone, and rare herbs anchor export guilds.", "wealthBias": 9, "challenge": "Balancing rapid harvest with long-term sustainability." },
+    { "name": "Manufacturing", "description": "Water-powered mills and foundries produce reliable trade goods.", "wealthBias": 13, "challenge": "Growing urban districts strain regional food supply." },
+    { "name": "Mixed Economy", "description": "Balanced blend of farms, workshops, and regional exchanges.", "wealthBias": 11, "challenge": "Steady growth with fewer explosive booms." }
+  ],
+  "wealthLevels": ["Modest", "Stable", "Prosperous", "Wealthy", "Opulent"],
+  "tradeReputations": [
+    "Trusted neutral trading partner across the continent",
+    "Known for strict contract integrity and silver coinage",
+    "Sought after for rare specialty exports",
+    "Cautious traders favoring select long-term allies",
+    "Rising commercial hub drawing curious foreign merchants"
+  ]
+}

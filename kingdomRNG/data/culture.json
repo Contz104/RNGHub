@@ -1,0 +1,42 @@
+{
+  "values": [
+    "Hospitality", "Steadfast Honor", "Scholarly Curiosity", "Craft Mastery",
+    "Community Solidarity", "Balance with Nature", "Quiet Resilience", "Artistic Expression"
+  ],
+  "traditions": [
+    "Evening lantern walks honoring departing seasons",
+    "Passing carved heirloom tokens across generations",
+    "Public storytelling nights in the central plaza",
+    "Annual guild apprenticeships sealed with mutual vows",
+    "Shared harvest banquets open to travelers and newcomers"
+  ],
+  "festivals": [
+    "Festival of Rising Lanterns",
+    "Midwinter Hearth Vigil",
+    "Golden Harvest Market",
+    "Starless Sky Celebration",
+    "Founding Charter Day",
+    "Blooming Tide Gathering"
+  ],
+  "customs": [
+    "Greeting guests with warm herbal tea before business",
+    "Writing wishes on thin parchment ribbons during new moons",
+    "Displaying subtle gold trim to mark civic service",
+    "Observing quiet twilight chimes across major towns"
+  ],
+  "artStyles": [
+    "Intricate geometric tapestries in purple and gold",
+    "Carved stone reliefs depicting mythic landscapes",
+    "Luminous glass mosaics catching dawn light",
+    "Hand-bound illuminated journals and woodblock prints"
+  ],
+  "beliefSystems": [
+    { "name": "Ancestor Traditions", "summary": "Honoring the wisdom, oaths, and memories of past generations." },
+    { "name": "Nature Reverence", "summary": "Respecting seasonal cycles, ancient groves, and living waters." },
+    { "name": "Celestial Beliefs", "summary": "Finding calm guidance in constellations and steady night skies." },
+    { "name": "Elemental Philosophy", "summary": "Viewing harmony among fire, water, earth, and wind as civic balance." },
+    { "name": "Sacred Oaths", "summary": "Holding personal promises and community duty as the highest ideal." },
+    { "name": "Ancient Spirits", "summary": "Maintaining quiet harmony with gentle guardians of hills and rivers." },
+    { "name": "Philosophical Orders", "summary": "Pursuing clarity, kindness, and lifelong learning through debate." }
+  ]
+}

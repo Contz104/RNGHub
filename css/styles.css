@@ -175,6 +175,140 @@ body {
   transform: translateY(1px);
 }
 
+.phase-pill {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 7px 9px;
+  background: var(--purple-dark);
+  color: var(--gold-light);
+  border: 2px solid var(--gold-dark);
+}
+
+/* ==========================================================================
+   Step Navigation Bar (Phase 1 Flow)
+   ========================================================================== */
+
+.step-nav {
+  background: rgba(18, 16, 26, 0.92);
+  border-bottom: 2px solid var(--purple-dark);
+}
+
+.step-nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step-btn {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  border: 2px solid transparent;
+  padding: 7px 9px;
+  min-height: 32px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.step-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--purple);
+}
+
+.step-btn.is-active {
+  color: var(--gold);
+  background: var(--gold-dim);
+  border-color: var(--gold-dark);
+}
+
+.step-arrow {
+  font-size: 11px;
+  color: var(--purple-light);
+}
+
+.pixel-img {
+  image-rendering: pixelated;
+  display: block;
+}
+
+.placeholder-page-card {
+  max-width: 720px;
+  margin: 20px auto 0;
+  text-align: center;
+  padding: 34px 24px;
+}
+
+.phase-notice {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  background: var(--purple-dim);
+  border: 2px solid var(--gold-dark);
+  font-size: 13px;
+  color: var(--text-main);
+  text-align: left;
+  line-height: 1.55;
+}
+
+.placeholder-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.summary-item {
+  background: var(--bg-input);
+  border: 2px solid var(--purple-dark);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-k {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-soft);
+}
+
+.summary-v {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+@media (max-width: 560px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .step-nav-inner {
+    gap: 4px;
+  }
+
+  .step-btn {
+    font-size: 7.5px;
+    padding: 6px 7px;
+  }
+}
+
 /* ==========================================================================
    Main Shell & Views
    ========================================================================== */

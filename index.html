@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HER RNG — Your Profile. Your Random Match.</title>
-  <meta name="description" content="HER RNG by Starless Studio (CONTZ). A retro pixel-art fictional girlfriend character RNG generator. All processing happens locally in your browser." />
+  <meta name="description" content="HER RNG by Starless Studio (CONTZ). Phase 1 Foundation & User Profile System. All processing happens locally in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -22,25 +22,36 @@
       </button>
 
       <div class="topbar-actions">
+        <span class="phase-pill">PHASE 1</span>
         <button type="button" class="btn-chip" id="toggleScanlinesBtn" title="Toggle CRT scanlines" aria-pressed="true">
           CRT: ON
-        </button>
-        <button type="button" class="btn-chip" id="openHistoryBtn" title="View generation history">
-          HISTORY (<span id="historyCount">0</span>)
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Step Navigation Bar -->
+  <nav class="step-nav" aria-label="Application flow">
+    <div class="step-nav-inner">
+      <button type="button" class="step-btn is-active" data-nav-view="landing">01. LANDING</button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-btn" data-nav-view="profile">02. PROFILE</button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-btn" data-nav-view="generating">03. GENERATION</button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-btn" data-nav-view="result">04. RESULT</button>
+    </div>
+  </nav>
+
   <main class="app-shell">
     <!-- A. LANDING PAGE -->
     <section id="view-landing" class="view view-active" aria-label="Landing Page">
       <div class="pixel-card hero-card">
-        <div class="hero-badge">STARLESS STUDIO // v1.0</div>
+        <div class="hero-badge">STARLESS STUDIO // PHASE 1 FOUNDATION</div>
 
-        <div class="logo-wrap" aria-label="HER RNG Logo">
-          <div class="logo-icon" aria-hidden="true">
-            <span class="px-heart"></span>
+        <div class="logo-wrap" aria-label="HER RNG Logo Placeholder">
+          <div class="logo-icon">
+            <img src="assets/placeholders/logo-placeholder.svg" alt="HER RNG logo placeholder" width="52" height="52" class="pixel-img" />
           </div>
           <h1 class="logo-title">HER <span class="gold">RNG</span></h1>
         </div>
@@ -48,21 +59,21 @@
         <p class="tagline">Your Profile. Your Random Match.</p>
 
         <p class="hero-intro">
-          Enter your profile, pick your personality and interests, and let the RNG engine roll a unique fictional girlfriend character—complete with traits, background, and an entertainment-only compatibility score.
+          A retro pixel-art fictional girlfriend character generator web application. Start by creating and saving your local profile—the RNG engine and character generation will arrive in the next phase.
         </p>
 
         <div class="hero-features">
           <div class="feat-box">
             <span class="feat-key">01</span>
-            <span>Profile + RNG Blend</span>
+            <span>User Profile System</span>
           </div>
           <div class="feat-box">
             <span class="feat-key">02</span>
-            <span>100% Local Browser</span>
+            <span>LocalStorage Saved</span>
           </div>
           <div class="feat-box">
             <span class="feat-key">03</span>
-            <span>Purely For Fun</span>
+            <span>Phase 2 Ready</span>
           </div>
         </div>
 
@@ -70,13 +81,11 @@
           <button type="button" class="btn btn-primary btn-lg" id="startGeneratingBtn">
             START GENERATING
           </button>
-          <button type="button" class="btn btn-secondary hidden" id="viewLastMatchBtn">
-            VIEW LAST MATCH
-          </button>
         </div>
 
         <p class="privacy-note">
-          No server, no database, no login. Everything stays in your browser's LocalStorage.
+          Developer: <strong>CONTZ</strong> · Studio: <strong>STARLESS STUDIO</strong><br />
+          No server, no database, no login. Everything stays locally in your browser.
         </p>
       </div>
     </section>
@@ -86,7 +95,7 @@
       <div class="pixel-card">
         <div class="section-header">
           <div>
-            <p class="eyebrow">STEP 01 // PLAYER DATA</p>
+            <p class="eyebrow">STEP 02 // USER PROFILE SYSTEM</p>
             <h2 class="section-title">PROFILE SETUP</h2>
           </div>
           <span class="saved-indicator" id="profileSavedBadge">UNSAVED</span>
@@ -103,7 +112,7 @@
 
             <div class="field-group">
               <label for="userAge">Age <span class="req">*</span></label>
-              <input type="number" id="userAge" name="age" min="16" max="99" placeholder="e.g. 21" required />
+              <input type="number" id="userAge" name="age" min="16" max="99" step="1" placeholder="e.g. 21" required />
               <span class="field-error" id="err-age"></span>
             </div>
 
@@ -114,14 +123,14 @@
             </div>
 
             <div class="field-group">
-              <label for="userHeight">Height (cm) <span class="opt">Optional</span></label>
-              <input type="number" id="userHeight" name="height" min="100" max="240" placeholder="e.g. 170" />
+              <label for="userHeight">Height (cm) <span class="req">*</span></label>
+              <input type="number" id="userHeight" name="height" min="50" max="250" step="0.1" placeholder="e.g. 170" required />
               <span class="field-error" id="err-height"></span>
             </div>
 
             <div class="field-group">
-              <label for="userWeight">Weight (kg) <span class="opt">Optional</span></label>
-              <input type="number" id="userWeight" name="weight" min="30" max="250" placeholder="e.g. 62" />
+              <label for="userWeight">Weight (kg) <span class="req">*</span></label>
+              <input type="number" id="userWeight" name="weight" min="20" max="300" step="0.1" placeholder="e.g. 62" required />
               <span class="field-error" id="err-weight"></span>
             </div>
           </div>
@@ -181,23 +190,28 @@
           <!-- Actions -->
           <div class="form-actions">
             <button type="submit" class="btn btn-primary btn-lg" id="confirmProfileBtn">
-              CONFIRM &amp; GENERATE
+              SAVE &amp; CONTINUE
             </button>
             <div class="form-actions-sub">
               <button type="button" class="btn btn-ghost" id="saveProfileOnlyBtn">SAVE PROFILE</button>
               <button type="button" class="btn btn-ghost" id="resetProfileBtn">RESET FORM</button>
-              <button type="button" class="btn btn-danger-ghost" id="clearAllDataBtn">CLEAR ALL DATA</button>
+              <button type="button" class="btn btn-danger-ghost" id="clearAllDataBtn">CLEAR STORED PROFILE</button>
             </div>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- C. GENERATION PAGE -->
-    <section id="view-generating" class="view" aria-label="Generation Page" aria-live="polite">
-      <div class="pixel-card gen-card">
-        <p class="eyebrow">STEP 02 // RNG ENGINE</p>
-        <h2 class="section-title gen-title">ROLLING MATCH<span class="blink-dots">...</span></h2>
+    <!-- C. GENERATION PAGE (Phase 1 Navigation Placeholder) -->
+    <section id="view-generating" class="view" aria-label="Generation Page Placeholder">
+      <div class="pixel-card placeholder-page-card">
+        <p class="eyebrow">STEP 03 // PHASE 1 PLACEHOLDER</p>
+        <h2 class="section-title">GENERATION PAGE</h2>
+
+        <div class="phase-notice">
+          <strong>RNG Engine Pending (Phase 2/3)</strong><br />
+          Your profile has been validated and saved locally. Character RNG generation is intentionally paused for Phase 1.
+        </div>
 
         <div class="gen-viewport">
           <div class="gen-sprite-frame" aria-hidden="true">
@@ -205,154 +219,105 @@
           </div>
           <div class="gen-cycle-info">
             <div class="cycle-row">
-              <span class="cycle-key">NAME</span>
-              <span class="cycle-val gold" id="cycleName">--------</span>
+              <span class="cycle-key">STATUS</span>
+              <span class="cycle-val gold">PROFILE VERIFIED</span>
             </div>
             <div class="cycle-row">
-              <span class="cycle-key">CLASS</span>
-              <span class="cycle-val" id="cycleOccupation">--------</span>
+              <span class="cycle-key">PLAYER</span>
+              <span class="cycle-val" id="genSummaryName">--</span>
             </div>
             <div class="cycle-row">
-              <span class="cycle-key">TRAIT</span>
-              <span class="cycle-val purple-text" id="cyclePersonality">--------</span>
+              <span class="cycle-key">TRAITS</span>
+              <span class="cycle-val purple-text" id="genSummaryPersonality">--</span>
             </div>
             <div class="cycle-row">
-              <span class="cycle-key">SYNC</span>
-              <span class="cycle-val" id="cycleInterest">--------</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pixel-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="genProgressBar">
-          <div class="pixel-progress-fill" id="genProgressFill"></div>
-        </div>
-
-        <p class="gen-status" id="genStatusText">Reading local player profile...</p>
-      </div>
-    </section>
-
-    <!-- D. RESULT PAGE -->
-    <section id="view-result" class="view" aria-label="Character Result Page">
-      <div class="pixel-card result-card">
-        <div class="result-top-bar">
-          <div>
-            <p class="eyebrow">STEP 03 // CHARACTER GENERATED</p>
-            <h2 class="char-name" id="resName">Character Name</h2>
-          </div>
-          <div class="roll-badge" id="resRollId">ROLL #001</div>
-        </div>
-
-        <div class="result-layout">
-          <!-- Left Column: Pixel Art Placeholder + Quick Stats -->
-          <div class="result-visual-col">
-            <div class="artwork-placeholder" role="img" aria-label="Character pixel art placeholder for future artwork">
-              <div class="placeholder-corners" aria-hidden="true"></div>
-              <div class="placeholder-silhouette" aria-hidden="true">
-                <div class="px-head"></div>
-                <div class="px-body"></div>
-              </div>
-              <span class="placeholder-tag">PIXEL ART PLACEHOLDER</span>
-              <span class="placeholder-sub">Artwork TBD by Starless Studio</span>
-            </div>
-
-            <div class="quick-stats-grid">
-              <div class="stat-tile">
-                <span class="stat-k">AGE</span>
-                <span class="stat-v" id="resAge">--</span>
-              </div>
-              <div class="stat-tile">
-                <span class="stat-k">HEIGHT</span>
-                <span class="stat-v" id="resHeight">-- cm</span>
-              </div>
-              <div class="stat-tile stat-span-2">
-                <span class="stat-k">OCCUPATION</span>
-                <span class="stat-v" id="resOccupation">--</span>
-              </div>
-              <div class="stat-tile stat-span-2">
-                <span class="stat-k">LIFESTYLE</span>
-                <span class="stat-v" id="resLifestyle">--</span>
-              </div>
-            </div>
-
-            <!-- Compatibility Card -->
-            <div class="compat-box">
-              <div class="compat-header">
-                <span class="compat-label">COMPATIBILITY</span>
-                <span class="compat-score" id="resCompatScore">0%</span>
-              </div>
-              <div class="pixel-progress compat-bar">
-                <div class="pixel-progress-fill compat-fill" id="resCompatFill"></div>
-              </div>
-              <div class="compat-tier" id="resCompatTier">Calculating...</div>
-              <div class="compat-breakdown" id="resCompatBreakdown"></div>
-              <p class="compat-disclaimer">
-                Fictional score purely for entertainment. Not a scientific relationship prediction.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right Column: Detailed Character Profile -->
-          <div class="result-info-col">
-            <div class="detail-panel">
-              <h3 class="panel-title">PERSONALITY</h3>
-              <div class="personality-row">
-                <span class="badge badge-gold" id="resPrimaryPersonality">Cheerful</span>
-                <div id="resSecondaryTraits" class="inline-badges"></div>
-              </div>
-              <p class="panel-text" id="resPersonalityDesc"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">BACKGROUND</h3>
-              <p class="panel-text" id="resBackground"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">INTERESTS</h3>
-              <div class="tag-list" id="resInterests"></div>
-              <p class="shared-hint" id="resSharedHint"></p>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">HOBBIES</h3>
-              <div class="tag-list" id="resHobbies"></div>
-            </div>
-
-            <div class="detail-panel">
-              <h3 class="panel-title">FAVOURITE THINGS &amp; ACTIVITIES</h3>
-              <ul class="fav-list" id="resFavourites"></ul>
+              <span class="cycle-key">ENGINE</span>
+              <span class="cycle-val">AWAITING PHASE 2</span>
             </div>
           </div>
         </div>
 
         <div class="result-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="generateAgainBtn">
-            GENERATE AGAIN
+          <button type="button" class="btn btn-primary btn-lg" id="goToResultPlaceholderBtn">
+            PREVIEW RESULT PAGE
           </button>
-          <button type="button" class="btn btn-secondary btn-lg" id="backToProfileBtn">
+          <button type="button" class="btn btn-secondary btn-lg" id="genBackToProfileBtn">
+            EDIT PROFILE
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. RESULT PAGE (Phase 1 Navigation Placeholder) -->
+    <section id="view-result" class="view" aria-label="Result Page Placeholder">
+      <div class="pixel-card result-card">
+        <div class="result-top-bar">
+          <div>
+            <p class="eyebrow">STEP 04 // PHASE 1 PLACEHOLDER</p>
+            <h2 class="char-name">CHARACTER RESULT TBD</h2>
+          </div>
+          <div class="roll-badge">PHASE 1 READY</div>
+        </div>
+
+        <div class="result-layout">
+          <!-- Left Column: Temporary Character Artwork Placeholder -->
+          <div class="result-visual-col">
+            <div class="artwork-placeholder" aria-label="Temporary character artwork placeholder">
+              <img src="assets/placeholders/character-placeholder.svg" alt="Temporary character artwork placeholder" class="placeholder-svg" />
+              <span class="placeholder-tag">PIXEL ART PLACEHOLDER</span>
+              <span class="placeholder-sub">Final artwork direction TBD by Starless Studio</span>
+            </div>
+
+            <div class="compat-box">
+              <div class="compat-header">
+                <span class="compat-label">COMPATIBILITY</span>
+                <span class="compat-score">--%</span>
+              </div>
+              <p class="compat-disclaimer">
+                Fictional entertainment compatibility calculation will be enabled in a later phase.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Confirmed Saved User Profile Summary -->
+          <div class="result-info-col">
+            <div class="detail-panel">
+              <h3 class="panel-title">SAVED USER PROFILE SUMMARY</h3>
+              <div class="summary-grid" id="savedProfileSummary"></div>
+            </div>
+
+            <div class="detail-panel">
+              <h3 class="panel-title">PERSONALITY SELECTIONS</h3>
+              <div class="tag-list" id="resProfilePersonalities"></div>
+            </div>
+
+            <div class="detail-panel">
+              <h3 class="panel-title">INTEREST SELECTIONS</h3>
+              <div class="tag-list" id="resProfileInterests"></div>
+            </div>
+
+            <div class="detail-panel">
+              <h3 class="panel-title">HOBBIES</h3>
+              <div class="tag-list" id="resProfileHobbies"></div>
+            </div>
+
+            <div class="info-callout">
+              This is a <strong>Phase 1 navigation placeholder</strong> confirming your profile data persists across page navigation and browser refreshes. No character has been generated yet.
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="resultBackToProfileBtn">
             BACK TO PROFILE
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" id="resultBackToLandingBtn">
+            RETURN TO LANDING
           </button>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- History Drawer / Modal -->
-  <div class="modal-backdrop hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
-    <div class="pixel-card modal-card">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">LOCAL LOG</p>
-          <h2 class="section-title" id="historyModalTitle">GENERATION HISTORY</h2>
-        </div>
-        <button type="button" class="btn-chip" id="closeHistoryBtn" aria-label="Close history">✕ CLOSE</button>
-      </div>
-      <div class="history-list" id="historyList"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">CLEAR HISTORY</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
@@ -369,8 +334,6 @@
   </footer>
 
   <script src="js/storage.js"></script>
-  <script src="js/compatibility.js"></script>
-  <script src="js/rng.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

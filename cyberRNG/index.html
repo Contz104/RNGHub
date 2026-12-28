@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
 </head>
 <body>
   <header class="topbar">
@@ -91,6 +91,37 @@
       </div>
 
       <div class="dossier-grid">
+        <!-- AI Pixel Art Portrait -->
+        <div class="panel panel-span portrait-panel">
+          <div class="portrait-layout">
+            <div class="portrait-frame">
+              <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
+              <img src="assets/cyber-emblem.svg" alt="Cyber character portrait" id="resPortrait" class="portrait-img" />
+              <div class="portrait-loading hidden" id="resPortraitLoading" aria-live="polite">
+                <span class="loading-q">◈</span>
+                <span>GENERATING PIXEL ART...</span>
+              </div>
+              <span class="portrait-cap" id="resImgCaption">PIXEL PORTRAIT PLACEHOLDER</span>
+            </div>
+            <div class="portrait-side">
+              <div class="img-controls-grid">
+                <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">GENERATE IMAGE</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">REGENERATE IMAGE</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">UPLOAD IMAGE</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">RESTORE DEFAULT</button>
+                <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+              </div>
+              <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
+              <div class="prompt-head">
+                <span class="k">PIXEL ART IMAGE PROMPT</span>
+                <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
+              </div>
+              <p class="prompt-text" id="resPromptText"></p>
+              <p class="prompt-note">Free provider: Pollinations.ai Classic (~1 image / 45s per IP). Copy prompt or upload your own artwork anytime.</p>
+            </div>
+          </div>
+        </div>
+
         <!-- 1. Identity -->
         <div class="panel">
           <h3 class="panel-title">01 // IDENTITY</h3>
@@ -165,6 +196,8 @@
       <div class="result-actions">
         <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
         <button type="button" class="btn btn-secondary" id="saveCharBtn">SAVE CHARACTER</button>
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">DOWNLOAD CARD (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="printPdfBtn">SAVE / PRINT PDF</button>
         <button type="button" class="btn btn-secondary" id="copyProfileBtn">COPY PROFILE</button>
         <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
       </div>
@@ -199,9 +232,11 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data-loader.js?v=1.0.0"></script>
-  <script src="js/storage.js?v=1.0.0"></script>
-  <script src="js/generator.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/data-loader.js?v=1.1.0"></script>
+  <script src="js/storage.js?v=1.1.0"></script>
+  <script src="js/generator.js?v=1.1.0"></script>
+  <script src="js/image-generator.js?v=1.1.0"></script>
+  <script src="js/export.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

@@ -8,11 +8,13 @@
   const KEYS = {
     SAVED: "rnghub_cyber_saved",
     HISTORY: "rnghub_cyber_history",
+    IMAGES: "rnghub_cyber_images",
     SETTINGS: "rnghub_cyber_settings",
   };
 
   const MAX_HISTORY = 20;
   const MAX_SAVED = 30;
+  const MAX_IMAGES = 10;
 
   function safeRead(key, fallback) {
     try {
@@ -92,6 +94,33 @@
 
     saveSettings(settings) {
       return safeWrite(KEYS.SETTINGS, settings);
+    },
+
+    getCharacterImage(id) {
+      if (!id) return null;
+      const map = safeRead(KEYS.IMAGES, {});
+      return (map && map[id]) || null;
+    },
+
+    saveCharacterImage(id, record) {
+      if (!id) return false;
+      const map = safeRead(KEYS.IMAGES, {});
+      const clean = map && typeof map === "object" ? map : {};
+      clean[id] = { ...record, savedAt: Date.now() };
+      const entries = Object.entries(clean).sort(
+        (a, b) => ((b[1] && b[1].savedAt) || 0) - ((a[1] && a[1].savedAt) || 0)
+      );
+      const trimmed = {};
+      entries.slice(0, MAX_IMAGES).forEach(([k, v]) => { trimmed[k] = v; });
+      return safeWrite(KEYS.IMAGES, trimmed);
+    },
+
+    removeCharacterImage(id) {
+      if (!id) return false;
+      const map = safeRead(KEYS.IMAGES, {});
+      if (!map || typeof map !== "object") return true;
+      delete map[id];
+      return safeWrite(KEYS.IMAGES, map);
     },
   };
 })(window);

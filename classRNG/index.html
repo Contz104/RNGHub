@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
-  <link rel="stylesheet" href="css/responsive.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.2.0" />
+  <link rel="stylesheet" href="css/responsive.css?v=1.2.0" />
 </head>
 <body>
   <!-- A. Header -->
@@ -103,14 +103,28 @@
         <!-- Left Column: Portrait & Core Attributes -->
         <div class="result-left">
           <div class="portrait-frame">
+            <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
             <img
               src="assets/portraits/class-placeholder.svg"
-              alt="Character class portrait placeholder"
+              alt="Character class portrait"
               id="resPortrait"
               class="portrait-img"
             />
-            <span class="portrait-cap">PIXEL PORTRAIT PLACEHOLDER</span>
+            <div class="portrait-loading hidden" id="resPortraitLoading" aria-live="polite">
+              <span class="loading-q">?</span>
+              <span>GENERATING PIXEL ART...</span>
+            </div>
+            <span class="portrait-cap" id="resImgCaption">PIXEL PORTRAIT PLACEHOLDER</span>
           </div>
+
+          <div class="img-controls-grid">
+            <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">GENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">REGENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">UPLOAD IMAGE</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">RESTORE DEFAULT</button>
+            <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+          </div>
+          <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
 
           <div class="meta-grid">
             <div class="meta-tile">
@@ -170,6 +184,15 @@
             <h3 class="box-title">BACKGROUND STORY</h3>
             <p class="box-text" id="resStory"></p>
           </div>
+
+          <div class="detail-box">
+            <div class="prompt-head">
+              <h3 class="box-title">PIXEL ART IMAGE PROMPT</h3>
+              <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
+            </div>
+            <p class="prompt-text" id="resPromptText"></p>
+            <p class="prompt-note">Free provider: Pollinations.ai Classic (no API key, ~1 image / 45s per IP). You can also copy this prompt or upload your own artwork.</p>
+          </div>
         </div>
       </div>
 
@@ -212,11 +235,12 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/rarity.js?v=1.1.0"></script>
-  <script src="js/stats.js?v=1.1.0"></script>
-  <script src="js/storage.js?v=1.1.0"></script>
-  <script src="js/generator.js?v=1.1.0"></script>
-  <script src="js/export.js?v=1.1.0"></script>
-  <script src="js/main.js?v=1.1.0"></script>
+  <script src="js/rarity.js?v=1.2.0"></script>
+  <script src="js/stats.js?v=1.2.0"></script>
+  <script src="js/storage.js?v=1.2.0"></script>
+  <script src="js/generator.js?v=1.2.0"></script>
+  <script src="js/image-generator.js?v=1.2.0"></script>
+  <script src="js/export.js?v=1.2.0"></script>
+  <script src="js/main.js?v=1.2.0"></script>
 </body>
 </html>

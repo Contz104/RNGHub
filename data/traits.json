@@ -88,6 +88,28 @@
     "Cozy Homebody",
     "Spontaneous"
   ],
+  "bfReasons": [
+    "Wants someone she can randomly text about how her day went—good or chaotic.",
+    "Tired of going to cozy cafés alone and wants a favourite person to share desserts with.",
+    "Looking for a chill partner who can laugh at terrible jokes and stay up for late-night talks.",
+    "Wants someone supportive who appreciates her hobbies and cheers on her small wins.",
+    "Secretly wants a reliable co-op partner for games, movies, and weekend food hunts.",
+    "Ready to slow down, stop scrolling alone, and build a genuine connection with someone real.",
+    "Misses having someone who notices the little things and checks in with a simple 'sudah makan?'",
+    "Wants a partner she can be completely herself around—quiet days, goofy moments, and all."
+  ],
+  "bfReasonsByPersonality": {
+    "Cheerful": "Wants someone to share her upbeat energy with and celebrate even the tiniest happy moments.",
+    "Shy": "Hoping to meet someone patient and kind who feels easy to open up to over quiet conversations.",
+    "Calm": "Looking for a peaceful, steady connection—no drama, just warm evenings and honest company.",
+    "Intelligent": "Wants someone curious who enjoys deep late-night talks, weird trivia, and trading ideas.",
+    "Playful": "Needs a partner in crime for teasing banter, inside jokes, and spontaneous weekend missions.",
+    "Independent": "Has her own goals sorted out and simply wants a respectful partner to grow alongside.",
+    "Creative": "Looking for someone who appreciates late-night playlists, sketches, and dreaming up plans together.",
+    "Adventurous": "Wants a travel buddy for spontaneous road trips, hidden street food, and new experiences.",
+    "Mysterious": "Hoping to find the one rare person who actually tries to understand the quiet thoughts she keeps.",
+    "Social": "Loves being around people, yet still wants that one special person to come home and unwind with."
+  },
   "appearance": {
     "hairStyles": [
       "shoulder-length softly layered hair",

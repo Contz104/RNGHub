@@ -77,7 +77,7 @@
       "view-landing", "view-profile", "view-generating", "view-result",
       "startGeneratingBtn", "viewLastMatchBtn",
       "profileForm", "profileSavedBadge",
-      "userName", "userAge", "userOccupation", "userHeight", "userWeight", "userLifestyle",
+      "userName", "userAge", "userOccupation", "userHeight", "userWeight", "userLifestyle", "userReason", "userReasonNote",
       "err-name", "err-age", "err-occupation", "err-height", "err-weight", "err-personalities", "err-interests",
       "personalityChips", "personalityCount", "interestChips", "interestCount",
       "hobbyInput", "addHobbyBtn", "selectedHobbies", "quickHobbies",
@@ -90,7 +90,7 @@
       "resPromptText", "copyPromptBtn",
       "resCompatScore", "resCompatFill", "resCompatTier", "resCompatDesc", "resCompatBreakdown",
       "resPrimaryPersonality", "resSecondaryTraits", "resPersonalityDesc", "resInteractionSummary",
-      "resBackground", "resInterests", "resSharedInterestsHint",
+      "resBackground", "resBfReason", "resUserReasonHint", "resInterests", "resSharedInterestsHint",
       "resHobbies", "resSharedHobbiesHint", "resFavourites",
       "generateAgainBtn", "backToProfileBtn",
       "historyModal", "closeHistoryBtn", "historyList", "clearHistoryBtn",
@@ -328,6 +328,8 @@
       height: parseNum(els.userHeight.value),
       weight: parseNum(els.userWeight.value),
       lifestyle: els.userLifestyle.value || "Balanced",
+      reason: els.userReason ? els.userReason.value : "",
+      reasonNote: els.userReasonNote ? els.userReasonNote.value.trim() : "",
       personalities: state.selectedPersonalities.slice(),
       interests: state.selectedInterests.slice(),
       hobbies: state.hobbies.slice(),
@@ -343,6 +345,8 @@
       els.userHeight.value = "";
       els.userWeight.value = "";
       els.userLifestyle.value = "Balanced";
+      if (els.userReason) els.userReason.value = "";
+      if (els.userReasonNote) els.userReasonNote.value = "";
       state.selectedPersonalities = [];
       state.selectedInterests = [];
       state.hobbies = [];
@@ -354,6 +358,8 @@
       els.userHeight.value = profile.height !== "" && profile.height != null ? String(profile.height) : "";
       els.userWeight.value = profile.weight !== "" && profile.weight != null ? String(profile.weight) : "";
       els.userLifestyle.value = profile.lifestyle || "Balanced";
+      if (els.userReason) els.userReason.value = profile.reason || "";
+      if (els.userReasonNote) els.userReasonNote.value = profile.reasonNote || "";
       state.selectedPersonalities = Array.isArray(profile.personalities) ? profile.personalities.slice() : [];
       state.selectedInterests = Array.isArray(profile.interests) ? profile.interests.slice() : [];
       state.hobbies = Array.isArray(profile.hobbies) ? profile.hobbies.slice() : [];
@@ -597,8 +603,12 @@
     };
     els.resInteractionSummary.textContent = compat.personalitySummary || "";
 
-    // Background
+    // Background & Why she's looking for a BF
     els.resBackground.textContent = character.background || "";
+    els.resBfReason.textContent = character.bfReason || "Wants someone warm and genuine to share everyday moments with.";
+    const savedProfile = STORAGE.getProfile();
+    const myReason = savedProfile && (savedProfile.reasonNote || savedProfile.reason);
+    els.resUserReasonHint.textContent = myReason ? `Your reason: "${myReason}"` : "";
 
     // Interests
     const sharedIntSet = new Set(compat.sharedInterests || []);
@@ -824,7 +834,7 @@
       }
     });
 
-    [els.userName, els.userAge, els.userOccupation, els.userHeight, els.userWeight, els.userLifestyle].forEach((input) => {
+    [els.userName, els.userAge, els.userOccupation, els.userHeight, els.userWeight, els.userLifestyle, els.userReason, els.userReasonNote].forEach((input) => {
       input.addEventListener("input", markProfileUnsaved);
       input.addEventListener("change", markProfileUnsaved);
     });

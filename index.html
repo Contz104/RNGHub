@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.1.1" />
+  <link rel="stylesheet" href="css/styles.css?v=1.2.0" />
 </head>
 <body>
   <div class="scanline-overlay" id="scanlineOverlay" aria-hidden="true"></div>
@@ -155,6 +155,22 @@
               <option value="Cozy Homebody">Cozy Homebody</option>
               <option value="Spontaneous">Spontaneous</option>
             </select>
+          </div>
+
+          <!-- Why Looking For a Girlfriend -->
+          <div class="field-block">
+            <label class="block-label" for="userReason">Why Are You Looking For a Girlfriend? <span class="opt">Optional</span></label>
+            <select id="userReason" name="reason">
+              <option value="">-- Choose a reason --</option>
+              <option value="Want someone to share daily life with">Want someone to share daily life with</option>
+              <option value="Looking for a gaming / hobby partner">Looking for a gaming / hobby partner</option>
+              <option value="Tired of being single, ready to meet someone">Tired of being single, ready to meet someone</option>
+              <option value="Want genuine support & deep late-night talks">Want genuine support &amp; deep late-night talks</option>
+              <option value="Looking for someone who matches my vibe">Looking for someone who matches my vibe</option>
+              <option value="Want a partner for cafés & weekend adventures">Want a partner for cafés &amp; weekend adventures</option>
+              <option value="Just curious to see my random match">Just curious to see my random match</option>
+            </select>
+            <input type="text" id="userReasonNote" name="reasonNote" maxlength="100" placeholder="Or write your own short reason (optional)..." />
           </div>
 
           <!-- Personality Multi-select -->
@@ -346,6 +362,12 @@
             </div>
 
             <div class="detail-panel">
+              <h3 class="panel-title">WHY SHE'S LOOKING FOR A BF</h3>
+              <p class="panel-text" id="resBfReason"></p>
+              <p class="shared-hint" id="resUserReasonHint"></p>
+            </div>
+
+            <div class="detail-panel">
               <h3 class="panel-title">INTERESTS</h3>
               <div class="tag-list" id="resInterests"></div>
               <p class="shared-hint" id="resSharedInterestsHint"></p>
@@ -418,10 +440,10 @@
     </div>
   </footer>
 
-  <script src="js/storage.js?v=1.1.1"></script>
-  <script src="js/compatibility.js?v=1.1.1"></script>
-  <script src="js/rng.js?v=1.1.1"></script>
-  <script src="js/image-generator.js?v=1.1.1"></script>
-  <script src="js/app.js?v=1.1.1"></script>
+  <script src="js/storage.js?v=1.2.0"></script>
+  <script src="js/compatibility.js?v=1.2.0"></script>
+  <script src="js/rng.js?v=1.2.0"></script>
+  <script src="js/image-generator.js?v=1.2.0"></script>
+  <script src="js/app.js?v=1.2.0"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@
     entertainment: ["Classic slice-of-life anime series"],
     lifestyles: ["Balanced"],
     backgrounds: ["Loves calm evenings, honest conversations, and learning something new."],
+    bfReasons: ["Wants someone she can randomly text about how her day went—good or chaotic."],
     appearance: {
       hairStyles: ["shoulder-length softly layered hair"],
       hairColors: ["dark espresso brown"],
@@ -143,6 +144,8 @@
       const entertainment = safeArray(ds.traits && ds.traits.favouriteEntertainment, FALLBACK.entertainment);
       const lifestyles = safeArray(ds.traits && ds.traits.lifestylePreferences, FALLBACK.lifestyles);
       const backgrounds = safeArray(ds.traits && ds.traits.backgrounds, FALLBACK.backgrounds);
+      const bfReasons = safeArray(ds.traits && ds.traits.bfReasons, FALLBACK.bfReasons);
+      const bfReasonsByPers = (ds.traits && ds.traits.bfReasonsByPersonality) || {};
       const appData = (ds.traits && ds.traits.appearance) || FALLBACK.appearance;
 
       const existingIds = new Set(historyList.map((entry) => entry && entry.id).filter(Boolean));
@@ -246,6 +249,10 @@
         : "";
       const background = `${baseBg}${bgExtra}`;
 
+      // 13. Why she's looking for a boyfriend (matches personality 75% of the time)
+      const persReason = bfReasonsByPers[primaryObj.label];
+      const bfReason = (persReason && Math.random() < 0.75) ? persReason : pickOne(bfReasons);
+
       const character = {
         id,
         rollNumber: Number(rollNumber) || 1,
@@ -266,6 +273,7 @@
         favouriteThings,
         appearance,
         background,
+        bfReason,
       };
 
       // 13. Compatibility calculation (40% Interests, 30% Hobbies, 30% Personality)

@@ -1645,6 +1645,10 @@ select:focus {
   gap: 8px;
 }
 
+.img-controls-grid .btn {
+  width: 100%;
+}
+
 .btn-xs {
   font-family: var(--font-pixel);
   font-size: 7.5px;

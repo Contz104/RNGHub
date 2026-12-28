@@ -928,13 +928,33 @@
     });
 
     els.copyPromptBtn.addEventListener("click", async () => {
-      const text = els.resPromptText.textContent || "";
-      if (!text) return;
+      const text = (els.resPromptText.textContent || "").trim();
+      if (!text) {
+        showToast("No prompt available yet");
+        return;
+      }
       try {
-        await navigator.clipboard.writeText(text);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error("Clipboard API unavailable");
+        }
         showToast("Pixel-art prompt copied!");
       } catch (_err) {
-        showToast("Select and copy the prompt manually");
+        // Fallback for older browsers or non-HTTPS origins
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Pixel-art prompt copied!");
+        } catch (_e2) {
+          showToast("Select and copy the prompt manually");
+        }
       }
     });
 

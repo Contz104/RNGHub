@@ -109,7 +109,6 @@
             reject(new Error("Could not load generated image. Free tier limit (~1 per 45s) may apply—copy the prompt or upload an image."));
           };
 
-          img.crossOrigin = "anonymous";
           img.src = url;
         });
       },

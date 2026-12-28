@@ -7,6 +7,7 @@
 
   const STORAGE = window.KingdomStorage;
   const GENERATOR = window.KingdomGenerator;
+  const MAP_GEN = window.KingdomMapGenerator;
 
   const state = {
     datasets: null,
@@ -23,6 +24,9 @@
       "heroGenerateBtn", "generateBtn", "resetPrefsBtn",
       "emptyState", "resultSection",
       "resId", "resName", "resTypeBadge", "resClassification", "resTypeDesc",
+      "resMapBadge", "resMapImg", "resMapLoading", "resMapCaption",
+      "generateMapBtn", "regenerateMapBtn", "uploadMapBtn", "restoreDefaultMapBtn", "uploadMapInput", "mapStatusText",
+      "resMapPromptText", "copyMapPromptBtn",
       "resGeoPrimary", "resGeoSecondary", "resGeoTerrain", "resGeoAdv",
       "resClimate", "resClimateSeasons", "resClimateChallenge", "resClimateDesc",
       "resPopTotal", "resPopTier", "resPopSettlements", "resPopTrait",
@@ -140,10 +144,74 @@
     });
   }
 
+  function setMapBadge(label, cls) {
+    els.resMapBadge.textContent = label;
+    els.resMapBadge.className = "img-mode-badge" + (cls ? ` ${cls}` : "");
+  }
+
+  function setMapStatus(msg, cls) {
+    els.mapStatusText.textContent = msg || "";
+    els.mapStatusText.className = "img-status-msg" + (cls ? ` ${cls}` : "");
+  }
+
+  function setMapLoading(loading) {
+    els.resMapLoading.classList.toggle("hidden", !loading);
+    [els.generateMapBtn, els.regenerateMapBtn, els.uploadMapBtn, els.restoreDefaultMapBtn].forEach((b) => {
+      if (b) b.disabled = loading;
+    });
+  }
+
+  function applyMapRecord(record) {
+    if (!record || !record.url) {
+      els.resMapImg.src = MAP_GEN.DEFAULT_PLACEHOLDER;
+      setMapBadge("PLACEHOLDER", "");
+      els.resMapCaption.textContent = "Generate an AI fantasy map from this kingdom's geography, climate & capital";
+      return;
+    }
+    els.resMapImg.src = record.url;
+    if (record.source === "ai") {
+      setMapBadge("AI MAP", "is-ai");
+      els.resMapCaption.textContent = record.caption || "Generated fantasy map (Pollinations.ai free tier)";
+    } else if (record.source === "upload") {
+      setMapBadge("UPLOADED", "is-upload");
+      els.resMapCaption.textContent = record.caption || "Custom uploaded kingdom map";
+    } else {
+      setMapBadge("PLACEHOLDER", "");
+      els.resMapCaption.textContent = "Generate an AI fantasy map from this kingdom's geography, climate & capital";
+    }
+  }
+
+  async function handleGenerateMap(forceNewSeed) {
+    const k = state.currentKingdom;
+    if (!k) return;
+    setMapLoading(true);
+    setMapStatus("Requesting pixel-art fantasy map from free tier (Pollinations.ai)...", "");
+    try {
+      const res = await MAP_GEN.generateMap(k, forceNewSeed);
+      const record = { source: "ai", url: res.url, seed: res.seed, caption: `AI pixel kingdom map (seed #${res.seed})` };
+      k.mapSeed = res.seed;
+      STORAGE.saveKingdomMap(k.id, record);
+      STORAGE.saveLatest(k);
+      applyMapRecord(record);
+      setMapStatus("Kingdom map generated!", "is-ok");
+      showToast(forceNewSeed ? "New map generated!" : "Kingdom map generated!");
+    } catch (err) {
+      setMapStatus(err.message || "Map generation failed.", "is-error");
+      showToast("AI map unavailable — fallback ready");
+    } finally {
+      setMapLoading(false);
+    }
+  }
+
   function renderKingdom(k) {
     if (!k) return;
     els.emptyState.classList.add("hidden");
     els.resultSection.classList.remove("hidden");
+
+    els.resMapPromptText.textContent = MAP_GEN.buildPrompt(k);
+    applyMapRecord(STORAGE.getKingdomMap(k.id));
+    setMapLoading(false);
+    setMapStatus("", "");
 
     els.resId.textContent = k.id;
     els.resName.textContent = k.name;
@@ -322,6 +390,74 @@
     els.heroGenerateBtn.addEventListener("click", rollKingdom);
     els.generateBtn.addEventListener("click", rollKingdom);
     els.generateAgainBtn.addEventListener("click", rollKingdom);
+
+    // AI Pixel Art Map controls (never regenerate kingdom lore/stats)
+    els.resMapImg.addEventListener("error", () => {
+      if (els.resMapImg.getAttribute("src") !== MAP_GEN.DEFAULT_PLACEHOLDER) {
+        els.resMapImg.src = MAP_GEN.DEFAULT_PLACEHOLDER;
+        setMapBadge("PLACEHOLDER", "");
+        setMapStatus("Saved map unavailable — restored placeholder.", "is-error");
+      }
+    });
+
+    els.generateMapBtn.addEventListener("click", () => handleGenerateMap(false));
+    els.regenerateMapBtn.addEventListener("click", () => handleGenerateMap(true));
+
+    els.uploadMapBtn.addEventListener("click", () => {
+      els.uploadMapInput.value = "";
+      els.uploadMapInput.click();
+    });
+
+    els.uploadMapInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.currentKingdom) return;
+      setMapLoading(true);
+      setMapStatus("Compressing & saving uploaded map...", "");
+      try {
+        const dataUrl = await MAP_GEN.compressImageFile(file, 640, 0.78);
+        const rec = { source: "upload", url: dataUrl, caption: "Custom uploaded kingdom map" };
+        STORAGE.saveKingdomMap(state.currentKingdom.id, rec);
+        applyMapRecord(rec);
+        setMapStatus("Uploaded map saved locally!", "is-ok");
+        showToast("Map uploaded!");
+      } catch (err) {
+        setMapStatus(err.message || "Upload failed.", "is-error");
+        showToast("Upload failed");
+      } finally {
+        setMapLoading(false);
+      }
+    });
+
+    els.restoreDefaultMapBtn.addEventListener("click", () => {
+      if (!state.currentKingdom) return;
+      STORAGE.removeKingdomMap(state.currentKingdom.id);
+      applyMapRecord(null);
+      setMapStatus("Default emblem placeholder restored.", "is-ok");
+      showToast("Restored placeholder");
+    });
+
+    els.copyMapPromptBtn.addEventListener("click", async () => {
+      const text = (els.resMapPromptText.textContent || "").trim();
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error("no clipboard");
+        }
+        showToast("Map prompt copied!");
+      } catch (_err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Map prompt copied!");
+      }
+    });
 
     els.resetPrefsBtn.addEventListener("click", () => {
       els.modeSelect.value = "random";

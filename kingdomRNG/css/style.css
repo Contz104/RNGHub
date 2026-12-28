@@ -196,7 +196,44 @@ select:focus { outline: none; border-color: var(--gold); }
 
 .detail-box { background: var(--bg-card); border: 2px solid var(--purple-dark); padding: 16px; margin-bottom: 16px; }
 .highlight-box { border-color: var(--gold-dark); }
+.map-box { border-color: var(--gold-dark); }
 .box-title { font-family: var(--font-pixel); font-size: 9px; color: var(--gold); margin: 0 0 12px; }
+
+/* AI Kingdom Map Frame & Controls */
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.prompt-head .box-title { margin: 0; }
+.prompt-subhead { margin-top: 12px; }
+
+.img-mode-badge { font-family: var(--font-pixel); font-size: 7px; padding: 4px 8px; background: var(--bg-input); color: var(--gold-light); border: 2px solid var(--gold-dark); }
+.img-mode-badge.is-ai { border-color: #79B88C; color: #79B88C; }
+.img-mode-badge.is-upload { border-color: var(--purple-light); color: #E6D7FA; }
+
+.map-frame { position: relative; background: var(--bg-input); border: 2px dashed var(--gold-dark); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; overflow: hidden; }
+.map-img { width: 100%; max-width: 640px; max-height: 440px; object-fit: contain; image-rendering: pixelated; display: block; }
+.map-cap { font-size: 11.5px; color: var(--text-muted); text-align: center; }
+
+.map-loading { position: absolute; inset: 0; z-index: 4; background: rgba(11, 11, 11, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-pixel); font-size: 9px; color: var(--gold-light); text-align: center; padding: 16px; }
+.loading-q { font-size: 30px; color: var(--gold); }
+
+.map-controls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.map-controls-grid .btn { width: 100%; }
+.btn-xs { font-family: var(--font-pixel); font-size: 7.5px; padding: 10px 8px; min-height: 40px; line-height: 1.35; }
+.btn-xs:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.img-status-msg { margin: 8px 0 0; font-size: 11.5px; color: var(--text-secondary); min-height: 16px; }
+.img-status-msg.is-error { color: var(--danger); }
+.img-status-msg.is-ok { color: #79B88C; }
+
+.prompt-text { margin: 0 0 6px; padding: 10px 12px; background: var(--bg-input); border: 2px dashed var(--purple-dark); font-size: 12px; color: var(--text-secondary); line-height: 1.5; word-break: break-word; }
+.prompt-note { margin: 0; font-size: 11px; color: var(--text-muted); }
+
+@media (max-width: 720px) {
+  .map-controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .map-controls-grid { grid-template-columns: 1fr; }
+}
 
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
 .tag { font-size: 12px; padding: 4px 9px; background: var(--bg-input); border: 1px solid var(--purple); }

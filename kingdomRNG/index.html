@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
-  <link rel="stylesheet" href="css/responsive.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/responsive.css?v=1.1.0" />
 </head>
 <body>
   <!-- A. Header -->
@@ -100,6 +100,44 @@
       </div>
 
       <p class="lead-desc" id="resTypeDesc"></p>
+
+      <!-- AI Pixel Art Kingdom Map -->
+      <div class="detail-box map-box">
+        <div class="prompt-head">
+          <h3 class="box-title">KINGDOM MAP (PIXEL ART)</h3>
+          <span class="img-mode-badge" id="resMapBadge">PLACEHOLDER</span>
+        </div>
+
+        <div class="map-frame">
+          <img
+            src="assets/maps/kingdom-emblem.svg"
+            alt="Generated fantasy kingdom map"
+            id="resMapImg"
+            class="map-img"
+          />
+          <div class="map-loading hidden" id="resMapLoading" aria-live="polite">
+            <span class="loading-q">◈</span>
+            <span>CARTOGRAPHING PIXEL MAP...</span>
+          </div>
+          <span class="map-cap" id="resMapCaption">Generate an AI fantasy map from this kingdom's geography, climate &amp; capital</span>
+        </div>
+
+        <div class="map-controls-grid">
+          <button type="button" class="btn btn-primary btn-xs" id="generateMapBtn">GENERATE MAP</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="regenerateMapBtn">REGENERATE MAP</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="uploadMapBtn">UPLOAD MAP</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultMapBtn">RESTORE DEFAULT</button>
+          <input type="file" id="uploadMapInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+        </div>
+        <p class="img-status-msg" id="mapStatusText" aria-live="polite"></p>
+
+        <div class="prompt-head prompt-subhead">
+          <span class="k">PIXEL ART MAP PROMPT</span>
+          <button type="button" class="btn-chip" id="copyMapPromptBtn">COPY PROMPT</button>
+        </div>
+        <p class="prompt-text" id="resMapPromptText"></p>
+        <p class="prompt-note">Free provider: Pollinations.ai Classic (no API key, ~1 map / 45s per IP). Strictly fantasy map generation (no characters).</p>
+      </div>
 
       <!-- Special Characteristics -->
       <div class="detail-box highlight-box">
@@ -262,11 +300,12 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/nameGenerator.js?v=1.0.0"></script>
-  <script src="js/kingdomLogic.js?v=1.0.0"></script>
-  <script src="js/rating.js?v=1.0.0"></script>
-  <script src="js/storage.js?v=1.0.0"></script>
-  <script src="js/generator.js?v=1.0.0"></script>
-  <script src="js/main.js?v=1.0.0"></script>
+  <script src="js/nameGenerator.js?v=1.1.0"></script>
+  <script src="js/kingdomLogic.js?v=1.1.0"></script>
+  <script src="js/rating.js?v=1.1.0"></script>
+  <script src="js/storage.js?v=1.1.0"></script>
+  <script src="js/generator.js?v=1.1.0"></script>
+  <script src="js/map-generator.js?v=1.1.0"></script>
+  <script src="js/main.js?v=1.1.0"></script>
 </body>
 </html>

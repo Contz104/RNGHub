@@ -9,11 +9,13 @@
     SAVED: "kingdom_rng_saved_v1",
     HISTORY: "kingdom_rng_history_v1",
     LATEST: "kingdom_rng_latest_v1",
+    MAPS: "kingdom_rng_maps_v1",
     PREFS: "kingdom_rng_prefs_v1",
   };
 
   const MAX_HISTORY = 20;
   const MAX_SAVED = 30;
+  const MAX_MAPS = 10;
 
   function safeRead(key, fallback) {
     try {
@@ -99,6 +101,35 @@
 
     savePreferences(prefs) {
       return safeWrite(KEYS.PREFS, prefs);
+    },
+
+    getKingdomMap(id) {
+      if (!id) return null;
+      const map = safeRead(KEYS.MAPS, {});
+      return (map && map[id]) || null;
+    },
+
+    saveKingdomMap(id, record) {
+      if (!id) return false;
+      const map = safeRead(KEYS.MAPS, {});
+      const clean = map && typeof map === "object" ? map : {};
+      clean[id] = { ...record, savedAt: Date.now() };
+      const entries = Object.entries(clean).sort(
+        (a, b) => ((b[1] && b[1].savedAt) || 0) - ((a[1] && a[1].savedAt) || 0)
+      );
+      const trimmed = {};
+      entries.slice(0, MAX_MAPS).forEach(([k, v]) => {
+        trimmed[k] = v;
+      });
+      return safeWrite(KEYS.MAPS, trimmed);
+    },
+
+    removeKingdomMap(id) {
+      if (!id) return false;
+      const map = safeRead(KEYS.MAPS, {});
+      if (!map || typeof map !== "object") return true;
+      delete map[id];
+      return safeWrite(KEYS.MAPS, map);
     },
   };
 })(window);

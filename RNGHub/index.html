@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RNGHub — Your World. Your Randomness.</title>
+  <meta name="description" content="RNGHub by Starless Studio (CONTZ104). A unified retro pixel-art collection of independent free-first RNG generators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/shared/theme.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/hub.css?v=1.0.0" />
+</head>
+<body>
+  <div class="scanline-overlay" id="scanlineOverlay" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" aria-label="RNGHub Home">
+        <img src="../assets/logo/rnghub-logo.svg" alt="RNGHub logo" width="32" height="32" class="pixel-img" />
+        <span class="brand-text">RNG<span class="gold">HUB</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link is-active">HOME</a>
+        <a href="#collection" class="nav-link">COLLECTION</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-chip" id="toggleScanlinesBtn" aria-pressed="true">CRT: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <!-- 5.1 HOME / HERO -->
+    <section id="home" class="hero-section" aria-label="RNGHub Introduction">
+      <div class="pixel-card hero-card">
+        <div class="hero-badge">STARLESS STUDIO // RM0 FREE-FIRST PLATFORM</div>
+
+        <div class="hero-logo-wrap">
+          <img src="../assets/logo/rnghub-logo.svg" alt="RNGHub emblem" width="76" height="76" class="pixel-img hero-emblem" />
+          <h1 class="hero-title">RNG<span class="gold">HUB</span></h1>
+        </div>
+
+        <p class="hero-tagline">Your World. Your Randomness.</p>
+
+        <p class="hero-desc">
+          A retro dark-fantasy collection platform uniting nine independent RNG generators under one roof. Roll characters, RPG classes, kingdoms, cyber identities, creatures, relics, and guilds—fast, lightweight, and completely free in your browser.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#collection" class="btn btn-primary btn-lg">EXPLORE COLLECTION</a>
+          <a href="../index.html" class="btn btn-secondary btn-lg">OPEN HER RNG</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Platform statistics">
+          <div class="stat-box">
+            <span class="stat-num" id="statTotal">9</span>
+            <span class="stat-label">GENERATORS</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num gold" id="statLive">1</span>
+            <span class="stat-label">AVAILABLE NOW</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num purple-text">RM0</span>
+            <span class="stat-label">FREE-FIRST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED GENERATORS -->
+    <section class="hub-section" aria-label="Featured Generators">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">SPOTLIGHT // QUICK ACCESS</p>
+          <h2 class="section-title">FEATURED GENERATORS</h2>
+        </div>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- 5.2 FULL RNG COLLECTION -->
+    <section id="collection" class="hub-section" aria-label="All RNG Generators Collection">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">CATALOG // MODULAR ARCHIVE</p>
+          <h2 class="section-title">RNG COLLECTION</h2>
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter generators by category"></div>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+
+    <!-- 5.3 ABOUT RNGHUB -->
+    <section id="about" class="hub-section" aria-label="About RNGHub">
+      <div class="pixel-card about-card">
+        <div class="section-head about-head">
+          <div>
+            <p class="eyebrow">PROJECT INFO // ARCHITECTURE</p>
+            <h2 class="section-title">ABOUT RNGHUB</h2>
+          </div>
+          <span class="version-pill">v1.0.0 · PHASE 1</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-block">
+            <h3 class="block-title">THE HUB</h3>
+            <p>
+              RNGHub is built by <strong>CONTZ104</strong> under <strong>STARLESS STUDIO</strong> as an expandable collection of entertaining, replayable random-generation experiences. Every generator lives in its own isolated folder with its own UI, logic, and local JSON datasets.
+            </p>
+          </div>
+
+          <div class="about-block">
+            <h3 class="block-title">TECHNOLOGY</h3>
+            <ul class="tech-list">
+              <li>HTML5, CSS3 &amp; Vanilla JavaScript</li>
+              <li>Local JSON datasets (no backend required)</li>
+              <li>Browser LocalStorage for preferences &amp; saves</li>
+              <li>Static hosting on GitHub Pages</li>
+              <li>Zero mandatory paid APIs or logins</li>
+            </ul>
+          </div>
+
+          <div class="about-block about-span-2">
+            <h3 class="block-title">PRIVACY &amp; MODULARITY</h3>
+            <p>
+              No user registration, no database, and no private API keys in frontend code. Existing generators—starting with <strong>HER RNG</strong>—retain full standalone functionality while linking back seamlessly to RNGHub.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>RNGHUB v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>DEV: CONTZ104</span>
+      <span class="sep">◆</span>
+      <span>STARLESS STUDIO</span>
+      <span class="sep">◆</span>
+      <span>RM0 FREE-FIRST</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/hub.js?v=1.0.0"></script>
+</body>
+</html>

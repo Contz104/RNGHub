@@ -1,0 +1,44 @@
+/* ==========================================================================
+   RNGHub — Shared Design Tokens (Optional for standalone generators)
+   Palette: Black / Muted Gold / Dark Purple
+   Developer: CONTZ104 | Studio: STARLESS STUDIO
+   ========================================================================== */
+
+:root {
+  --rh-bg-black: #09080d;
+  --rh-bg-surface: #12101a;
+  --rh-bg-elevated: #1a1626;
+  --rh-bg-input: #0e0c14;
+
+  --rh-gold: #c9a84c;
+  --rh-gold-light: #e5c975;
+  --rh-gold-dark: #7d6424;
+  --rh-gold-dim: rgba(201, 168, 76, 0.16);
+
+  --rh-purple: #4d2c75;
+  --rh-purple-dark: #2d1847;
+  --rh-purple-light: #9b6fd4;
+  --rh-purple-dim: rgba(77, 44, 117, 0.28);
+
+  --rh-text-main: #eee9f5;
+  --rh-text-muted: #a69cb8;
+  --rh-text-soft: #7b718f;
+
+  --rh-success: #79b88c;
+  --rh-warning: #d9a94f;
+  --rh-danger: #d65a6e;
+
+  --rh-font-pixel: "Press Start 2P", "Courier New", monospace;
+  --rh-font-body: "IBM Plex Mono", "Courier New", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

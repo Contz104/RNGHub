@@ -1,54 +1,95 @@
 /**
- * HER RNG — Phase 1 Application Controller
- * Foundation, Navigation & User Profile System (No RNG Engine Yet)
+ * HER RNG — Phase 2 Application Controller
+ * Integrates Phase 1 Profile System with Phase 2 RNG Engine & History.
  * Developer: CONTZ | Studio: STARLESS STUDIO
  */
 (function (window, document) {
   "use strict";
 
   const STORAGE = window.HerRngStorage;
+  const ENGINE = window.HerRngEngine;
 
-  // Embedded fallback used only if fetch('data/config.json') is blocked (e.g. file://)
-  const FALLBACK_CONFIG = {
-    userPersonalities: [
-      "Introvert", "Extrovert", "Ambivert", "Quiet",
-      "Funny", "Serious", "Creative", "Analytical",
-    ],
-    interests: [
-      "Gaming", "Programming", "Anime", "Music", "Reading",
-      "Sports", "Technology", "Travelling", "Art",
-    ],
-    suggestedHobbies: [
-      "Gaming", "Coding", "Drawing", "Reading", "Coffee Hunting",
-      "Music", "Gym", "Photography", "Cooking", "Writing",
-    ],
+  // Safe fallbacks used only if local JSON fetch fails (e.g. file:// protocol)
+  const FALLBACK_DATASETS = {
+    config: {
+      userPersonalities: ["Introvert", "Extrovert", "Ambivert", "Quiet", "Funny", "Serious", "Creative", "Analytical"],
+      interests: ["Gaming", "Programming", "Anime", "Music", "Reading", "Sports", "Technology", "Travelling", "Art"],
+      suggestedHobbies: ["Gaming", "Coding", "Drawing", "Reading", "Coffee Hunting", "Music", "Gym", "Photography", "Cooking", "Writing"],
+    },
+    names: {
+      firstNames: ["Aiko", "Hana", "Mei", "Sora", "Yuna", "Nadia", "Aira", "Luna", "Mina", "Elena", "Chloe", "Kira"],
+      lastNames: ["Takahashi", "Sato", "Tanaka", "Rahman", "Aziz", "Lin", "Chen", "Park", "Kim", "Vance", "Hayes", "Mercer"],
+    },
+    occupations: {
+      occupations: [
+        "University Student", "Software Developer", "Graphic Designer", "Teacher", "Doctor",
+        "Architect", "Researcher", "Artist", "Photographer", "Writer",
+        "Entrepreneur", "Game Developer", "Engineer", "Chef", "Musician",
+      ],
+      occupationNotes: {},
+    },
+    personalities: {
+      personalities: [
+        { id: "Cheerful", label: "Cheerful", description: "Happy and energetic.", synergy: ["Extrovert", "Ambivert", "Funny", "Quiet", "Introvert"], interactionNote: "Her bright energy lifts the mood and keeps conversations warm." },
+        { id: "Shy", label: "Shy", description: "Quiet and reserved.", synergy: ["Introvert", "Quiet", "Creative", "Ambivert"], interactionNote: "She warms up gradually through gentle humor and thoughtful gestures." },
+        { id: "Calm", label: "Calm", description: "Relaxed and peaceful.", synergy: ["Introvert", "Quiet", "Serious", "Analytical", "Ambivert"], interactionNote: "Her steady presence turns simple hangouts into recharging moments." },
+        { id: "Intelligent", label: "Intelligent", description: "Analytical and curious.", synergy: ["Analytical", "Serious", "Introvert", "Creative", "Ambivert"], interactionNote: "She loves trading ideas and learning from each other's curiosity." },
+        { id: "Playful", label: "Playful", description: "Enjoys joking and having fun.", synergy: ["Funny", "Extrovert", "Ambivert", "Creative"], interactionNote: "Expect witty banter and lighthearted inside jokes." },
+        { id: "Independent", label: "Independent", description: "Self-reliant and confident.", synergy: ["Serious", "Analytical", "Ambivert", "Introvert"], interactionNote: "She respects personal space while cheering for your goals." },
+        { id: "Creative", label: "Creative", description: "Imaginative and artistic.", synergy: ["Creative", "Quiet", "Introvert", "Ambivert", "Funny"], interactionNote: "Together you'd share playlists and turn small outings into inspiration." },
+        { id: "Adventurous", label: "Adventurous", description: "Enjoys exploring new experiences.", synergy: ["Extrovert", "Ambivert", "Funny", "Creative"], interactionNote: "She brings a sense of discovery to ordinary weekends." },
+        { id: "Mysterious", label: "Mysterious", description: "Quiet and unpredictable.", synergy: ["Quiet", "Introvert", "Analytical", "Creative"], interactionNote: "Every conversation reveals a new layer and subtle humor." },
+        { id: "Social", label: "Social", description: "Friendly and outgoing.", synergy: ["Extrovert", "Ambivert", "Funny", "Creative"], interactionNote: "She keeps the pace lively and makes every hangout feel welcoming." },
+      ],
+      secondaryTraits: ["Loyal", "Witty", "Curious", "Gentle", "Spontaneous", "Observant", "Encouraging", "Optimistic", "Thoughtful", "Patient"],
+    },
+    traits: {
+      interests: ["Anime", "Technology", "Literature", "Science", "Music", "Art", "Gaming", "Nature", "Fashion", "History", "Movies", "Travel"],
+      interestAliases: { programming: "Technology", reading: "Literature", travelling: "Travel", sports: "Nature" },
+      hobbies: ["Gaming", "Reading", "Drawing", "Cooking", "Photography", "Travelling", "Music", "Programming", "Watching Movies", "Gardening", "Sports", "Writing"],
+      hobbyAliases: { coding: "Programming", sketching: "Drawing", baking: "Cooking", gym: "Sports", film: "Watching Movies" },
+      favouriteFoods: ["Spicy ramen on rainy nights", "Warm matcha latte and butter croissants", "Homemade curry rice"],
+      favouriteActivities: ["Golden-hour walks with shared headphones", "Visiting quiet bookshops", "Playing couch co-op games"],
+      favouriteEntertainment: ["Classic slice-of-life anime series", "Indie story-driven RPGs", "Late-night lo-fi playlists"],
+      lifestylePreferences: ["Night Owl", "Early Bird", "Balanced", "Cozy Homebody", "Spontaneous"],
+      backgrounds: ["Loves calm evenings, honest conversations, and learning something new every week."],
+    },
   };
 
   const state = {
-    config: FALLBACK_CONFIG,
+    datasets: FALLBACK_DATASETS,
     selectedPersonalities: [],
     selectedInterests: [],
     hobbies: [],
+    currentCharacter: null,
     currentView: "landing",
+    isGenerating: false,
     toastTimer: null,
+    activeTimer: null,
   };
 
   const els = {};
 
   function cacheElements() {
     const ids = [
-      "scanlineOverlay", "brandHomeBtn", "toggleScanlinesBtn",
+      "scanlineOverlay", "brandHomeBtn", "toggleScanlinesBtn", "openHistoryBtn", "historyCount",
       "view-landing", "view-profile", "view-generating", "view-result",
-      "startGeneratingBtn",
+      "startGeneratingBtn", "viewLastMatchBtn",
       "profileForm", "profileSavedBadge",
       "userName", "userAge", "userOccupation", "userHeight", "userWeight", "userLifestyle",
       "err-name", "err-age", "err-occupation", "err-height", "err-weight", "err-personalities", "err-interests",
       "personalityChips", "personalityCount", "interestChips", "interestCount",
       "hobbyInput", "addHobbyBtn", "selectedHobbies", "quickHobbies",
       "confirmProfileBtn", "saveProfileOnlyBtn", "resetProfileBtn", "clearAllDataBtn",
-      "genSummaryName", "genSummaryPersonality", "goToResultPlaceholderBtn", "genBackToProfileBtn",
-      "savedProfileSummary", "resProfilePersonalities", "resProfileInterests", "resProfileHobbies",
-      "resultBackToProfileBtn", "resultBackToLandingBtn",
+      "cycleName", "cycleOccupation", "cyclePersonality", "cycleInterest",
+      "genProgressBar", "genProgressFill", "genStatusText",
+      "resName", "resCharId", "resAge", "resHeight", "resOccupation", "resLifestyle",
+      "resCompatScore", "resCompatFill", "resCompatTier", "resCompatDesc", "resCompatBreakdown",
+      "resPrimaryPersonality", "resSecondaryTraits", "resPersonalityDesc", "resInteractionSummary",
+      "resBackground", "resInterests", "resSharedInterestsHint",
+      "resHobbies", "resSharedHobbiesHint", "resFavourites",
+      "generateAgainBtn", "backToProfileBtn",
+      "historyModal", "closeHistoryBtn", "historyList", "clearHistoryBtn",
       "toast",
     ];
     ids.forEach((id) => {
@@ -57,17 +98,25 @@
     els.stepBtns = Array.from(document.querySelectorAll(".step-btn"));
   }
 
-  async function loadConfig() {
+  async function loadJson(path, fallback) {
     try {
-      const response = await fetch("data/config.json", { cache: "no-store" });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      if (data && Array.isArray(data.userPersonalities) && Array.isArray(data.interests)) {
-        state.config = data;
-      }
+      const res = await fetch(path, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
     } catch (_err) {
-      state.config = FALLBACK_CONFIG;
+      return fallback;
     }
+  }
+
+  async function loadAllDatasets() {
+    const [config, names, occupations, personalities, traits] = await Promise.all([
+      loadJson("data/config.json", FALLBACK_DATASETS.config),
+      loadJson("data/names.json", FALLBACK_DATASETS.names),
+      loadJson("data/occupations.json", FALLBACK_DATASETS.occupations),
+      loadJson("data/personalities.json", FALLBACK_DATASETS.personalities),
+      loadJson("data/traits.json", FALLBACK_DATASETS.traits),
+    ]);
+    state.datasets = { config, names, occupations, personalities, traits };
   }
 
   function showToast(message) {
@@ -86,6 +135,13 @@
     });
   }
 
+  function updateHistoryUI() {
+    const history = STORAGE.getHistory();
+    els.historyCount.textContent = String(history.length);
+    const latest = STORAGE.getLatestCharacter();
+    els.viewLastMatchBtn.classList.toggle("hidden", !latest);
+  }
+
   function switchView(viewName) {
     const map = {
       landing: els["view-landing"],
@@ -94,23 +150,31 @@
       result: els["view-result"],
     };
 
-    if ((viewName === "generating" || viewName === "result") && !STORAGE.getProfile()) {
-      showToast("Please complete and save your profile first");
-      viewName = "profile";
+    if (viewName === "generating" && !state.isGenerating) {
+      const profile = STORAGE.getProfile();
+      if (!profile) {
+        showToast("Please complete your profile first");
+        viewName = "profile";
+      } else {
+        runGenerationSequence(profile);
+        return;
+      }
     }
 
-    if (viewName === "generating") {
-      populateGenerationPlaceholder();
-    } else if (viewName === "result") {
-      populateResultPlaceholder();
+    if (viewName === "result") {
+      const latest = state.currentCharacter || STORAGE.getLatestCharacter();
+      if (!latest) {
+        showToast("Generate a character first!");
+        viewName = STORAGE.getProfile() ? "profile" : "landing";
+      } else {
+        renderResult(latest);
+      }
     }
 
-    Object.values(map).forEach((section) => {
-      if (section) section.classList.remove("view-active");
+    Object.values(map).forEach((sec) => {
+      if (sec) sec.classList.remove("view-active");
     });
-    if (map[viewName]) {
-      map[viewName].classList.add("view-active");
-    }
+    if (map[viewName]) map[viewName].classList.add("view-active");
     state.currentView = viewName;
     updateStepNav(viewName);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -118,14 +182,14 @@
 
   function applyPreferences() {
     const prefs = STORAGE.getPreferences();
-    const scanlinesOn = prefs.scanlines !== false;
-    els.scanlineOverlay.classList.toggle("is-off", !scanlinesOn);
-    els.toggleScanlinesBtn.textContent = scanlinesOn ? "CRT: ON" : "CRT: OFF";
-    els.toggleScanlinesBtn.setAttribute("aria-pressed", String(scanlinesOn));
+    const on = prefs.scanlines !== false;
+    els.scanlineOverlay.classList.toggle("is-off", !on);
+    els.toggleScanlinesBtn.textContent = on ? "CRT: ON" : "CRT: OFF";
+    els.toggleScanlinesBtn.setAttribute("aria-pressed", String(on));
   }
 
   function renderProfileChips() {
-    const { userPersonalities, interests, suggestedHobbies } = state.config;
+    const { userPersonalities, interests, suggestedHobbies } = state.datasets.config;
 
     els.personalityChips.innerHTML = "";
     userPersonalities.forEach((trait) => {
@@ -133,7 +197,6 @@
       btn.type = "button";
       btn.className = "select-chip";
       btn.textContent = trait;
-      btn.dataset.value = trait;
       const isSelected = state.selectedPersonalities.includes(trait);
       btn.setAttribute("aria-pressed", String(isSelected));
       if (isSelected) btn.classList.add("is-selected");
@@ -148,7 +211,6 @@
       btn.type = "button";
       btn.className = "select-chip";
       btn.textContent = interest;
-      btn.dataset.value = interest;
       const isSelected = state.selectedInterests.includes(interest);
       btn.setAttribute("aria-pressed", String(isSelected));
       if (isSelected) btn.classList.add("is-selected");
@@ -211,8 +273,7 @@
       showToast("Maximum 10 hobbies reached");
       return;
     }
-    const exists = state.hobbies.some((h) => h.toLowerCase() === value.toLowerCase());
-    if (exists) {
+    if (state.hobbies.some((h) => h.toLowerCase() === value.toLowerCase())) {
       showToast("Hobby already added");
       return;
     }
@@ -253,10 +314,9 @@
 
   function readProfileFromForm() {
     const parseNum = (val) => {
-      const trimmed = String(val || "").trim();
-      return trimmed === "" ? "" : Number(trimmed);
+      const t = String(val || "").trim();
+      return t === "" ? "" : Number(t);
     };
-
     return {
       name: els.userName.value.trim(),
       age: parseNum(els.userAge.value),
@@ -301,8 +361,8 @@
   }
 
   function clearErrors() {
-    ["name", "age", "occupation", "height", "weight", "personalities", "interests"].forEach((key) => {
-      if (els[`err-${key}`]) els[`err-${key}`].textContent = "";
+    ["name", "age", "occupation", "height", "weight", "personalities", "interests"].forEach((k) => {
+      if (els[`err-${k}`]) els[`err-${k}`].textContent = "";
     });
   }
 
@@ -314,32 +374,26 @@
       els["err-name"].textContent = "Name cannot be empty (minimum 2 characters).";
       valid = false;
     }
-
     if (profile.age === "" || Number.isNaN(profile.age) || !Number.isInteger(profile.age) || profile.age < 16 || profile.age > 99) {
       els["err-age"].textContent = "Enter a valid whole age between 16 and 99.";
       valid = false;
     }
-
     if (!profile.occupation) {
       els["err-occupation"].textContent = "Occupation or study status is required.";
       valid = false;
     }
-
     if (profile.height === "" || Number.isNaN(profile.height) || profile.height <= 0 || profile.height < 50 || profile.height > 250) {
       els["err-height"].textContent = "Enter a valid positive height (50–250 cm).";
       valid = false;
     }
-
     if (profile.weight === "" || Number.isNaN(profile.weight) || profile.weight <= 0 || profile.weight < 20 || profile.weight > 300) {
       els["err-weight"].textContent = "Enter a valid positive weight (20–300 kg).";
       valid = false;
     }
-
     if (!profile.personalities.length) {
       els["err-personalities"].textContent = "Select at least 1 personality trait.";
       valid = false;
     }
-
     if (!profile.interests.length) {
       els["err-interests"].textContent = "Select at least 1 interest.";
       valid = false;
@@ -348,61 +402,263 @@
     return valid;
   }
 
-  function populateGenerationPlaceholder() {
-    const profile = STORAGE.getProfile();
-    if (!profile) return;
-    els.genSummaryName.textContent = profile.name || "--";
-    els.genSummaryPersonality.textContent = (profile.personalities || []).join(", ") || "--";
-  }
+  function runGenerationSequence(profile) {
+    if (state.isGenerating) return;
+    state.isGenerating = true;
+    window.clearInterval(state.activeTimer);
 
-  function populateResultPlaceholder() {
-    const profile = STORAGE.getProfile();
-    if (!profile) return;
+    // Show generation view immediately
+    ["view-landing", "view-profile", "view-result"].forEach((id) => {
+      if (els[id]) els[id].classList.remove("view-active");
+    });
+    els["view-generating"].classList.add("view-active");
+    state.currentView = "generating";
+    updateStepNav("generating");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
-    const fields = [
-      { label: "NAME", value: profile.name },
-      { label: "AGE", value: `${profile.age} yrs` },
-      { label: "OCCUPATION", value: profile.occupation },
-      { label: "LIFESTYLE", value: profile.lifestyle || "Balanced" },
-      { label: "HEIGHT (INFO ONLY)", value: `${profile.height} cm` },
-      { label: "WEIGHT (INFO ONLY)", value: `${profile.weight} kg` },
+    const { names, occupations, personalities, traits } = state.datasets;
+    const statusMessages = [
+      "Reading local player profile...",
+      "Blending shared interests & hobbies...",
+      "Rolling random character attributes...",
+      "Calculating compatibility (40 / 30 / 30)...",
+      "Revealing match...",
     ];
 
-    els.savedProfileSummary.innerHTML = "";
-    fields.forEach((f) => {
+    let step = 0;
+    const totalSteps = 18;
+    const intervalMs = 95;
+
+    els.genProgressFill.style.width = "0%";
+    els.genProgressBar.setAttribute("aria-valuenow", "0");
+
+    state.activeTimer = window.setInterval(() => {
+      step += 1;
+
+      const fNames = (names && names.firstNames) || ["Aiko"];
+      const lNames = (names && names.lastNames) || ["Lin"];
+      const occs = (occupations && occupations.occupations) || ["Artist"];
+      const pers = (personalities && personalities.personalities) || [{ label: "Cheerful" }];
+      const ints = (traits && traits.interests) || ["Music"];
+
+      els.cycleName.textContent = `${fNames[Math.floor(Math.random() * fNames.length)]} ${lNames[Math.floor(Math.random() * lNames.length)]}`;
+      els.cycleOccupation.textContent = occs[Math.floor(Math.random() * occs.length)];
+      els.cyclePersonality.textContent = pers[Math.floor(Math.random() * pers.length)].label;
+      els.cycleInterest.textContent = ints[Math.floor(Math.random() * ints.length)];
+
+      const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+      els.genProgressFill.style.width = `${pct}%`;
+      els.genProgressBar.setAttribute("aria-valuenow", String(pct));
+      const msgIdx = Math.min(statusMessages.length - 1, Math.floor((step / totalSteps) * statusMessages.length));
+      els.genStatusText.textContent = statusMessages[msgIdx];
+
+      if (step >= totalSteps) {
+        window.clearInterval(state.activeTimer);
+
+        const rollNumber = STORAGE.getNextRollNumber();
+        const history = STORAGE.getHistory();
+        const character = ENGINE.generateCharacter(profile, state.datasets, history, rollNumber);
+
+        state.currentCharacter = character;
+        STORAGE.saveLatestCharacter(character);
+        STORAGE.pushHistory(character);
+        updateHistoryUI();
+
+        els.cycleName.textContent = character.name;
+        els.cycleOccupation.textContent = character.occupation;
+        els.cyclePersonality.textContent = character.personality.primary;
+        els.cycleInterest.textContent = character.interests[0] || "Random";
+        els.genStatusText.textContent = "Character generated!";
+
+        window.setTimeout(() => {
+          state.isGenerating = false;
+          renderResult(character);
+          els["view-generating"].classList.remove("view-active");
+          els["view-result"].classList.add("view-active");
+          state.currentView = "result";
+          updateStepNav("result");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 260);
+      }
+    }, intervalMs);
+  }
+
+  function renderResult(character) {
+    if (!character) return;
+
+    els.resName.textContent = character.name || "Unknown";
+    els.resCharId.textContent = character.id || "HRNG-000-0000";
+    els.resAge.textContent = `${character.age || "--"} yrs`;
+    els.resHeight.textContent = `${character.height || "--"} cm`;
+    els.resOccupation.textContent = character.occupation || "--";
+    els.resLifestyle.textContent = character.lifestyle || "Balanced";
+
+    // Personality
+    const pers = character.personality || { primary: "Cheerful", secondary: [], description: "" };
+    els.resPrimaryPersonality.textContent = pers.primary;
+    els.resSecondaryTraits.innerHTML = "";
+    (pers.secondary || []).forEach((trait) => {
+      const span = document.createElement("span");
+      span.className = "badge badge-purple";
+      span.textContent = trait;
+      els.resSecondaryTraits.appendChild(span);
+    });
+    els.resPersonalityDesc.textContent = pers.description || "";
+
+    const compat = character.compatibility || {
+      total: 0,
+      tier: "CURIOUS SPARK",
+      description: "",
+      sharedInterests: [],
+      sharedHobbies: [],
+      personalitySummary: "",
+      breakdown: [],
+    };
+    els.resInteractionSummary.textContent = compat.personalitySummary || "";
+
+    // Background
+    els.resBackground.textContent = character.background || "";
+
+    // Interests
+    const sharedIntSet = new Set(compat.sharedInterests || []);
+    els.resInterests.innerHTML = "";
+    (character.interests || []).forEach((interest) => {
+      const span = document.createElement("span");
+      span.className = sharedIntSet.has(interest) ? "badge badge-shared" : "badge";
+      span.textContent = sharedIntSet.has(interest) ? `★ ${interest}` : interest;
+      els.resInterests.appendChild(span);
+    });
+    els.resSharedInterestsHint.textContent = sharedIntSet.size > 0
+      ? `★ Shared interests: ${compat.sharedInterests.join(", ")}`
+      : "No direct shared interests—fresh topics to explore!";
+
+    // Hobbies
+    const sharedHobSet = new Set(compat.sharedHobbies || []);
+    els.resHobbies.innerHTML = "";
+    (character.hobbies || []).forEach((hobby) => {
+      const span = document.createElement("span");
+      span.className = sharedHobSet.has(hobby) ? "badge badge-shared" : "badge";
+      span.textContent = sharedHobSet.has(hobby) ? `★ ${hobby}` : hobby;
+      els.resHobbies.appendChild(span);
+    });
+    els.resSharedHobbiesHint.textContent = sharedHobSet.size > 0
+      ? `★ Shared hobbies: ${compat.sharedHobbies.join(", ")}`
+      : "Different hobbies—plenty of new things to try together!";
+
+    // Favourite Things (categorized)
+    const fav = character.favouriteThings || {};
+    const favItems = [
+      { label: "FOOD", value: fav.food || "--" },
+      { label: "ACTIVITY", value: fav.activity || "--" },
+      { label: "ENTERTAINMENT", value: fav.entertainment || "--" },
+      { label: "LIFESTYLE", value: fav.lifestyle || character.lifestyle || "--" },
+    ];
+    els.resFavourites.innerHTML = "";
+    favItems.forEach((item) => {
       const div = document.createElement("div");
       div.className = "summary-item";
       const k = document.createElement("span");
       k.className = "summary-k";
-      k.textContent = f.label;
+      k.textContent = item.label;
       const v = document.createElement("span");
       v.className = "summary-v";
-      v.textContent = f.value;
+      v.textContent = item.value;
       div.appendChild(k);
       div.appendChild(v);
-      els.savedProfileSummary.appendChild(div);
+      els.resFavourites.appendChild(div);
     });
 
-    const renderBadges = (container, items, cls, emptyText) => {
-      container.innerHTML = "";
-      if (!items || !items.length) {
-        const span = document.createElement("span");
-        span.className = "badge";
-        span.textContent = emptyText;
-        container.appendChild(span);
-        return;
-      }
-      items.forEach((item) => {
-        const span = document.createElement("span");
-        span.className = cls;
-        span.textContent = item;
-        container.appendChild(span);
-      });
-    };
+    // Compatibility Box
+    els.resCompatScore.textContent = `${compat.total}%`;
+    els.resCompatTier.textContent = compat.tier;
+    els.resCompatDesc.textContent = compat.description || "";
+    els.resCompatFill.style.width = "0%";
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        els.resCompatFill.style.width = `${compat.total}%`;
+      }, 40);
+    });
 
-    renderBadges(els.resProfilePersonalities, profile.personalities, "badge badge-gold", "None");
-    renderBadges(els.resProfileInterests, profile.interests, "badge badge-purple", "None");
-    renderBadges(els.resProfileHobbies, profile.hobbies, "badge", "None added yet");
+    els.resCompatBreakdown.innerHTML = "";
+    (compat.breakdown || []).forEach((row) => {
+      const div = document.createElement("div");
+      div.className = "compat-row";
+      div.innerHTML = `<span>${row.label}</span><span>${row.score} / ${row.max}</span>`;
+      els.resCompatBreakdown.appendChild(div);
+    });
+  }
+
+  function formatDate(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function renderHistoryModal() {
+    const history = STORAGE.getHistory();
+    els.historyList.innerHTML = "";
+
+    if (!history.length) {
+      const empty = document.createElement("div");
+      empty.className = "history-empty";
+      empty.textContent = "No generated characters yet. Generate a match to save it here!";
+      els.historyList.appendChild(empty);
+      return;
+    }
+
+    history.forEach((entry) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "history-item";
+      const score = entry.compatibilityScore != null ? `${entry.compatibilityScore}%` : "--";
+      const dateStr = formatDate(entry.generatedAt);
+      const safeName = document.createElement("div");
+      safeName.className = "history-name";
+      safeName.textContent = entry.name || "Unknown";
+
+      const meta = document.createElement("div");
+      meta.className = "history-meta";
+      meta.textContent = `${entry.id || ""} · ${dateStr}`;
+
+      const left = document.createElement("div");
+      left.appendChild(safeName);
+      left.appendChild(meta);
+
+      const right = document.createElement("div");
+      right.className = "history-score";
+      right.textContent = score;
+
+      btn.appendChild(left);
+      btn.appendChild(right);
+
+      btn.addEventListener("click", () => {
+        if (entry.character) {
+          state.currentCharacter = entry.character;
+          STORAGE.saveLatestCharacter(entry.character);
+          renderResult(entry.character);
+          closeHistoryModal();
+          els["view-landing"].classList.remove("view-active");
+          els["view-profile"].classList.remove("view-active");
+          els["view-generating"].classList.remove("view-active");
+          els["view-result"].classList.add("view-active");
+          state.currentView = "result";
+          updateStepNav("result");
+        }
+      });
+      els.historyList.appendChild(btn);
+    });
+  }
+
+  function openHistoryModal() {
+    renderHistoryModal();
+    els.historyModal.classList.remove("hidden");
+  }
+
+  function closeHistoryModal() {
+    els.historyModal.classList.add("hidden");
   }
 
   function bindEvents() {
@@ -415,11 +671,32 @@
       applyPreferences();
     });
 
+    els.openHistoryBtn.addEventListener("click", openHistoryModal);
+    els.closeHistoryBtn.addEventListener("click", closeHistoryModal);
+    els.historyModal.addEventListener("click", (e) => {
+      if (e.target === els.historyModal) closeHistoryModal();
+    });
+    els.clearHistoryBtn.addEventListener("click", () => {
+      if (!STORAGE.getHistory().length) return;
+      STORAGE.clearHistory();
+      renderHistoryModal();
+      updateHistoryUI();
+      showToast("Generation history cleared");
+    });
+
     els.stepBtns.forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.navView));
     });
 
     els.startGeneratingBtn.addEventListener("click", () => switchView("profile"));
+
+    els.viewLastMatchBtn.addEventListener("click", () => {
+      const latest = STORAGE.getLatestCharacter();
+      if (latest) {
+        state.currentCharacter = latest;
+        switchView("result");
+      }
+    });
 
     els.addHobbyBtn.addEventListener("click", () => {
       addHobby(els.hobbyInput.value);
@@ -473,21 +750,34 @@
       }
       STORAGE.saveProfile(profile);
       markProfileSaved();
-      showToast("Profile saved! Moving to Generation Placeholder");
-      switchView("generating");
+      runGenerationSequence(profile);
     });
 
-    els.goToResultPlaceholderBtn.addEventListener("click", () => switchView("result"));
-    els.genBackToProfileBtn.addEventListener("click", () => switchView("profile"));
-    els.resultBackToProfileBtn.addEventListener("click", () => switchView("profile"));
-    els.resultBackToLandingBtn.addEventListener("click", () => switchView("landing"));
+    els.generateAgainBtn.addEventListener("click", () => {
+      const profile = STORAGE.getProfile() || readProfileFromForm();
+      if (!validateProfile(profile)) {
+        switchView("profile");
+        showToast("Please complete your profile first");
+        return;
+      }
+      runGenerationSequence(profile);
+    });
+
+    els.backToProfileBtn.addEventListener("click", () => switchView("profile"));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.historyModal.classList.contains("hidden")) {
+        closeHistoryModal();
+      }
+    });
   }
 
   async function init() {
     cacheElements();
     applyPreferences();
-    await loadConfig();
+    await loadAllDatasets();
     populateForm(STORAGE.getProfile());
+    updateHistoryUI();
     bindEvents();
     updateStepNav("landing");
   }

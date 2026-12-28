@@ -5,76 +5,76 @@
       "label": "Cheerful",
       "description": "Happy and energetic. Brings warmth and upbeat energy to everyday moments.",
       "synergy": ["Extrovert", "Ambivert", "Funny", "Quiet", "Introvert"],
-      "clash": []
+      "interactionNote": "Her bright energy lifts the mood and keeps conversations effortless and warm."
     },
     {
       "id": "Shy",
       "label": "Shy",
       "description": "Quiet and reserved. Takes a little time to open up, then becomes deeply loyal and thoughtful.",
       "synergy": ["Introvert", "Quiet", "Creative", "Ambivert"],
-      "clash": []
+      "interactionNote": "She warms up gradually through gentle humor, shared quiet time, and thoughtful gestures."
     },
     {
       "id": "Calm",
       "label": "Calm",
       "description": "Relaxed and peaceful. Enjoys slow evenings, steady conversations, and unhurried routines.",
       "synergy": ["Introvert", "Quiet", "Serious", "Analytical", "Ambivert"],
-      "clash": []
+      "interactionNote": "Her steady presence balances busy days and turns simple hangouts into recharging moments."
     },
     {
       "id": "Intelligent",
       "label": "Intelligent",
       "description": "Analytical and curious. Loves diving into rabbit holes, trivia, and late-night problem solving.",
       "synergy": ["Analytical", "Serious", "Introvert", "Creative", "Ambivert"],
-      "clash": []
+      "interactionNote": "She loves trading ideas, debating fun theories, and learning from each other's curiosity."
     },
     {
       "id": "Playful",
       "label": "Playful",
       "description": "Enjoys joking and having fun. Turns ordinary errands into mini-adventures and inside jokes.",
       "synergy": ["Funny", "Extrovert", "Ambivert", "Creative"],
-      "clash": []
+      "interactionNote": "Expect witty banter, lighthearted teasing, and spontaneous mini-challenges."
     },
     {
       "id": "Independent",
       "label": "Independent",
       "description": "Self-reliant and confident. Appreciates personal space and admires people with their own goals.",
       "synergy": ["Serious", "Analytical", "Ambivert", "Introvert"],
-      "clash": []
+      "interactionNote": "She respects personal space while cheering wholeheartedly for your goals."
     },
     {
       "id": "Creative",
       "label": "Creative",
       "description": "Imaginative and artistic. Always sketching, crafting, or dreaming up new stories and playlists.",
       "synergy": ["Creative", "Quiet", "Introvert", "Ambivert", "Funny"],
-      "clash": []
+      "interactionNote": "Together you'd bounce ideas around, share playlists, and turn small outings into creative inspiration."
     },
     {
       "id": "Adventurous",
       "label": "Adventurous",
       "description": "Enjoys exploring new experiences. Always has a list of hidden cafés, trails, and weekend trips.",
       "synergy": ["Extrovert", "Ambivert", "Funny", "Creative"],
-      "clash": []
+      "interactionNote": "She encourages trying new spots and brings a sense of discovery to weekends."
     },
     {
       "id": "Mysterious",
       "label": "Mysterious",
       "description": "Quiet and unpredictable. Keeps a small journal of odd thoughts and surprises you when least expected.",
       "synergy": ["Quiet", "Introvert", "Analytical", "Creative"],
-      "clash": []
+      "interactionNote": "Every conversation reveals a new layer—subtle humor, niche trivia, and unexpected kindness."
     },
     {
       "id": "Social",
       "label": "Social",
       "description": "Friendly and outgoing. Remembers everyone's favourite drink and effortlessly connects people.",
       "synergy": ["Extrovert", "Ambivert", "Funny", "Creative"],
-      "clash": []
+      "interactionNote": "She keeps the pace lively, introduces fresh stories, and makes every hangout feel welcoming."
     }
   ],
   "secondaryTraits": [
     "Loyal", "Witty", "Curious", "Gentle", "Spontaneous", "Observant",
     "Detail-Oriented", "Encouraging", "Daydreamer", "Resourceful",
     "Optimistic", "Thoughtful", "Wry Humour", "Patient", "Passionate",
-    "Organized", "Night Owl", "Early Riser", "Empathetic", "Sharp-Tongued"
+    "Organized", "Empathetic", "Sharp-Tongued", "Warm-Hearted", "Easygoing"
   ]
 }

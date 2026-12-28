@@ -1,6 +1,7 @@
 /**
- * HER RNG — LocalStorage Data Management
- * Stores everything locally in the browser; no data leaves the device.
+ * HER RNG — LocalStorage Data Management (Phase 2)
+ * Stores profile, latest character, generation history, and preferences locally.
+ * Handles storage errors gracefully; nothing is transmitted to external servers.
  */
 (function (window) {
   "use strict";
@@ -8,18 +9,19 @@
   const KEYS = {
     PROFILE: "her_rng_profile_v1",
     LATEST: "her_rng_latest_character_v1",
-    HISTORY: "her_rng_history_v1",
+    HISTORY: "her_rng_history_v2",
     PREFS: "her_rng_prefs_v1",
     ROLL_COUNT: "her_rng_roll_count_v1",
   };
 
-  const MAX_HISTORY = 20;
+  const MAX_HISTORY = 15;
 
   function safeRead(key, fallback) {
     try {
       const raw = window.localStorage.getItem(key);
       if (raw === null) return fallback;
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
     } catch (_err) {
       return fallback;
     }
@@ -46,8 +48,9 @@
     clearProfile() {
       try {
         window.localStorage.removeItem(KEYS.PROFILE);
+        return true;
       } catch (_err) {
-        /* ignore */
+        return false;
       }
     },
 
@@ -65,8 +68,15 @@
     },
 
     pushHistory(character) {
+      if (!character || !character.id) return false;
       const list = this.getHistory();
-      list.unshift(character);
+      list.unshift({
+        id: character.id,
+        name: character.name,
+        generatedAt: character.generatedAt || new Date().toISOString(),
+        compatibilityScore: character.compatibility ? character.compatibility.total : 0,
+        character,
+      });
       if (list.length > MAX_HISTORY) {
         list.length = MAX_HISTORY;
       }
@@ -76,8 +86,9 @@
     clearHistory() {
       try {
         window.localStorage.removeItem(KEYS.HISTORY);
+        return true;
       } catch (_err) {
-        /* ignore */
+        return false;
       }
     },
 

@@ -1,14 +1,13 @@
 /**
- * HER RNG — Entertainment-Based Compatibility Calculator
+ * HER RNG — Entertainment-Based Compatibility Calculator (Phase 2)
  *
- * Uses ONLY:
- *  - Shared Interests (0–35 pts)
- *  - Similar Hobbies (0–20 pts)
- *  - Personality Interaction (0–25 pts)
- *  - Lifestyle Preferences (0–20 pts)
+ * Exact Weighting:
+ *  - Shared Interests:       40% (0–40 pts)
+ *  - Similar Hobbies:        30% (0–30 pts)
+ *  - Personality Interaction: 30% (0–30 pts)
  *
  * Height and weight are NEVER used in this calculation.
- * Result is strictly fictional and purely for entertainment (0%–100%).
+ * Output is strictly consistent with its component sum and purely for entertainment (0–100%).
  */
 (function (window) {
   "use strict";
@@ -17,103 +16,141 @@
     return Math.max(min, Math.min(max, num));
   }
 
-  function normalizeText(str) {
-    return String(str || "").trim().toLowerCase();
+  function norm(value) {
+    return String(value || "").trim().toLowerCase();
   }
 
-  function getTierLabel(score) {
-    if (score >= 90) return "RARE SYNERGY";
-    if (score >= 78) return "GREAT MATCH";
-    if (score >= 64) return "WARM VIBE";
-    if (score >= 48) return "CURIOUS SPARK";
-    if (score >= 30) return "OPPOSITES ATTRACT?";
-    return "CHAOTIC WILDCARD";
+  function mapAlias(value, aliasMap) {
+    const key = norm(value);
+    if (aliasMap && aliasMap[key]) {
+      return aliasMap[key];
+    }
+    return String(value || "").trim();
+  }
+
+  function getTierAndDescription(score) {
+    if (score >= 88) {
+      return {
+        tier: "RARE SYNERGY",
+        description: "An unusually strong blend of shared interests, hobbies, and complementary personality traits.",
+      };
+    }
+    if (score >= 72) {
+      return {
+        tier: "GREAT MATCH",
+        description: "Plenty of common ground to spark fun conversations and easygoing weekend plans.",
+      };
+    }
+    if (score >= 54) {
+      return {
+        tier: "WARM VIBE",
+        description: "A balanced mix of familiar interests and fresh differences to explore together.",
+      };
+    }
+    if (score >= 35) {
+      return {
+        tier: "CURIOUS SPARK",
+        description: "Different enough to keep things surprising, with a few playful threads in common.",
+      };
+    }
+    return {
+      tier: "CHAOTIC WILDCARD",
+      description: "An unexpected opposites-meet-randomly pairing made purely for entertainment.",
+    };
   }
 
   window.HerRngCompatibility = {
-    calculate(userProfile, character, personalityObj, lifestylesData) {
-      const userInterests = Array.isArray(userProfile.interests)
-        ? userProfile.interests.map(normalizeText)
-        : [];
-      const charInterests = Array.isArray(character.interests)
-        ? character.interests.map(normalizeText)
-        : [];
+    calculate(userProfile, character, personalityObj, aliases) {
+      const safeProfile = userProfile && typeof userProfile === "object" ? userProfile : {};
+      const safeChar = character && typeof character === "object" ? character : {};
+      const interestAliases = (aliases && aliases.interestAliases) || {};
+      const hobbyAliases = (aliases && aliases.hobbyAliases) || {};
 
-      // 1. Shared Interests (0 - 35)
-      const sharedInterests = character.interests.filter((item) =>
-        userInterests.includes(normalizeText(item))
+      // 1. Shared Interests (0–40 pts)
+      const userInterestsNorm = Array.isArray(safeProfile.interests)
+        ? Array.from(new Set(safeProfile.interests.map((i) => norm(mapAlias(i, interestAliases))).filter(Boolean)))
+        : [];
+      const charInterests = Array.isArray(safeChar.interests) ? safeChar.interests : [];
+
+      const sharedInterests = charInterests.filter((item) =>
+        userInterestsNorm.includes(norm(item))
       );
-      const interestDenom = Math.max(1, Math.min(userInterests.length, charInterests.length));
-      const interestRatio = sharedInterests.length / interestDenom;
-      const interestScore = Math.round(interestRatio * 30 + (sharedInterests.length > 0 ? 5 : 0));
 
-      // 2. Similar Hobbies (0 - 20)
-      const userHobbies = Array.isArray(userProfile.hobbies)
-        ? userProfile.hobbies.map(normalizeText).filter(Boolean)
-        : [];
-      const charHobbies = Array.isArray(character.hobbies)
-        ? character.hobbies.map(normalizeText)
-        : [];
-
-      let hobbyMatches = 0;
-      userHobbies.forEach((uh) => {
-        const hit = charHobbies.some(
-          (ch) => ch.includes(uh) || uh.includes(ch) || uh.split(/\s+/).some((w) => w.length >= 4 && ch.includes(w))
-        );
-        if (hit) hobbyMatches += 1;
-      });
-
-      let hobbyScore;
-      if (userHobbies.length === 0) {
-        hobbyScore = 10; // Neutral baseline when user leaves optional hobbies blank
-      } else {
-        const hobbyRatio = Math.min(1, hobbyMatches / Math.max(1, Math.min(userHobbies.length, 3)));
-        hobbyScore = Math.round(6 + hobbyRatio * 14);
+      let interestScore = 0;
+      if (userInterestsNorm.length > 0 && charInterests.length > 0) {
+        const denom = Math.max(1, Math.min(userInterestsNorm.length, charInterests.length));
+        const ratio = Math.min(1, sharedInterests.length / denom);
+        interestScore = Math.round(ratio * 40);
       }
 
-      // 3. Personality Interaction (0 - 25)
-      const userTraits = Array.isArray(userProfile.personalities)
-        ? userProfile.personalities
+      // 2. Similar Hobbies (0–30 pts)
+      const userHobbiesRaw = Array.isArray(safeProfile.hobbies)
+        ? safeProfile.hobbies.filter((h) => norm(h).length > 0)
         : [];
-      const synergyList = (personalityObj && Array.isArray(personalityObj.synergy))
+      const userHobbiesNorm = Array.from(
+        new Set(userHobbiesRaw.map((h) => norm(mapAlias(h, hobbyAliases))))
+      );
+      const charHobbies = Array.isArray(safeChar.hobbies) ? safeChar.hobbies : [];
+
+      const sharedHobbies = charHobbies.filter((ch) => {
+        const chNorm = norm(ch);
+        return userHobbiesNorm.some(
+          (uh) =>
+            chNorm === uh ||
+            chNorm.includes(uh) ||
+            uh.includes(chNorm)
+        );
+      });
+
+      let hobbyScore = 0;
+      if (userHobbiesNorm.length === 0) {
+        // Neutral partial baseline when user leaves optional hobbies blank
+        hobbyScore = 12;
+      } else if (charHobbies.length > 0) {
+        const denom = Math.max(1, Math.min(userHobbiesNorm.length, charHobbies.length));
+        const ratio = Math.min(1, sharedHobbies.length / denom);
+        hobbyScore = Math.round(ratio * 30);
+      }
+
+      // 3. Personality Interaction (0–30 pts)
+      const userTraits = Array.isArray(safeProfile.personalities)
+        ? safeProfile.personalities.filter(Boolean)
+        : [];
+      const synergyList = personalityObj && Array.isArray(personalityObj.synergy)
         ? personalityObj.synergy
         : [];
 
-      let synergyHits = 0;
-      userTraits.forEach((t) => {
-        if (synergyList.includes(t)) synergyHits += 1;
-      });
-      const personalityScore = userTraits.length > 0
-        ? Math.round(11 + (synergyHits / userTraits.length) * 14)
-        : 14;
-
-      // 4. Lifestyle Preferences (0 - 20)
-      const userLifestyle = userProfile.lifestyle || "Balanced";
-      const charLifestyle = character.lifestyle || "Balanced";
-      let lifestyleScore = 11;
-
-      if (userLifestyle === charLifestyle) {
-        lifestyleScore = 20;
-      } else {
-        const def = (lifestylesData || []).find((l) => l.id === charLifestyle);
-        if (def && Array.isArray(def.compatibleWith) && def.compatibleWith.includes(userLifestyle)) {
-          lifestyleScore = 16;
-        }
+      let personalityScore = 15;
+      let matchingTraits = [];
+      if (userTraits.length > 0) {
+        matchingTraits = userTraits.filter((t) => synergyList.includes(t));
+        const ratio = matchingTraits.length / userTraits.length;
+        // Baseline 12 pts for any pairing + up to 18 pts for synergy alignment
+        personalityScore = Math.round(12 + ratio * 18);
       }
 
-      // Small entertainment-only RNG wobble (-4 to +4) so every roll feels playful
-      const wobble = Math.floor(Math.random() * 9) - 4;
-      const total = clamp(interestScore + hobbyScore + personalityScore + lifestyleScore + wobble, 12, 99);
+      const total = clamp(interestScore + hobbyScore + personalityScore, 0, 100);
+      const meta = getTierAndDescription(total);
+
+      const userTraitText = userTraits.length ? userTraits.join(" & ") : "your style";
+      const charTraitText = (personalityObj && personalityObj.label) || "Balanced";
+      const baseNote = (personalityObj && personalityObj.interactionNote) ||
+        "You both bring different strengths that balance each other nicely.";
+      const personalitySummary = matchingTraits.length > 0
+        ? `Your ${userTraitText} vibe pairs naturally with her ${charTraitText} nature. ${baseNote}`
+        : `Your ${userTraitText} side contrasts with her ${charTraitText} nature. ${baseNote}`;
 
       return {
         total,
-        tier: getTierLabel(total),
+        tier: meta.tier,
+        description: meta.description,
         sharedInterests,
+        sharedHobbies,
+        personalitySummary,
         breakdown: [
-          { label: "Shared Interests", score: interestScore, max: 35 },
-          { label: "Similar Hobbies", score: hobbyScore, max: 20 },
-          { label: "Personality Sync", score: personalityScore, max: 25 },
-          { label: "Lifestyle Rhythm", score: lifestyleScore, max: 20 },
+          { label: "Shared Interests", score: interestScore, max: 40 },
+          { label: "Similar Hobbies", score: hobbyScore, max: 30 },
+          { label: "Personality Interaction", score: personalityScore, max: 30 },
         ],
       };
     },

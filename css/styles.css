@@ -1134,6 +1134,13 @@ select:focus {
   color: var(--purple-light);
 }
 
+.compat-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
 .compat-breakdown {
   display: flex;
   flex-direction: column;

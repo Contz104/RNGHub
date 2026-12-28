@@ -8,6 +8,7 @@
 
   const STORAGE = window.HerRngStorage;
   const ENGINE = window.HerRngEngine;
+  const IMG_GEN = window.HerRngImageGenerator;
 
   // Safe fallbacks used only if local JSON fetch fails (e.g. file:// protocol)
   const FALLBACK_DATASETS = {
@@ -84,6 +85,9 @@
       "cycleName", "cycleOccupation", "cyclePersonality", "cycleInterest",
       "genProgressBar", "genProgressFill", "genStatusText",
       "resName", "resCharId", "resAge", "resHeight", "resOccupation", "resLifestyle",
+      "resPortraitImg", "resImgBadge", "resPortraitLoading", "resImgCaption",
+      "generateImgBtn", "regenerateImgBtn", "uploadImgBtn", "restoreDefaultImgBtn", "uploadImgInput", "imgStatusText",
+      "resPromptText", "copyPromptBtn",
       "resCompatScore", "resCompatFill", "resCompatTier", "resCompatDesc", "resCompatBreakdown",
       "resPrimaryPersonality", "resSecondaryTraits", "resPersonalityDesc", "resInteractionSummary",
       "resBackground", "resInterests", "resSharedInterestsHint",
@@ -483,8 +487,85 @@
     }, intervalMs);
   }
 
+  function setImageBadge(label, modeClass) {
+    els.resImgBadge.textContent = label;
+    els.resImgBadge.className = "img-mode-badge" + (modeClass ? ` ${modeClass}` : "");
+  }
+
+  function setImageStatus(message, cls) {
+    els.imgStatusText.textContent = message || "";
+    els.imgStatusText.className = "img-status-msg" + (cls ? ` ${cls}` : "");
+  }
+
+  function setImageLoading(loading) {
+    els.resPortraitLoading.classList.toggle("hidden", !loading);
+    [els.generateImgBtn, els.regenerateImgBtn, els.uploadImgBtn, els.restoreDefaultImgBtn].forEach((btn) => {
+      if (btn) btn.disabled = loading;
+    });
+  }
+
+  function applyPortraitRecord(record) {
+    if (!record || !record.url) {
+      els.resPortraitImg.src = IMG_GEN.DEFAULT_PLACEHOLDER;
+      setImageBadge("PLACEHOLDER", "");
+      els.resImgCaption.textContent = "Temporary placeholder — generate or upload artwork";
+      return;
+    }
+    els.resPortraitImg.src = record.url;
+    if (record.source === "ai") {
+      setImageBadge("AI PORTRAIT", "is-ai");
+      els.resImgCaption.textContent = record.caption || "Generated via Pollinations.ai (free tier)";
+    } else if (record.source === "upload") {
+      setImageBadge("UPLOADED", "is-upload");
+      els.resImgCaption.textContent = record.caption || "Custom uploaded portrait (stored locally)";
+    } else {
+      setImageBadge("PLACEHOLDER", "");
+      els.resImgCaption.textContent = "Temporary placeholder — generate or upload artwork";
+    }
+  }
+
+  function renderPortraitState(character) {
+    const prompt = IMG_GEN.buildPrompt(character);
+    els.resPromptText.textContent = prompt;
+    const savedImg = STORAGE.getCharacterImage(character.id);
+    applyPortraitRecord(savedImg);
+    setImageLoading(false);
+    setImageStatus("", "");
+  }
+
+  async function handleGenerateImage(forceNewSeed) {
+    const character = state.currentCharacter;
+    if (!character) return;
+    setImageLoading(true);
+    setImageStatus("Requesting pixel-art portrait from free tier (Pollinations.ai)...", "");
+    try {
+      const result = await IMG_GEN.generateForCharacter(character, forceNewSeed);
+      const record = {
+        source: result.source,
+        provider: result.provider,
+        url: result.url,
+        seed: result.seed,
+        caption: `AI pixel portrait (seed #${result.seed})`,
+      };
+      character.imageSeed = result.seed;
+      STORAGE.saveCharacterImage(character.id, record);
+      STORAGE.saveLatestCharacter(character);
+      applyPortraitRecord(record);
+      setImageStatus("Pixel-art portrait generated!", "is-ok");
+      showToast(forceNewSeed ? "New portrait generated!" : "Portrait generated!");
+    } catch (err) {
+      setImageStatus(err.message || "Generation failed. Try copying the prompt or uploading an image.", "is-error");
+      showToast("AI portrait unavailable — fallback ready");
+    } finally {
+      setImageLoading(false);
+    }
+  }
+
   function renderResult(character) {
     if (!character) return;
+
+    state.currentCharacter = character;
+    renderPortraitState(character);
 
     els.resName.textContent = character.name || "Unknown";
     els.resCharId.textContent = character.id || "HRNG-000-0000";
@@ -795,6 +876,67 @@
     });
 
     els.backToProfileBtn.addEventListener("click", () => switchView("profile"));
+
+    // v1.1.0 Image management controls (never regenerate character stats/personality)
+    els.resPortraitImg.addEventListener("error", () => {
+      if (els.resPortraitImg.getAttribute("src") !== IMG_GEN.DEFAULT_PLACEHOLDER) {
+        els.resPortraitImg.src = IMG_GEN.DEFAULT_PLACEHOLDER;
+        setImageBadge("PLACEHOLDER", "");
+        setImageStatus("Saved image unavailable — restored default placeholder.", "is-error");
+      }
+    });
+
+    els.generateImgBtn.addEventListener("click", () => handleGenerateImage(false));
+    els.regenerateImgBtn.addEventListener("click", () => handleGenerateImage(true));
+
+    els.uploadImgBtn.addEventListener("click", () => {
+      els.uploadImgInput.value = "";
+      els.uploadImgInput.click();
+    });
+
+    els.uploadImgInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.currentCharacter) return;
+      setImageLoading(true);
+      setImageStatus("Compressing & saving uploaded image...", "");
+      try {
+        const dataUrl = await IMG_GEN.compressImageFile(file, 480, 0.78);
+        const charId = state.currentCharacter.id;
+        const record = {
+          source: "upload",
+          url: dataUrl,
+          caption: "Custom uploaded portrait (compressed locally)",
+        };
+        STORAGE.saveCharacterImage(charId, record);
+        applyPortraitRecord(record);
+        setImageStatus("Uploaded image saved locally!", "is-ok");
+        showToast("Custom portrait uploaded");
+      } catch (err) {
+        setImageStatus(err.message || "Upload failed.", "is-error");
+        showToast("Image upload failed");
+      } finally {
+        setImageLoading(false);
+      }
+    });
+
+    els.restoreDefaultImgBtn.addEventListener("click", () => {
+      if (!state.currentCharacter) return;
+      STORAGE.removeCharacterImage(state.currentCharacter.id);
+      applyPortraitRecord(null);
+      setImageStatus("Default placeholder restored.", "is-ok");
+      showToast("Restored default placeholder");
+    });
+
+    els.copyPromptBtn.addEventListener("click", async () => {
+      const text = els.resPromptText.textContent || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Pixel-art prompt copied!");
+      } catch (_err) {
+        showToast("Select and copy the prompt manually");
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !els.historyModal.classList.contains("hidden")) {

@@ -1,16 +1,30 @@
 {
   "firstNames": [
-    "Aiko", "Hana", "Mei", "Sora", "Yuna", "Nadia", "Aira", "Luna",
-    "Mina", "Elena", "Chloe", "Kira", "Rin", "Maya", "Clara", "Rina",
-    "Yuki", "Saki", "Hina", "Lina", "Amira", "Zara", "Noor", "Dina",
-    "Faye", "Iris", "Jade", "Kaia", "Lyra", "Nora", "Rei", "Talia",
-    "Vivi", "Emi", "Noemi", "Mika", "Aria", "Sena", "Tessa", "Kana"
+    "Alya", "Aisyah", "Nurin", "Hana", "Sofea", "Amira", "Balqis", "Damia",
+    "Iman", "Maisarah", "Nadhirah", "Qistina", "Syafiqa", "Farah", "Natasha",
+    "Humaira", "Zara", "Batrisyia", "Aqilah", "Adelia", "Nurul", "Ain",
+    "Hani", "Sabrina", "Mariam", "Aleesya", "Insyirah", "Yasmin", "Dania",
+    "Siti", "Izzah", "Aina", "Nadia", "Khadijah", "Amani", "Liyana", "Mira",
+    "Syahirah", "Wani", "Irdina", "Arissa", "Nabilah", "Fatin", "Shafira",
+    "Hafizah", "Zulaikha", "Puteri", "Rania", "Elly", "Adira", "Sofiyya",
+    "Naurah", "Syakira", "Afiqah", "Najwa", "Dhia", "Marissa", "Eryna",
+    "Mei Ling", "Hui Min", "Jia Yi", "Chloe", "Ananya", "Priya", "Kavya"
   ],
-  "lastNames": [
-    "Takahashi", "Sato", "Tanaka", "Watanabe", "Kobayashi", "Nakamura",
-    "Rahman", "Aziz", "Hidayat", "Rosli", "Lin", "Chen", "Wong", "Park",
-    "Kim", "Vance", "Mercer", "Hayes", "Bennett", "Keller", "Rivers",
-    "Holloway", "Sterling", "Moreau", "Saito", "Kato", "Ishida", "Hoshino",
-    "Cruz", "Santos", "Novak", "Reyes"
+  "secondNames": [
+    "Sofea", "Iman", "Humaira", "Balqis", "Damia", "Batrisyia", "Qistina",
+    "Adelia", "Yasmin", "Aisyah", "Hana", "Amira", "Maisarah", "Nadhirah",
+    "Syafiqa", "Farah", "Zara", "Aqilah", "Insyirah", "Aleesya", "Dania",
+    "Sabrina", "Mariam", "Natasha", "Amani", "Izzah", "Rania", "Nabila",
+    "Syahirah", "Aira", "Hani", "Aina", "Zahra", "Arissa", "Sofia",
+    "Aziz", "Rahman", "Hidayat", "Hakim", "Nizam", "Rosli", "Zainal",
+    "Ismail", "Hamzah", "Yusof", "Kamal", "Salleh", "Razak", "Fauzi",
+    "Tan", "Lim", "Lee", "Wong", "Nair", "Pillai", "Devi"
+  ],
+  "soloPreferred": [
+    "Mei Ling", "Hui Min", "Jia Yi", "Chloe", "Ananya", "Priya", "Kavya"
+  ],
+  "surnamePool": [
+    "Tan", "Lim", "Lee", "Wong", "Chong", "Ong", "Chan", "Goh",
+    "Nair", "Pillai", "Menon", "Subramaniam", "Rajan", "Krishnan"
   ]
 }

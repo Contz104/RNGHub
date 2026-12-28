@@ -52,20 +52,22 @@
   "favouriteFoods": [
     "Spicy ramen on rainy nights",
     "Warm matcha latte and butter croissants",
-    "Homemade curry rice with crispy side dishes",
+    "Nasi lemak with crispy fried chicken",
     "Strawberry shortcake from a corner bakery",
-    "Garlic fried rice and iced lemon tea",
+    "Garlic fried rice and iced teh tarik",
     "Creamy pasta with toasted sourdough",
-    "Crispy takoyaki at evening markets",
-    "Freshly baked cinnamon rolls"
+    "Crispy keropok lekor at evening markets",
+    "Freshly baked cinnamon rolls",
+    "Char kuey teow after a late walk",
+    "Homemade curry rice with soft eggs"
   ],
   "favouriteActivities": [
     "Golden-hour walks with shared headphones",
     "Visiting quiet bookshops and trading picks",
     "Playing couch co-op games until midnight",
-    "Exploring hidden cafés with no strict plan",
-    "Taking film photos after a light rain",
-    "Stargazing from a peaceful rooftop or hill",
+    "Exploring hidden cafés in town with no strict plan",
+    "Taking film photos after a light tropical rain",
+    "Stargazing from a peaceful hilltop",
     "Cooking a new recipe together on weekends",
     "Browsing vintage markets and indie zines"
   ],
@@ -86,14 +88,54 @@
     "Cozy Homebody",
     "Spontaneous"
   ],
+  "appearance": {
+    "hairStyles": [
+      "shoulder-length softly layered hair",
+      "long straight hair with wispy bangs",
+      "neat low ponytail with loose side strands",
+      "stylish wavy bob haircut",
+      "softly styled hijab in muted fabric",
+      "half-up half-down hair with a small hair clip",
+      "long loosely braided hair over one shoulder",
+      "casual high bun with soft framing strands"
+    ],
+    "hairColors": [
+      "jet black",
+      "dark espresso brown",
+      "warm chestnut brown",
+      "soft midnight plum-black"
+    ],
+    "expressions": [
+      "warm gentle smile",
+      "subtle playful smirk",
+      "calm thoughtful gaze",
+      "bright cheerful grin",
+      "shy soft smile"
+    ],
+    "outfits": [
+      "cozy dark purple knit cardigan over a cream shirt",
+      "minimalist oversized jacket with subtle gold accents",
+      "smart-casual collared blouse and neat collar pin",
+      "modern streetwear hoodie with headphones around her neck",
+      "soft pastel-neutral sweater with a canvas tote strap",
+      "clean tailored blazer over a casual tee"
+    ],
+    "backdrops": [
+      "cozy retro café window at twilight",
+      "soft neon-lit rainy street blurred behind her",
+      "warm library bookshelf nook in pixel art",
+      "starry night balcony with soft purple clouds",
+      "minimalist desk setup with muted gold lamp glow"
+    ]
+  },
   "backgrounds": [
-    "Grew up above a small corner bookshop and learned to love quiet stories, dusty records, and unhurried rainy-day conversations.",
-    "Moved to the city to chase her creative goals and now balances focused workdays with cozy evening hobbies and carefully kept notebooks.",
-    "First fell in love with creative worlds through old handheld consoles and late-night music radio, and still treasures simple nostalgic joys.",
-    "Collects train tickets, pressed leaves, and small café receipts in a worn journal from every weekend adventure.",
-    "Known among friends for remembering everyone's favourite snack and bringing calm, steady warmth to busy weeks.",
+    "Grew up near a lively neighborhood bookshop and learned to love quiet stories, dusty records, and unhurried rainy-day conversations.",
+    "Moved to Kuala Lumpur to pursue creative work and now splits her evenings between cozy cafés, playlists, and half-filled notebooks.",
+    "First fell in love with creative worlds through old handheld consoles and late-night radio, and still treasures simple nostalgic joys.",
+    "Collects train tickets, pressed leaves, and small café receipts from weekend trips across Penang, Melaka, and beyond.",
+    "Known among friends for remembering everyone's favourite drink and bringing calm, steady warmth to busy weeks.",
     "Believes the best days are built out of small rituals: warm morning drinks, honest laughter, and learning something new together.",
-    "Splits her free time between exploring quiet outdoor spots and diving deep into personal projects with headphones on.",
-    "Has a soft spot for handwritten notes, dim purple desk lighting, and sharing songs that remind her of good memories."
+    "Splits her free time between quiet hilltop walks at sunset and diving deep into personal projects with headphones on.",
+    "Has a soft spot for handwritten sticky notes, dim purple desk lighting, and sharing songs that remind her of good memories."
   ]
 }

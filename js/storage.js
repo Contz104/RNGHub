@@ -10,11 +10,13 @@
     PROFILE: "her_rng_profile_v1",
     LATEST: "her_rng_latest_character_v1",
     HISTORY: "her_rng_history_v2",
+    IMAGES: "her_rng_images_v1",
     PREFS: "her_rng_prefs_v1",
     ROLL_COUNT: "her_rng_roll_count_v1",
   };
 
   const MAX_HISTORY = 15;
+  const MAX_IMAGES = 10;
 
   function safeRead(key, fallback) {
     try {
@@ -105,6 +107,39 @@
 
     savePreferences(prefs) {
       return safeWrite(KEYS.PREFS, prefs);
+    },
+
+    getCharacterImage(characterId) {
+      if (!characterId) return null;
+      const map = safeRead(KEYS.IMAGES, {});
+      return (map && map[characterId]) || null;
+    },
+
+    saveCharacterImage(characterId, imageRecord) {
+      if (!characterId) return false;
+      const map = safeRead(KEYS.IMAGES, {});
+      const clean = map && typeof map === "object" ? map : {};
+      clean[characterId] = {
+        ...imageRecord,
+        savedAt: Date.now(),
+      };
+      // Keep only the most recent MAX_IMAGES entries to protect LocalStorage quota
+      const entries = Object.entries(clean).sort(
+        (a, b) => ((b[1] && b[1].savedAt) || 0) - ((a[1] && a[1].savedAt) || 0)
+      );
+      const trimmed = {};
+      entries.slice(0, MAX_IMAGES).forEach(([k, v]) => {
+        trimmed[k] = v;
+      });
+      return safeWrite(KEYS.IMAGES, trimmed);
+    },
+
+    removeCharacterImage(characterId) {
+      if (!characterId) return false;
+      const map = safeRead(KEYS.IMAGES, {});
+      if (!map || typeof map !== "object") return true;
+      delete map[characterId];
+      return safeWrite(KEYS.IMAGES, map);
     },
 
     clearAll() {

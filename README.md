@@ -12,20 +12,24 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 
 ## Available Generators
 
-| # | Generator | Category | Status | Path |
-|---|---|---|---|---|
-| 1 | **HER RNG** | Character Generator | **Available** | `herRNG/index.html` |
-| 2 | **CLASS RNG** | Fantasy RPG | **Available** | `classRNG/index.html` |
-| 3 | **KINGDOM RNG** | World Generator | **Available** | `kingdomRNG/index.html` |
-| 4 | **CYBER RNG** | Cyberpunk | **Available** | `cyberRNG/index.html` |
-| 5 | **CREATURE RNG** | Fantasy Creature | **Available** | `creatureRNG/index.html` |
-| 6 | **ADVENTURER RNG** | Character Generator | Coming Soon | Planned (`adventurerRNG/`) |
-| 7 | **LIFE RNG** | Life Scenario | Coming Soon | Planned (`lifeRNG/`) |
-| 8 | **RELIC RNG** | Artifact Generator | Coming Soon | Planned (`relicRNG/`) |
-| 9 | **GUILD RNG** | Organization Generator | Coming Soon | Planned (`guildRNG/`) |
+| # | Generator | Category | Status | Live App / Path | README |
+|---|---|---|---|---|---|
+| 1 | **HER RNG** | Character Generator | **Available** | [Open HER RNG](https://contz104.github.io/RNGHub/herRNG/) (`herRNG/index.html`) | [herRNG/README.md](herRNG/README.md) |
+| 2 | **CLASS RNG** | Fantasy RPG | **Available** | [Open CLASS RNG](https://contz104.github.io/RNGHub/classRNG/) (`classRNG/index.html`) | [classRNG/README.md](classRNG/README.md) |
+| 3 | **KINGDOM RNG** | World Generator | **Available** | [Open KINGDOM RNG](https://contz104.github.io/RNGHub/kingdomRNG/) (`kingdomRNG/index.html`) | [kingdomRNG/README.md](kingdomRNG/README.md) |
+| 4 | **CYBER RNG** | Cyberpunk | **Available** | [Open CYBER RNG](https://contz104.github.io/RNGHub/cyberRNG/) (`cyberRNG/index.html`) | [cyberRNG/README.md](cyberRNG/README.md) |
+| 5 | **CREATURE RNG** | Fantasy Creature | **Available** | [Open CREATURE RNG](https://contz104.github.io/RNGHub/creatureRNG/) (`creatureRNG/index.html`) | [creatureRNG/README.md](creatureRNG/README.md) |
+| 6 | **ADVENTURER RNG** | Character Generator | Coming Soon | Planned (`adventurerRNG/`) | — |
+| 7 | **LIFE RNG** | Life Scenario | Coming Soon | Planned (`lifeRNG/`) | — |
+| 8 | **RELIC RNG** | Artifact Generator | Coming Soon | Planned (`relicRNG/`) | — |
+| 9 | **GUILD RNG** | Organization Generator | Coming Soon | Planned (`guildRNG/`) | — |
 
-### About HER RNG
-HER RNG (`herRNG/`) is a Malaysian-inspired fictional girlfriend character generator featuring user profile setup, validation, 40/30/30 entertainment-only compatibility scoring, "Why looking for a GF/BF" prompts, generation history, local JSON datasets, and optional free AI pixel-art portrait generation (Pollinations.ai Classic tier + prompt copy & compressed image upload fallbacks).
+### About the Available Generators
+- **HER RNG** ([README](herRNG/README.md)): Malaysian-inspired fictional girlfriend character generator featuring user profile setup, validation, 40/30/30 entertainment-only compatibility scoring, "Why looking for a GF/BF" prompts, generation history, local JSON datasets, and optional free AI pixel-art portrait generation (Pollinations.ai Classic tier + prompt copy & compressed image upload fallbacks).
+- **CLASS RNG** ([README](classRNG/README.md)): Fantasy RPG character identity generator with 20 classes, 14 races, 10 origins, 12 elements, 7 rarity tiers (100% total), balanced stats, compatible abilities, AI pixel-art portraits, and PNG/PDF card export.
+- **KINGDOM RNG** ([README](kingdomRNG/README.md)): Fantasy world-building generator with 15 kingdom types, coherent geography & climates, capitals, royal families, military, economy, culture, diplomacy, history, ratings, collapsible dossiers, and AI pixel-art fantasy maps.
+- **CYBER RNG** ([README](cyberRNG/README.md)): Cyberpunk identity database terminal with 10 faction types, 10 specializations, cybernetic tech, narrative abilities, 7 stats, weighted rarities, AI pixel-art portraits, and PNG/PDF card export.
+- **CREATURE RNG** ([README](creatureRNG/README.md)): Fantasy bestiary generator with 16 creature families, 15 elements (dual-element support), 7 rarity tiers + Rarity Hunt mode, 8 stats, relationships, lore, AI pixel-art creature sprites, and collectible PNG/PDF card export.
 
 ---
 
@@ -51,13 +55,26 @@ projectRNG/
 │   │   └── collection.js
 │   └── assets/
 │       └── logo/rnghub-logo.svg
-└── herRNG/                     # Standalone integrated HER RNG v1.2.1
+├── herRNG/                     # Standalone HER RNG v1.2.1
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+├── classRNG/                   # Standalone CLASS RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+├── kingdomRNG/                 # Standalone KINGDOM RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+├── cyberRNG/                   # Standalone CYBER RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+└── creatureRNG/                # Standalone CREATURE RNG v1.0.0
     ├── index.html
     ├── README.md
-    ├── css/
-    ├── js/
-    ├── data/
-    └── assets/
+    └── css/, js/, data/, assets/
 ```
 
 ---
@@ -68,6 +85,7 @@ projectRNG/
 - Local JSON datasets per generator
 - Browser `LocalStorage` for profiles, preferences, and saved results
 - GitHub Pages static hosting
+- Optional free Pollinations.ai Classic tier for pixel-art image/map prompts (with local upload & prompt copy fallbacks)
 
 ---
 
@@ -78,4 +96,8 @@ python -m http.server 8000
 ```
 
 - **RNGHub:** `http://localhost:8000/` (redirects to `RNGHub/index.html`)
-- **HER RNG directly:** `http://localhost:8000/herRNG/`
+- **HER RNG:** `http://localhost:8000/herRNG/`
+- **CLASS RNG:** `http://localhost:8000/classRNG/`
+- **KINGDOM RNG:** `http://localhost:8000/kingdomRNG/`
+- **CYBER RNG:** `http://localhost:8000/cyberRNG/`
+- **CREATURE RNG:** `http://localhost:8000/creatureRNG/`

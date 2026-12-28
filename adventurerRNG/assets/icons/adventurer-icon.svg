@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Adventurer RNG Icon">
+  <rect width="16" height="16" fill="#0D0C12"/>
+  <rect x="0" y="0" width="16" height="1" fill="#9B6FD4"/>
+  <rect x="0" y="15" width="16" height="1" fill="#C9A84C"/>
+  <rect x="0" y="0" width="1" height="16" fill="#9B6FD4"/>
+  <rect x="15" y="0" width="1" height="16" fill="#C9A84C"/>
+  <!-- Pixel banner flag -->
+  <rect x="4" y="3" width="1" height="10" fill="#C9A84C"/>
+  <rect x="5" y="3" width="7" height="5" fill="#4D2C75"/>
+  <rect x="6" y="4" width="4" height="3" fill="#E2C46D"/>
+  <rect x="5" y="8" width="5" height="1" fill="#2D1847"/>
+</svg>

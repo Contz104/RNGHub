@@ -1,0 +1,25 @@
+{
+  "names": [
+    "Alaric", "Lyra", "Kaelen", "Seraphina", "Darius", "Elowen", "Ronan", "Mireille",
+    "Thoren", "Veyra", "Caelum", "Isolde", "Garrick", "Nyra", "Valen", "Freyja",
+    "Orin", "Sable", "Lucan", "Talia", "Corvus", "Sylvia", "Alden", "Renna",
+    "Baelor", "Vesper", "Aurelia", "Zaric", "Kira", "Cedric"
+  ],
+  "titles": [
+    "The Forgotten Knight", "Ashen Wanderer", "Last Guardian", "Moonlit Hunter",
+    "The Nameless Swordsman", "Keeper of Ancient Secrets", "Dawnbreaker Scout",
+    "The Quiet Cartographer", "Lantern of the Reach", "Starless Blade",
+    "Oathkeeper of Ruins", "The Silver Compass"
+  ],
+  "genders": ["Male", "Female", "Non-Binary", "Androgynous"],
+  "alignments": ["Lawful Good", "Neutral Good", "Chaotic Good", "True Neutral", "Lawful Neutral", "Chaotic Neutral"],
+  "archetypes": ["The Steadfast Protector", "The Curious Scholar", "The Reluctant Hero", "The Stoic Veteran", "The Cheerful Optimist", "The Quiet Strategist", "The Free-Spirited Scout"],
+  "traits": [
+    "Calm under sudden pressure and fiercely protective of allies.",
+    "Curious about old maps, ruin inscriptions, and local tavern recipes.",
+    "Dryly humorous, loyal to the end, and slow to break a promise.",
+    "Disciplined by habit yet deeply moved by kindness and quiet sunsets.",
+    "Restless explorer who always volunteers to scout the unknown path.",
+    "Thoughtful listener who remembers every comrade's favorite camp meal."
+  ]
+}

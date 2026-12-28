@@ -1,0 +1,15 @@
+{
+  "weapons": ["Sword", "Greatsword", "Dagger", "Dual Blades", "Spear", "Bow", "Staff", "Wand", "Axe", "Hammer", "Scythe", "Shield", "Magical Focus", "Fist Weapon"],
+  "armours": ["Light Armour", "Medium Armour", "Heavy Armour", "Robes", "Leather Armour", "Scale Armour", "Enchanted Armour", "Ancient Armour"],
+  "accessories": ["Ring", "Necklace", "Bracelet", "Amulet", "Cloak", "Belt", "Boots", "Gloves", "Magical Relic"],
+  "prefixes": ["Gilded", "Obsidian", "Starlit", "Ironbound", "Whispering", "Dawnforged", "Ashen", "Runic", "Silver", "Arcane"],
+  "effects": [
+    "Emits a soft guiding glow inside dark caverns.",
+    "Steadies grip and reduces fatigue during long journeys.",
+    "Slightly dampens harsh elemental gusts and frost.",
+    "Chimes softly whenever hidden runes are nearby.",
+    "Channels ambient mana cleanly for smoother casting.",
+    "Repels rain, soot, and damp trail mud effortlessly."
+  ],
+  "conditions": ["Pristine", "Well-Kept", "Battle-Tested", "Weathered Heirloom", "Newly Reforged"]
+}

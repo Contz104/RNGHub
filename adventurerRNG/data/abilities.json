@@ -1,0 +1,16 @@
+{
+  "abilities": [
+    { "name": "Shield Wall", "category": "Defensive", "element": "Earth", "rarity": "Common", "role": "Tank", "description": "Raises an ironclad stance that absorbs heavy incoming strikes." },
+    { "name": "Quickstep Slash", "category": "Active", "element": "Wind", "rarity": "Common", "role": "Skirmisher", "description": "Closes a short gap with a swift crescent slash and clean retreat." },
+    { "name": "Ember Bolt", "category": "Magical", "element": "Fire", "rarity": "Uncommon", "role": "Caster", "description": "Launches a bright ribbon of sparks toward a distant threat." },
+    { "name": "Frost Ward", "category": "Defensive", "element": "Ice", "rarity": "Uncommon", "role": "Support", "description": "Surrounds an ally in shimmering crystalline frost plates." },
+    { "name": "Shadow Step", "category": "Active", "element": "Shadow", "rarity": "Rare", "role": "Stealth", "description": "Slips silently between dim spots to flank unaware foes." },
+    { "name": "Arcane Resonance", "category": "Passive", "element": "Arcane", "rarity": "Rare", "role": "Caster", "description": "Gradually recovers mana rhythm while staying composed." },
+    { "name": "Gale Piercer", "category": "Offensive", "element": "Wind", "rarity": "Rare", "role": "Ranged", "description": "Fires an accelerated shot that whistles straight through crosswinds." },
+    { "name": "Radiant Mend", "category": "Support", "element": "Light", "rarity": "Uncommon", "role": "Healer", "description": "Mends minor injuries and lifts fatigue with calm warmth." },
+    { "name": "Thunder Surge", "category": "Offensive", "element": "Lightning", "rarity": "Epic", "role": "Burst", "description": "Unleashes a crackling arc that disrupts armored stances." },
+    { "name": "Astral Aspect", "category": "Transformation", "element": "Arcane", "rarity": "Legendary", "role": "Hybrid", "description": "Briefly wraps the silhouette in glowing starlight runes." },
+    { "name": "Starless Horizon", "category": "Ultimate", "element": "Void", "rarity": "Mythic", "role": "Finisher", "description": "Calls down a sweeping twilight pulse that turns the tide of battle." },
+    { "name": "Iron Will", "category": "Passive", "element": "Steel", "rarity": "Common", "role": "Endurance", "description": "Keeps focus razor-sharp through grueling marches and fear auras." }
+  ]
+}

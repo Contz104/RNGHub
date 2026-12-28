@@ -1,0 +1,13 @@
+{
+  "attributes": [
+    { "key": "strength", "short": "STR", "label": "Strength" },
+    { "key": "agility", "short": "AGI", "label": "Agility" },
+    { "key": "intelligence", "short": "INT", "label": "Intelligence" },
+    { "key": "vitality", "short": "VIT", "label": "Vitality" },
+    { "key": "wisdom", "short": "WIS", "label": "Wisdom" },
+    { "key": "dexterity", "short": "DEX", "label": "Dexterity" },
+    { "key": "charisma", "short": "CHA", "label": "Charisma" },
+    { "key": "luck", "short": "LCK", "label": "Luck" },
+    { "key": "mana", "short": "MNA", "label": "Mana" }
+  ]
+}

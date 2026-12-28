@@ -1,0 +1,13 @@
+{
+  "ranks": [
+    { "name": "F Rank", "minScore": 0, "desc": "Fresh registrant handling local errands and basic scouting." },
+    { "name": "E Rank", "minScore": 36, "desc": "Dependable novice clearing safe frontier trails." },
+    { "name": "D Rank", "minScore": 44, "desc": "Seasoned traveler trusted with standard escort contracts." },
+    { "name": "C Rank", "minScore": 52, "desc": "Proven adventurer leading small regional expeditions." },
+    { "name": "B Rank", "minScore": 60, "desc": "Respected specialist consulted on difficult investigations." },
+    { "name": "A Rank", "minScore": 68, "desc": "Elite veteran famous across multiple guild halls." },
+    { "name": "S Rank", "minScore": 76, "desc": "Master-tier hero dispatched only for realm-scale crises." },
+    { "name": "SS Rank", "minScore": 84, "desc": "Mythic pillar whose name steadies entire garrisons." },
+    { "name": "SSS Rank", "minScore": 91, "desc": "Transcendent legend spoken of across generations." }
+  ]
+}

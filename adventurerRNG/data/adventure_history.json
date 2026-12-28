@@ -1,0 +1,38 @@
+{
+  "types": [
+    "Dungeon Exploration", "Ancient Ruin Discovery", "Monster Investigation",
+    "Escort Mission", "Lost Treasure Search", "Kingdom Expedition",
+    "Guild Assignment", "Wilderness Exploration", "Magical Anomaly Investigation",
+    "Ancient Mystery"
+  ],
+  "locations": [
+    "Sunken Marble Catacombs", "Mistveil Pinewoods", "Ashspine Observatory",
+    "Amber Dunes Vault", "Deepvault Crystal Bridge", "Starless Cliffs",
+    "Whisperfen Causeway", "Dawncrest Citadel Ruins"
+  ],
+  "titles": [
+    "The Lantern Gate Incident", "Echoes Beneath the Spire", "Winter Caravan Watch",
+    "Charting the Forgotten Hollow", "The Flickering Compass", "Relic of the Quiet King",
+    "Night of Falling Embers", "The Mirror Grotto Survey"
+  ],
+  "objectives": [
+    "Recover a lost survey logbook",
+    "Map an unstable cavern passage",
+    "Investigate strange twilight chimes",
+    "Escort scholars across misty ridges",
+    "Retrieve an ancient weather crystal"
+  ],
+  "outcomes": [
+    "Completed cleanly with full guild commendation",
+    "Resolved unexpectedly via calm diplomacy",
+    "Partially completed — deeper chamber remains sealed",
+    "Succeeded narrowly after a dramatic storm",
+    "Withdrew safely with vital new intelligence"
+  ],
+  "significances": [
+    "Opened a safer trade route for nearby villages.",
+    "Added three newly charted pages to the Grand Atlas.",
+    "Earned quiet respect from veteran guild captains.",
+    "Sparked scholarly debates across two academies."
+  ]
+}

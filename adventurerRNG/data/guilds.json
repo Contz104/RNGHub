@@ -1,0 +1,25 @@
+{
+  "types": [
+    "Adventurers Guild", "Mage Association", "Royal Expedition",
+    "Mercenary Guild", "Explorer Society", "Monster Research Guild",
+    "Independent Adventurer", "Secret Organization"
+  ],
+  "names": [
+    "Starless Compass Guild", "Silver Lantern Hall", "Ironbound Wayfarers",
+    "Obsidian Quill Society", "Dawncrest Vanguard", "Whispering Atlas Order",
+    "Amber Shield Collective", "Independent Free-Walker"
+  ],
+  "ranks": ["Bronze Charter", "Silver Tier", "Gold Standard", "Platinum Seal", "Grand Sovereign"],
+  "statuses": ["Active Member", "Rising Specialist", "Senior Scout", "Independent Affiliate", "On Extended Leave"],
+  "roles": ["Pathfinder", "Frontline Guard", "Arcane Analyst", "Field Chronicler", "Contract Lead", "Solo Specialist"],
+  "reputations": [
+    "Well-regarded — always returns with thorough field notes.",
+    "Trusted escort who refuses to abandon lagging teammates.",
+    "Quiet wildcard known for solving puzzles creatively.",
+    "Celebrated in local taverns for dry humor and fair splits."
+  ],
+  "publicReps": ["Local Folk Favorite", "Respected Professional", "Quietly Anonymous", "Rising Star", "Seasoned Legend"],
+  "kingdomReps": ["Trusted Citizen", "Honored Charter Holder", "Neutral Traveler", "Watched Curiously"],
+  "criminalReps": ["Clean Record", "Clean Record", "Unpaid Tavern Tab", "Minor Trespass Warning (Old Ruins)"],
+  "notorieties": ["Low", "Moderate", "Notable", "Renowned"]
+}

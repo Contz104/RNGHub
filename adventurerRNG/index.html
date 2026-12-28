@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADVENTURER RNG — Fantasy Adventurer Generator | RNGHub</title>
+  <meta name="description" content="ADVENTURER RNG by Starless Studio (CONTZ104). Generate fantasy adventurers with races, classes, equipment, abilities, ranks, guilds, AI pixel-art portraits, and PNG/PDF card export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="assets/icons/adventurer-icon.svg" alt="Adventurer RNG icon" width="40" height="40" class="pixel-img brand-emblem" />
+        <div>
+          <div class="brand-title">ADVENTURER <span class="gold">RNG</span></div>
+          <div class="brand-sub">Fantasy Adventurer Registry &amp; Card Generator</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="pixel-card hero-card">
+      <p class="eyebrow">STARLESS STUDIO // GUILD ARCHIVE</p>
+      <h1 class="hero-title">ROLL YOUR <span class="gold">ADVENTURER</span></h1>
+      <p class="hero-desc">
+        Generate complete adult fantasy adventurers across 16 races, 20 classes, compatible equipment, 3–5 abilities, 9 attributes, F–SSS guild ranks (independent from rarity), guilds, quests, AI pixel-art portraits, and collectible cards.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">GENERATE ADVENTURER</button>
+    </section>
+
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CONTRACT PARAMETERS</p>
+          <h2 class="section-title">GENERATION PANEL</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="class">Class Focused</option>
+            <option value="race">Race Focused</option>
+            <option value="rarity">Rarity Hunt (Boosted Odds)</option>
+            <option value="custom">Custom Build</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="classWrap">
+          <label for="classSelect">Class</label>
+          <select id="classSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="raceWrap">
+          <label for="raceSelect">Race</label>
+          <select id="raceSelect"></select>
+        </div>
+
+        <div class="field-group hidden" id="guildWrap">
+          <label for="guildSelect">Guild Type</label>
+          <select id="guildSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">ENLIST ADVENTURER</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">RESET OPTIONS</button>
+      </div>
+    </section>
+
+    <section class="pixel-card empty-card" id="emptyState">
+      <p>No adventurer enlisted yet. Press <strong>GENERATE ADVENTURER</strong> to begin.</p>
+    </section>
+
+    <section class="pixel-card result-card hidden" id="resultSection" aria-label="Generated Adventurer Profile">
+      <div class="result-header">
+        <div>
+          <div class="result-id" id="resId">ADVR-0000</div>
+          <h2 class="adv-name" id="resName">Adventurer Name</h2>
+          <div class="adv-title gold" id="resTitle">Title</div>
+          <div class="adv-sub" id="resSub">Race ◆ Class</div>
+        </div>
+        <div class="badge-stack">
+          <span class="rank-badge" id="resRank">C RANK</span>
+          <span class="rarity-badge" id="resRarity">COMMON</span>
+        </div>
+      </div>
+
+      <div class="top-result-grid">
+        <div class="art-col">
+          <div class="art-frame">
+            <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
+            <img src="assets/placeholders/adventurer-placeholder.svg" alt="Adventurer pixel portrait" id="resArtImg" class="art-img" />
+            <div class="art-loading hidden" id="resArtLoading" aria-live="polite">
+              <span class="loading-orb">⚑</span>
+              <span>GENERATING PORTRAIT...</span>
+            </div>
+            <span class="art-cap" id="resImgCaption">DEFAULT PIXEL PLACEHOLDER</span>
+          </div>
+
+          <div class="img-controls-grid">
+            <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">GENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">REGENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">UPLOAD IMAGE</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">RESTORE DEFAULT</button>
+            <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+          </div>
+          <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
+          <p class="quota-note" id="uploadQuotaText">Stored images: 0 / 10 max</p>
+        </div>
+
+        <div class="stats-col">
+          <div class="detail-box">
+            <h3 class="box-title">ATTRIBUTES (1–100)</h3>
+            <div class="stats-grid" id="resStatsGrid"></div>
+            <div class="stat-avg" id="resStatAvg">AVG -- / 100</div>
+          </div>
+
+          <div class="detail-box prompt-box">
+            <div class="prompt-head">
+              <h3 class="box-title">PIXEL ART PORTRAIT PROMPT</h3>
+              <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
+            </div>
+            <p class="prompt-text" id="resPromptText"></p>
+            <p class="prompt-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown per IP).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <details class="dossier" open>
+          <summary>IDENTITY, RACE &amp; CLASS</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">GENDER</span><span class="v" id="resGender">--</span></div>
+            <div class="kv"><span class="k">AGE</span><span class="v" id="resAge">--</span></div>
+            <div class="kv"><span class="k">ORIGIN</span><span class="v" id="resOrigin">--</span></div>
+            <div class="kv"><span class="k">ALIGNMENT</span><span class="v" id="resAlignment">--</span></div>
+            <div class="kv kv-span"><span class="k">ARCHETYPE</span><span class="v gold" id="resArchetype">--</span></div>
+            <div class="kv kv-span"><span class="k">PERSONALITY</span><span class="v" id="resPersonality">--</span></div>
+            <div class="kv kv-span"><span class="k">RACE</span><span class="v" id="resRaceDesc">--</span></div>
+            <div class="kv kv-span"><span class="k">RACE TRAITS</span><span class="v" id="resRaceTraits">--</span></div>
+            <div class="kv"><span class="k">ROLE</span><span class="v" id="resClassRole">--</span></div>
+            <div class="kv"><span class="k">SPECIALIZATION</span><span class="v gold" id="resClassSpec">--</span></div>
+            <div class="kv kv-span"><span class="k">CLASS OVERVIEW</span><span class="v" id="resClassDesc">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier" open>
+          <summary>EQUIPMENT &amp; ABILITIES</summary>
+          <div class="dossier-body">
+            <div class="mini-head">WEAPON</div>
+            <div class="ability-item" id="resWeapon"></div>
+            <div class="mini-head">ARMOUR</div>
+            <div class="ability-item" id="resArmour"></div>
+            <div class="mini-head">ACCESSORY</div>
+            <div class="ability-item" id="resAccessory"></div>
+            <div class="mini-head">ABILITIES</div>
+            <div class="ability-list" id="resAbilities"></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>BACKGROUND &amp; MOTIVATION</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv kv-span"><span class="k">BACKGROUND</span><span class="v gold" id="resBgArchetype">--</span></div>
+            <div class="kv kv-span"><span class="k">FAMILY</span><span class="v" id="resBgFamily">--</span></div>
+            <div class="kv kv-span"><span class="k">CHILDHOOD</span><span class="v" id="resBgChild">--</span></div>
+            <div class="kv kv-span"><span class="k">TRAINING</span><span class="v" id="resBgEdu">--</span></div>
+            <div class="kv kv-span"><span class="k">WHY ADVENTURING</span><span class="v" id="resBgReason">--</span></div>
+            <div class="kv kv-span"><span class="k">MOTIVATION</span><span class="v" id="resBgMotivation">--</span></div>
+            <div class="kv kv-span"><span class="k">GREATEST ACHIEVEMENT</span><span class="v" id="resBgAchieve">--</span></div>
+            <div class="kv kv-span"><span class="k">BIGGEST FAILURE</span><span class="v" id="resBgFail">--</span></div>
+            <div class="kv kv-span"><span class="k">SECRET</span><span class="v" id="resBgSecret">--</span></div>
+            <div class="kv kv-span"><span class="k">CURRENT OBJECTIVE</span><span class="v gold" id="resBgObj">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>GUILD &amp; REPUTATION</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">GUILD</span><span class="v gold" id="resGuildName">--</span></div>
+            <div class="kv"><span class="k">TYPE</span><span class="v" id="resGuildType">--</span></div>
+            <div class="kv"><span class="k">GUILD RANK</span><span class="v" id="resGuildRank">--</span></div>
+            <div class="kv"><span class="k">STATUS</span><span class="v" id="resGuildStatus">--</span></div>
+            <div class="kv kv-span"><span class="k">ROLE</span><span class="v" id="resGuildRole">--</span></div>
+            <div class="kv kv-span"><span class="k">GUILD REPUTATION</span><span class="v" id="resGuildRep">--</span></div>
+            <div class="kv"><span class="k">PUBLIC</span><span class="v" id="resRepPublic">--</span></div>
+            <div class="kv"><span class="k">KINGDOM</span><span class="v" id="resRepKingdom">--</span></div>
+            <div class="kv"><span class="k">RECORD</span><span class="v" id="resRepCriminal">--</span></div>
+            <div class="kv"><span class="k">NOTORIETY</span><span class="v" id="resRepNotoriety">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier dossier-span" open>
+          <summary>ADVENTURE HISTORY &amp; CURRENT QUEST</summary>
+          <div class="dossier-body">
+            <div class="quest-banner">
+              <span class="k">CURRENT QUEST</span>
+              <div class="v gold" id="resCurrentQuest">--</div>
+              <div class="quest-stats" id="resAdvCounts">--</div>
+            </div>
+            <div class="ability-list" id="resAdvRecords"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveAdvBtn">SAVE ADVENTURER</button>
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">DOWNLOAD CARD (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="printPdfBtn">SAVE / PRINT PDF</button>
+        <button type="button" class="btn btn-secondary" id="copyProfileBtn">COPY PROFILE</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">GUILD LEDGER</p>
+          <h2 class="section-title">ADVENTURER LOG</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ADVENTURER RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

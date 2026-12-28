@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="RNGHub Pixel Logo">
+  <rect width="16" height="16" fill="#0B0B0B"/>
+  <rect x="0" y="0" width="16" height="1" fill="#C9A84C"/>
+  <rect x="0" y="15" width="16" height="1" fill="#C9A84C"/>
+  <rect x="0" y="0" width="1" height="16" fill="#C9A84C"/>
+  <rect x="15" y="0" width="1" height="16" fill="#C9A84C"/>
+  <rect x="2" y="2" width="12" height="12" fill="#1B1B1B"/>
+  <rect x="2" y="2" width="1" height="1" fill="#9B6FD4"/>
+  <rect x="13" y="2" width="1" height="1" fill="#9B6FD4"/>
+  <rect x="2" y="13" width="1" height="1" fill="#9B6FD4"/>
+  <rect x="13" y="13" width="1" height="1" fill="#9B6FD4"/>
+  <rect x="4" y="4" width="8" height="8" fill="#2D1847"/>
+  <rect x="4" y="4" width="8" height="1" fill="#C9A84C"/>
+  <rect x="4" y="11" width="8" height="1" fill="#7D6424"/>
+  <rect x="4" y="4" width="1" height="8" fill="#C9A84C"/>
+  <rect x="11" y="4" width="1" height="8" fill="#7D6424"/>
+  <rect x="5" y="5" width="1" height="1" fill="#E5C975"/>
+  <rect x="10" y="5" width="1" height="1" fill="#E5C975"/>
+  <rect x="7" y="7" width="2" height="2" fill="#C9A84C"/>
+  <rect x="5" y="10" width="1" height="1" fill="#E5C975"/>
+  <rect x="10" y="10" width="1" height="1" fill="#E5C975"/>
+</svg>

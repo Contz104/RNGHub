@@ -1,6 +1,6 @@
 /**
  * RNGHub — Centralized Generator Registry, Search, Category Filter & Random Launcher
- * All 20 independent generators live & available (v2.0.0 Expansion Release).
+ * All 21 independent generators live & available (v2.1.0 Expansion Release).
  * Developer: CONTZ104 | Studio: STARLESS STUDIO
  */
 (function (window, document) {
@@ -316,6 +316,21 @@
       icon: "♫",
       accent: "purple",
       thumbnailPath: "../vtuberRNG/assets/icons/vtuber-icon.svg",
+    },
+    {
+      id: "hogwarts-rng",
+      name: "HOGWARTS RNG",
+      description: "Unofficial fan-made wizarding-school generator: student profiles, 4 houses, bespoke wands, Patronuses, original spells, magical creatures & parchment cards.",
+      category: "Wizarding Fantasy",
+      filterGroup: "Fantasy World",
+      folderPath: "../hogwartsRNG/index.html",
+      plannedFolder: "hogwartsRNG/",
+      status: "available",
+      statusLabel: "Available",
+      featured: true,
+      icon: "✩",
+      accent: "gold",
+      thumbnailPath: "../hogwartsRNG/assets/icons/hogwarts-icon.svg",
     },
   ];
 

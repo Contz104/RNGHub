@@ -1,17 +1,17 @@
 # RNGHub — Your World. Your Randomness.
 
-**RNGHub** is a unified, free-first, retro pixel-art web platform that brings **twenty independent Random Number Generator (RNG) applications** together under one dark-fantasy gaming dashboard. Built entirely with static web technologies, every generator runs directly in your browser with zero logins, zero mandatory backends, and zero paid APIs.
+**RNGHub** is a unified, free-first, retro pixel-art web platform that brings **twenty-one independent Random Number Generator (RNG) applications** together under one dark-fantasy gaming dashboard. Built entirely with static web technologies, every generator runs directly in your browser with zero logins, zero mandatory backends, and zero paid APIs.
 
 - **Tagline:** *Your World. Your Randomness.*
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** 2.0.0 — Expansion Release (All 20 Generators Available)
+- **Version:** 2.1.0 — Expansion Release (All 21 Generators Available)
 - **Live Hosting (GitHub Pages):** [https://contz104.github.io/RNGHub/](https://contz104.github.io/RNGHub/)
 - **Target Cost:** RM0 (Free-First Development)
 
 ---
 
-## Available Generators (20 / 20)
+## Available Generators (21 / 21)
 
 | # | Generator | Category | Status | Live App / Path | Documentation |
 |---|---|---|---|---|---|
@@ -35,12 +35,13 @@
 | 18 | **BACKSTORY RNG** | Characters | **Available** | [Open BACKSTORY RNG](https://contz104.github.io/RNGHub/backstoryRNG/) (`backstoryRNG/index.html`) | [backstoryRNG/README.md](backstoryRNG/README.md) |
 | 19 | **GUN RNG** | Artifacts & Gear | **Available** | [Open GUN RNG](https://contz104.github.io/RNGHub/gunRNG/) (`gunRNG/index.html`) | [gunRNG/README.md](gunRNG/README.md) |
 | 20 | **VTUBER RNG** | Characters (Virtual Creator) | **Available** | [Open VTUBER RNG](https://contz104.github.io/RNGHub/vtuberRNG/) (`vtuberRNG/index.html`) | [vtuberRNG/README.md](vtuberRNG/README.md) |
+| 21 | **HOGWARTS RNG** | Fantasy World (Unofficial Fan-Made) | **Available** | [Open HOGWARTS RNG](https://contz104.github.io/RNGHub/hogwartsRNG/) (`hogwartsRNG/index.html`) | [hogwartsRNG/README.md](hogwartsRNG/README.md) |
 
 ---
 
 ## Key Platform Features
 
-- **Unified RNGHub Dashboard:** Real-time generator search (by name, category, or description), category filter tabs (`All`, `Characters`, `Fantasy World`, `Creatures`, `Artifacts & Gear`, `Organizations`, `Alternative Life`), a one-click **Random Generator** launcher, and live platform stats (`20 / 20`).
+- **Unified RNGHub Dashboard:** Real-time generator search (by name, category, or description), category filter tabs (`All`, `Characters`, `Fantasy World`, `Creatures`, `Artifacts & Gear`, `Organizations`, `Alternative Life`), a one-click **Random Generator** launcher, and live platform stats (`21 / 21`).
 - **Modular Independence:** Each generator lives in its own self-contained folder with its own HTML, CSS, JS, local datasets, SVG assets, and `README.md`.
 - **Consistent Retro Pixel-Art Aesthetic:** Shared deep black (`#0B0B0B` / `#09070F`), muted gold, and dark purple visual identity with generator-specific color accents, rarity tiers, collapsible `+ OPEN` / `− HIDE` dossiers, and strictly zero cross-shaped icons or placeholders.
 - **Optional Free AI Pixel-Art & Exports:** Powered by **Pollinations.ai Classic** free tier (no API keys, ~45s cooldown, prompt copy & 10-slot FIFO compressed upload fallbacks), HTML5 Canvas PNG collectible cards, and `@media print` PDF sheets.
@@ -55,7 +56,7 @@ Every generator uses **strictly isolated browser `LocalStorage` key prefixes** s
 - **CREATURE RNG:** `rnghub_creature_*` | **ADVENTURER RNG:** `rnghub_adventurer_*` | **LIFE RNG:** `rnghub_life_*` | **RELIC RNG:** `relic_rng_*`
 - **GUILD RNG:** `guild_rng_*` | **MONSTER RNG:** `monsterRNG_*` | **DUNGEON RNG:** `dungeonRNG_*` | **QUEST RNG:** `questRNG_*`
 - **WEAPON RNG:** `weaponRNG_*` | **PLANET RNG:** `planetRNG_*` | **DRAGON RNG:** `dragonRNG_*` | **MAGIC RNG:** `magicRNG_*`
-- **BOSS RNG:** `bossRNG_*` | **BACKSTORY RNG:** `backstoryRNG_*` | **GUN RNG:** `gunRNG_*` | **VTUBER RNG:** `vtuberRNG_*`
+- **BOSS RNG:** `bossRNG_*` | **BACKSTORY RNG:** `backstoryRNG_*` | **GUN RNG:** `gunRNG_*` | **VTUBER RNG:** `vtuberRNG_*` | **HOGWARTS RNG:** `hogwartsRNG_*`
 
 ---
 
@@ -67,7 +68,7 @@ Serve the repository root with any static HTTP server:
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/` (redirects to `RNGHub/index.html`) or open any of the 20 generators directly.
+Then visit `http://localhost:8000/` (redirects to `RNGHub/index.html`) or open any of the 21 generators directly.
 
 ---
 

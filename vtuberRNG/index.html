@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTUBER RNG — Fictional Virtual Creator Concept Generator | RNGHub</title>
+  <meta name="description" content="VTUBER RNG is a standalone fictional virtual creator & VTuber concept generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/vtuber-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- TOP NAVIGATION (13 SECTIONS + RNGHUB LINK) -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#dashboardSection" class="brand-link">
+        <img src="assets/icons/vtuber-icon.svg" alt="VTUBER RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">VTUBER RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // VIRTUAL TALENT STUDIO</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="VTUBER RNG navigation">
+        <a href="#dashboardSection">Dashboard</a>
+        <a href="#generatorSection">Generator</a>
+        <a href="#avatarSection">Avatar</a>
+        <a href="#loreSection">Lore</a>
+        <a href="#personalitySection">Personality</a>
+        <a href="#streamingSection">Streaming</a>
+        <a href="#brandingSection">Branding</a>
+        <a href="#assetsSection">Assets</a>
+        <a href="#debutSection">Debut</a>
+        <a href="#ideasSection">Ideas</a>
+        <a href="#collabSection">Collab</a>
+        <a href="#archiveSection">Archive</a>
+        <a href="#comparisonSection">Compare</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. DASHBOARD -->
+    <section id="dashboardSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB GENERATOR #19 &middot; PHASE 21 &middot; VIRTUAL CREATOR CONCEPT STUDIO</div>
+      <h1 class="hero-title">VTUBER RNG</h1>
+      <p class="hero-tagline">Design Original Fictional Virtual Creators, Lore, Branding &amp; Debut Plans</p>
+      <p class="hero-desc">
+        Generate complete fictional VTuber concepts across 19 archetypes, 13 outfit themes, 10 lore worlds,
+        14 personality presets, 13 content categories, 11 stream asset concepts, debut roadmaps, 1/5/10 content ideas,
+        collaborations, a 6-tab Virtual Talent Archive, optional free AI pixel portraits, and PNG / PDF creator sheets.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="btnHeroGenerate" class="btn btn-gold">GENERATE VTUBER</button>
+        <button type="button" id="btnHeroCollab" class="btn btn-primary">ROLL COLLABORATION</button>
+        <button type="button" id="btnHeroIdeas" class="btn btn-secondary">BRAINSTORM 5 IDEAS</button>
+        <a href="#archiveSection" class="btn btn-ghost">VIRTUAL TALENT ARCHIVE</a>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat"><strong id="dashProfilesCount">0</strong><span>Profiles</span></div>
+        <div class="dash-stat"><strong id="dashAvatarsCount">0</strong><span>Avatars</span></div>
+        <div class="dash-stat"><strong id="dashLoresCount">0</strong><span>Lore</span></div>
+        <div class="dash-stat"><strong id="dashBrandingsCount">0</strong><span>Branding</span></div>
+        <div class="dash-stat"><strong id="dashIdeasCount">0</strong><span>Ideas</span></div>
+        <div class="dash-stat"><strong id="dashCollabsCount">0</strong><span>Collabs</span></div>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. COMPLETE VTUBER GENERATOR & IDENTITY -->
+    <section id="generatorSection" class="panel rarity-framed">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">COMPLETE VTUBER PROFILE GENERATOR</h2>
+          <p class="panel-sub">Choose profile presets or individual filters, lock sections during rerolls, or generate multi-talent batches.</p>
+        </div>
+        <span class="pixel-tag">8 PRESETS &middot; 19 ARCHETYPES &middot; 9 RARITIES</span>
+      </div>
+
+      <div class="controls-grid no-print">
+        <div class="control-group">
+          <label for="presetFilter">Profile Preset</label>
+          <select id="presetFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="archetypeFilter">VTuber Archetype</label>
+          <select id="archetypeFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="outfitThemeFilter">Outfit Theme</label>
+          <select id="outfitThemeFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="worldPresetFilter">Lore World Preset</label>
+          <select id="worldPresetFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="personalityPresetFilter">Personality Preset</label>
+          <select id="personalityPresetFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="contentCategoryFilter">Main Content Category</label>
+          <select id="contentCategoryFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="loreDetailSelect">Lore Length</label>
+          <select id="loreDetailSelect" class="input-ctrl">
+            <option value="short">Short Lore Profile</option>
+            <option value="detailed" selected>Detailed Lore Profile</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="batchCount">Generate Multiple</label>
+          <select id="batchCount" class="input-ctrl">
+            <option value="3">3 VTuber Profiles</option>
+            <option value="5">5 VTuber Profiles</option>
+            <option value="10">10 VTuber Profiles</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lock / Unlock Bar -->
+      <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockIdentity" /> Identity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockArchetype" /> Archetype</label>
+        <label class="lock-chip"><input type="checkbox" id="lockAvatar" /> Avatar</label>
+        <label class="lock-chip"><input type="checkbox" id="lockLore" /> Lore</label>
+        <label class="lock-chip"><input type="checkbox" id="lockPersonality" /> Personality</label>
+        <label class="lock-chip"><input type="checkbox" id="lockStreaming" /> Streaming</label>
+        <label class="lock-chip"><input type="checkbox" id="lockBranding" /> Branding</label>
+      </div>
+
+      <!-- Main Generator Buttons -->
+      <div class="btn-row no-print">
+        <button type="button" id="btnGenerateVtuber" class="btn btn-gold">GENERATE</button>
+        <button type="button" id="btnRerollVtuber" class="btn btn-primary">REROLL ALL</button>
+        <button type="button" id="btnGenerateBatch" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="btnSaveProfile" class="btn btn-emerald">SAVE TO VIRTUAL TALENT ARCHIVE</button>
+        <button type="button" id="btnCopyProfile" class="btn btn-ghost">COPY RESULT</button>
+        <button type="button" id="btnResetGenerator" class="btn btn-danger">RESET</button>
+      </div>
+
+      <!-- Individual Section Rerolls -->
+      <div class="sub-action-bar no-print">
+        <span class="sub-action-label">REROLL INDIVIDUAL SECTION:</span>
+        <button type="button" id="btnRerollIdentity" class="btn btn-xs btn-ghost">Identity</button>
+        <button type="button" id="btnRerollAvatar" class="btn btn-xs btn-ghost">Avatar</button>
+        <button type="button" id="btnRerollLore" class="btn btn-xs btn-ghost">Lore</button>
+        <button type="button" id="btnRerollPersonality" class="btn btn-xs btn-ghost">Personality</button>
+        <button type="button" id="btnRerollStreaming" class="btn btn-xs btn-ghost">Streaming</button>
+        <button type="button" id="btnRerollBranding" class="btn btn-xs btn-ghost">Branding</button>
+        <button type="button" id="btnRerollDebut" class="btn btn-xs btn-ghost">Debut</button>
+      </div>
+
+      <!-- Batch Tray -->
+      <div id="batchPanel" class="batch-panel hidden no-print">
+        <div class="batch-head">
+          <h3>GENERATED VTUBER BATCH</h3>
+          <button type="button" id="btnClearBatch" class="btn btn-xs btn-ghost">DISMISS BATCH</button>
+        </div>
+        <div id="batchList" class="batch-grid"></div>
+      </div>
+
+      <!-- Active VTuber Identity Summary -->
+      <div class="result-wrap">
+        <div class="profile-banner">
+          <div class="badge-strip">
+            <span id="rarityBadge" class="rarity-badge">RARE</span>
+            <span id="archetypeBadge" class="rank-badge">KITSUNE</span>
+            <span id="categoryBadge" class="elem-badge">GAMING</span>
+            <span id="growthBadge" class="id-badge">RISING CREATOR</span>
+            <span id="vtuberIdBadge" class="id-badge">VTB-000000</span>
+          </div>
+          <h3 id="vtuberNameHeading" class="vtuber-name-heading">Initializing Virtual Studio...</h3>
+          <p id="vtuberSubtitle" class="vtuber-subtitle">Press GENERATE to create an original fictional VTuber concept.</p>
+        </div>
+
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>VTUBER IDENTITY</span>
+              <span class="toggle-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="identityBody" class="dossier-body"></div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>CREATOR OVERVIEW &amp; BRAND PULSE</span>
+              <span class="toggle-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="quickSummaryBody" class="dossier-body"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AVATAR APPEARANCE & ALTERNATE OUTFITS -->
+    <section id="avatarSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AVATAR APPEARANCE &amp; ALTERNATE OUTFITS</h2>
+          <p class="panel-sub">Original 2D avatar design details plus alternate outfits for the exact same VTuber identity.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="altOutfitSelect" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenAltOutfit" class="btn btn-xs btn-gold">GENERATE ALTERNATE OUTFIT</button>
+          <button type="button" id="btnSaveAvatar" class="btn btn-xs btn-emerald">SAVE AVATAR</button>
+          <button type="button" id="btnArtForAltOutfit" class="btn btn-xs btn-secondary">USE ALT OUTFIT FOR AI ART</button>
+        </div>
+      </div>
+      <div id="avatarContainer" style="margin-bottom:14px"></div>
+      <div id="altAvatarContainer"></div>
+    </section>
+
+    <!-- 4. VTUBER LORE GENERATOR -->
+    <section id="loreSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VTUBER LORE GENERATOR</h2>
+          <p class="panel-sub">Origin world, previous identity, how they became a VTuber, secrets, goals, and audience connection.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenLore" class="btn btn-xs btn-primary">REROLL LORE</button>
+          <button type="button" id="btnSaveLore" class="btn btn-xs btn-emerald">SAVE LORE</button>
+        </div>
+      </div>
+      <div id="loreContainer"></div>
+    </section>
+
+    <!-- 5. PERSONALITY GENERATOR -->
+    <section id="personalitySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PERSONALITY PROFILE</h2>
+          <p class="panel-sub">Positive traits, quirks, humour, communication style, energy level, reactions, and catchphrase.</p>
+        </div>
+      </div>
+      <div id="personalityContainer"></div>
+    </section>
+
+    <!-- 6. STREAMING STYLE GENERATOR -->
+    <section id="streamingSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">STREAMING STYLE &amp; FICTIONAL SCHEDULE</h2>
+          <p class="panel-sub">Content categories, stream atmosphere, audience interaction style, and fictional weekly timetable.</p>
+        </div>
+      </div>
+      <div id="streamingContainer"></div>
+    </section>
+
+    <!-- 7. CHANNEL BRANDING GENERATOR -->
+    <section id="brandingSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">CHANNEL BRANDING GENERATOR</h2>
+          <p class="panel-sub">Consistent channel identity, colour palette, logo/banner/PFP concepts, and community theme.</p>
+        </div>
+        <button type="button" id="btnSaveBranding" class="btn btn-xs btn-emerald">SAVE BRANDING</button>
+      </div>
+      <div id="brandingContainer"></div>
+    </section>
+
+    <!-- 8. VTUBER ASSETS CONCEPT GENERATOR -->
+    <section id="assetsSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VTUBER ASSETS CONCEPT GENERATOR</h2>
+          <p class="panel-sub">11 conceptual stream assets ready for custom creation or artist commission briefs.</p>
+        </div>
+        <select id="assetCategorySelect" class="input-ctrl input-sm"></select>
+      </div>
+      <div id="assetsContainer"></div>
+    </section>
+
+    <!-- 9. DEBUT & GROWTH PLANNER -->
+    <section id="debutSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DEBUT &amp; GROWTH PLANNER</h2>
+          <p class="panel-sub">Debut theme, first-week &amp; first-month roadmap, milestone event, and fictional progression category.</p>
+        </div>
+      </div>
+      <div id="debutContainer"></div>
+    </section>
+
+    <!-- 10. CONTENT IDEA GENERATOR -->
+    <section id="ideasSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">CONTENT IDEA GENERATOR</h2>
+          <p class="panel-sub">Generate 1, 5, or 10 tailored stream ideas, reroll individual cards, and save favourites.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnIdeas1" class="btn btn-xs btn-ghost">1 IDEA</button>
+          <button type="button" id="btnIdeas5" class="btn btn-xs btn-gold">5 IDEAS</button>
+          <button type="button" id="btnIdeas10" class="btn btn-xs btn-primary">10 IDEAS</button>
+        </div>
+      </div>
+      <div id="ideasContainer"></div>
+    </section>
+
+    <!-- 11. VTUBER COLLABORATION GENERATOR -->
+    <section id="collabSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VTUBER COLLABORATION GENERATOR</h2>
+          <p class="panel-sub">Pair two virtual creators for co-op gaming, music, storytelling, or art events—lock either partner while rerolling.</p>
+        </div>
+        <div class="btn-row-tight">
+          <label class="lock-chip"><input type="checkbox" id="lockCollabA" checked /> Lock VTuber A</label>
+          <label class="lock-chip"><input type="checkbox" id="lockCollabB" /> Lock VTuber B</label>
+          <button type="button" id="btnGenCollab" class="btn btn-xs btn-gold">GENERATE COLLAB</button>
+          <button type="button" id="btnSaveCollab" class="btn btn-xs btn-emerald">SAVE COLLAB</button>
+        </div>
+      </div>
+      <div id="collabContainer"></div>
+    </section>
+
+    <!-- AI PIXEL-ART IMAGE GENERATOR -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic artwork (no API key, 45s cooldown) for Avatar, Alternate Outfit, Branding, or Assets. Never alters profile data.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div id="artFrame" class="art-frame">
+            <img id="vtuberArtImg" src="assets/placeholders/vtuber-placeholder.svg" alt="VTuber pixel-art avatar portrait" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art VTuber holographic placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Export Blocked by Remote CORS</strong>
+            <p>Use PRINT / SAVE PDF (includes AI art) or export PNG using the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="aiSubjectSelect">Artwork Subject Mode</label>
+            <select id="aiSubjectSelect" class="input-ctrl">
+              <option value="avatar" selected>Primary VTuber Avatar Portrait</option>
+              <option value="altOutfit">Alternate Outfit Avatar Variation</option>
+              <option value="branding">Channel Branding Emblem / Banner Concept</option>
+              <option value="asset">Cozy Starting-Soon Desk Asset Concept</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE ARTWORK</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-primary">REGENERATE ARTWORK</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/*" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Quota: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (isolated <code>vtuberRNG_uploads</code>).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE CARD & CREATOR PROFILE SHEET EXPORT -->
+    <section id="cardPreviewSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">VTUBER PROFILE CARD &amp; CREATOR PROFILE SHEET</h2>
+          <p class="panel-sub">Download a crisp 900&times;1280 PNG VTuber Profile Card or print/save the complete formatted Creator Profile Sheet PDF.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnExportCardPng" class="btn btn-gold">DOWNLOAD PROFILE CARD PNG</button>
+          <button type="button" id="btnExportPdf" class="btn btn-primary">PRINT / SAVE CREATOR SHEET PDF</button>
+          <button type="button" id="btnCardSaveProfile" class="btn btn-emerald">SAVE TO ARCHIVE</button>
+        </div>
+      </div>
+      <div id="profileCardPreview" class="collectible-card"></div>
+
+      <div id="creatorSheetSection" class="creator-sheet">
+        <h3 class="sheet-title">COMPLETE CREATOR PROFILE SHEET (PRINT-READY)</h3>
+        <div id="creatorSheetBody"></div>
+      </div>
+    </section>
+
+    <!-- 12. VIRTUAL TALENT ARCHIVE (6 TABS + INLINE EDIT) -->
+    <section id="archiveSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VIRTUAL TALENT ARCHIVE</h2>
+          <p class="panel-sub">Save, search, filter, sort, star, edit, inspect, compare, or delete your fictional VTuber creations.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="archiveCountBadge" class="pixel-tag">0 / 0 PROFILES</span>
+          <button type="button" id="btnClearArchiveTab" class="btn btn-xs btn-danger">CLEAR CURRENT TAB</button>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Virtual Talent Archive tabs">
+        <button type="button" id="tabProfiles" class="tab-btn active" data-tab="profiles" role="tab">VTUBER PROFILES</button>
+        <button type="button" id="tabAvatars" class="tab-btn" data-tab="avatars" role="tab">AVATAR DESIGNS</button>
+        <button type="button" id="tabLores" class="tab-btn" data-tab="lores" role="tab">LORE</button>
+        <button type="button" id="tabBrandings" class="tab-btn" data-tab="brandings" role="tab">BRANDING</button>
+        <button type="button" id="tabIdeas" class="tab-btn" data-tab="ideas" role="tab">CONTENT IDEAS</button>
+        <button type="button" id="tabCollabs" class="tab-btn" data-tab="collabs" role="tab">COLLABORATIONS</button>
+      </div>
+
+      <div class="arch-toolbar">
+        <input type="search" id="archSearch" class="input-ctrl" placeholder="Search VTuber name, ID, note..." />
+        <select id="archArchetypeFilter" class="input-ctrl"></select>
+        <select id="archThemeFilter" class="input-ctrl"></select>
+        <select id="archCategoryFilter" class="input-ctrl"></select>
+        <select id="archSort" class="input-ctrl">
+          <option value="newest">Sort: Newest</option>
+          <option value="name_asc">Name (A &rarr; Z)</option>
+          <option value="name_desc">Name (Z &rarr; A)</option>
+          <option value="rarity_desc">Rarity (Highest)</option>
+          <option value="rarity_asc">Rarity (Lowest)</option>
+        </select>
+        <label class="lock-chip fav-filter-chip"><input type="checkbox" id="archFavOnly" /> ★ Favourites Only</label>
+      </div>
+
+      <div id="archiveEditPanel" class="edit-panel hidden">
+        <h3 class="edit-title">EDIT SAVED ARCHIVE ENTRY (<span id="editEntryId"></span>)</h3>
+        <div class="controls-grid controls-grid-2">
+          <div class="control-group">
+            <label for="editNameInput">Entry Name</label>
+            <input type="text" id="editNameInput" class="input-ctrl" />
+          </div>
+          <div class="control-group">
+            <label for="editNoteInput">Creator Note / Tag</label>
+            <input type="text" id="editNoteInput" class="input-ctrl" placeholder="Debut wave, agency concept, art note..." />
+          </div>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnSaveArchiveEdit" class="btn btn-xs btn-emerald">SAVE CHANGES</button>
+          <button type="button" id="btnCancelArchiveEdit" class="btn btn-xs btn-ghost">CANCEL</button>
+        </div>
+      </div>
+
+      <div id="archiveList" class="arch-grid"></div>
+    </section>
+
+    <!-- 13. VTUBER COMPARISON -->
+    <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VTUBER COMPARISON</h2>
+          <p class="panel-sub">Compare two virtual creators side by side across 10 creative dimensions—highlighting similarities and differences with no universal winner.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareSaved" class="btn btn-xs btn-gold">COMPARE TWO SAVED</button>
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-primary">CURRENT VS RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Save profiles in Virtual Talent Archive and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT VTUBER RNG</h2>
+      <p>
+        <strong>VTUBER RNG</strong> (Generator #19 / Phase 21) is a standalone fictional virtual creator concept generator inside
+        <strong>RNGHub</strong>, created by <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. All generated identities,
+        avatars, lore, schedules, branding, and milestones are purely fictional creative concepts stored locally under
+        isolated <code>vtuberRNG_*</code> <code>LocalStorage</code> keys.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>VTUBER RNG v1.0.0 &middot; Virtual Creator &amp; VTuber Concept Generator</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered by dependency, cache-busted ?v=1.0.0) -->
+  <script src="js/vtuberData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/comparison.js?v=1.0.0"></script>
+  <script src="js/archive.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

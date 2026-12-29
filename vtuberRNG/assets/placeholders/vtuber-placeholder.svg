@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="crispEdges">
+  <!-- VTUBER RNG Default Pixel-Art Avatar Placeholder -->
+  <rect width="256" height="256" fill="#09070F"/>
+  <!-- Pixel Grid Backdrop -->
+  <rect x="8" y="8" width="240" height="240" fill="#130D22" stroke="#D4AF37" stroke-width="4"/>
+  <rect x="16" y="16" width="224" height="224" fill="none" stroke="#3E2A63" stroke-width="2"/>
+  <!-- Starry Pixel Dots -->
+  <rect x="34" y="34" width="6" height="6" fill="#F5D76E"/>
+  <rect x="214" y="42" width="6" height="6" fill="#C084FC"/>
+  <rect x="48" y="102" width="4" height="4" fill="#38BDF8"/>
+  <rect x="206" y="114" width="4" height="4" fill="#F5D76E"/>
+  <!-- Floating Halo Ring -->
+  <rect x="88" y="32" width="80" height="8" fill="#F5D76E"/>
+  <rect x="80" y="40" width="96" height="6" fill="#D4AF37" opacity="0.6"/>
+  <!-- Pixel Hair Silhouette -->
+  <rect x="76" y="56" width="104" height="20" fill="#3E2A63"/>
+  <rect x="64" y="76" width="128" height="64" fill="#4C2E7A"/>
+  <rect x="60" y="140" width="28" height="48" fill="#3E2A63"/>
+  <rect x="168" y="140" width="28" height="48" fill="#3E2A63"/>
+  <!-- Cat-Ear Headset Accessories -->
+  <rect x="72" y="48" width="16" height="16" fill="#D4AF37"/>
+  <rect x="168" y="48" width="16" height="16" fill="#D4AF37"/>
+  <rect x="52" y="96" width="16" height="36" fill="#F5D76E"/>
+  <rect x="188" y="96" width="16" height="36" fill="#F5D76E"/>
+  <!-- Holographic Avatar Face -->
+  <rect x="84" y="84" width="88" height="68" fill="#231838"/>
+  <rect x="98" y="106" width="16" height="20" fill="#38BDF8"/>
+  <rect x="102" y="110" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="142" y="106" width="16" height="20" fill="#C084FC"/>
+  <rect x="146" y="110" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="118" y="136" width="20" height="6" fill="#F5D76E"/>
+  <!-- Outfit Shoulders -->
+  <rect x="68" y="160" width="120" height="56" fill="#2E1A47"/>
+  <rect x="108" y="160" width="40" height="56" fill="#191228"/>
+  <rect x="116" y="168" width="24" height="12" fill="#D4AF37"/>
+  <!-- Equalizer Audio Bars -->
+  <rect x="32" y="206" width="10" height="22" fill="#38BDF8"/>
+  <rect x="46" y="196" width="10" height="32" fill="#C084FC"/>
+  <rect x="60" y="212" width="10" height="16" fill="#F5D76E"/>
+  <rect x="186" y="212" width="10" height="16" fill="#F5D76E"/>
+  <rect x="200" y="196" width="10" height="32" fill="#C084FC"/>
+  <rect x="214" y="206" width="10" height="22" fill="#38BDF8"/>
+  <!-- Bottom Tag -->
+  <text x="128" y="238" text-anchor="middle" fill="#F5D76E" font-family="monospace" font-size="11" font-weight="bold">VTUBER AVATAR PLACEHOLDER</text>
+</svg>

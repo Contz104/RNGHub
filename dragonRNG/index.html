@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON RNG — Legends Are Born With Wings | RNGHub</title>
+  <meta name="description" content="DRAGON RNG is a standalone dark fantasy RPG dragon archive & generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/dragon-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#homeSection" class="brand-link">
+        <img src="assets/icons/dragon-icon.svg" alt="DRAGON RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">DRAGON RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // GENERATOR #15</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="DRAGON RNG sections">
+        <a href="#generatorSection">Generator</a>
+        <a href="#profileSection">Profile</a>
+        <a href="#appearanceSection">Body</a>
+        <a href="#elementSection">Element</a>
+        <a href="#abilitiesSection">Abilities</a>
+        <a href="#statsSection">Stats</a>
+        <a href="#loreSection">Lore</a>
+        <a href="#eggSection">Eggs</a>
+        <a href="#lineageSection">Lineage</a>
+        <a href="#pairSection">Pairs</a>
+        <a href="#comparisonSection">Compare</a>
+        <a href="#aiSection">AI Art</a>
+        <a href="#cardPreviewSection">Card</a>
+        <a href="#compendiumSection">Compendium</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. DRAGON RNG HOME -->
+    <section id="homeSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB DRACONIC ARCHIVE &middot; PHASE 17 &middot; GENERATOR #15</div>
+      <h1 class="hero-title">DRAGON RNG</h1>
+      <p class="hero-tagline">&ldquo;Legends Are Born With Wings.&rdquo;</p>
+      <p class="hero-desc">
+        Summon original fictional dragons across 18 distinct species, 18 elemental affinities, compatible age and size scales,
+        9 weighted rarities, 9 independent power ranks, 9 balanced RPG statistics, dragon eggs, ancestral lineages,
+        worldbuilding dragon pairs, optional free AI pixel artwork, and collectible PNG / PDF profile cards.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="btnHeroGenerate" class="btn btn-gold">SUMMON RANDOM DRAGON</button>
+        <button type="button" id="btnHeroEgg" class="btn btn-primary">GENERATE DRAGON EGG</button>
+        <button type="button" id="btnHeroPair" class="btn btn-secondary">GENERATE DRAGON PAIR</button>
+        <a href="#compendiumSection" id="btnHeroCompendium" class="btn btn-ghost">OPEN COMPENDIUM</a>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. DRAGON GENERATOR -->
+    <section id="generatorSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON GENERATOR</h2>
+          <p class="panel-sub">Set optional filters, lock key draconic traits, summon multi-dragon flights, or reroll individual sections.</p>
+        </div>
+        <span class="pixel-tag">18 SPECIES &middot; 18 ELEMENTS &middot; 9 RARITIES</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="speciesFilter">Dragon Species</label>
+          <select id="speciesFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="elementFilter">Primary Element</label>
+          <select id="elementFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="ageFilter">Age Category</label>
+          <select id="ageFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="batchCount">Multi-Dragon Flight</label>
+          <select id="batchCount" class="input-ctrl">
+            <option value="3">3 Dragons</option>
+            <option value="5">5 Dragons</option>
+            <option value="10">10 Dragons</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Lock Bar -->
+      <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Power Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockAge" /> Age / Size</label>
+        <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> Habitat</label>
+      </div>
+
+      <!-- Primary Generator Controls -->
+      <div class="btn-row">
+        <button type="button" id="btnGenerate" class="btn btn-gold">GENERATE DRAGON</button>
+        <button type="button" id="btnRegenerateAll" class="btn btn-primary">REGENERATE ALL</button>
+        <button type="button" id="btnGenerateBatch" class="btn btn-secondary">GENERATE MULTIPLE DRAGONS</button>
+        <button type="button" id="btnSaveCompendium" class="btn btn-emerald">SAVE TO DRAGON COMPENDIUM</button>
+        <button type="button" id="btnCopyProfile" class="btn btn-ghost">COPY FULL PROFILE</button>
+        <button type="button" id="btnResetGenerator" class="btn btn-danger">RESET GENERATOR</button>
+      </div>
+
+      <!-- Individual Section Randomizers -->
+      <div class="sub-action-bar">
+        <span class="sub-action-label">RANDOMIZE SECTION:</span>
+        <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
+        <button type="button" id="btnRandAppearance" class="btn btn-xs btn-ghost">Appearance</button>
+        <button type="button" id="btnRandElement" class="btn btn-xs btn-ghost">Element</button>
+        <button type="button" id="btnRandAbilities" class="btn btn-xs btn-ghost">Abilities</button>
+        <button type="button" id="btnRandPersonality" class="btn btn-xs btn-ghost">Personality</button>
+        <button type="button" id="btnRandHabitat" class="btn btn-xs btn-ghost">Habitat</button>
+        <button type="button" id="btnRandStats" class="btn btn-xs btn-ghost">Statistics</button>
+        <button type="button" id="btnRandLore" class="btn btn-xs btn-ghost">Lore</button>
+      </div>
+
+      <!-- Batch Tray -->
+      <div id="batchPanel" class="batch-panel hidden">
+        <div class="batch-head">
+          <h3>MULTI-DRAGON FLIGHT BATCH</h3>
+          <button type="button" id="btnClearBatch" class="btn btn-xs btn-ghost">DISMISS BATCH</button>
+        </div>
+        <div id="batchList" class="batch-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. DRAGON PROFILE -->
+    <section id="profileSection" class="panel rarity-framed">
+      <div class="profile-banner">
+        <div class="badge-strip">
+          <span id="rarityBadge" class="rarity-badge">LEGENDARY</span>
+          <span id="rankBadge" class="rank-badge">RANK S</span>
+          <span id="elementBadge" class="elem-badge">FIRE</span>
+          <span id="ageSizeBadge" class="id-badge">ADULT · LARGE</span>
+          <span id="dragonIdBadge" class="id-badge">DRG-0000</span>
+        </div>
+        <h2 id="dragonTitleHeading" class="dragon-name-heading">Awakening Dragon...</h2>
+        <p id="dragonSubtitle" class="dragon-subtitle">Press GENERATE DRAGON to summon a fictional legend.</p>
+      </div>
+
+      <div class="dossier-grid dossier-grid-3">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>DRAGON IDENTITY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="identityBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>PERSONALITY &amp; BEHAVIOUR</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="personalityBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>HABITAT &amp; TERRITORY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="habitatBody" class="dossier-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. PHYSICAL APPEARANCE -->
+    <section id="appearanceSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PHYSICAL APPEARANCE</h2>
+          <p class="panel-sub">Anatomy, wingspan, scale colouring, horn crown, tail, claws, and elemental aura.</p>
+        </div>
+      </div>
+      <div id="appearanceGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 5. ELEMENTAL AFFINITY -->
+    <section id="elementSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ELEMENTAL AFFINITY</h2>
+          <p class="panel-sub">Primary and optional secondary affinities shaping scales, breath, habitat, and lore.</p>
+        </div>
+        <span id="elementTagSummary" class="pixel-tag">ELEMENT</span>
+      </div>
+      <div id="elementCardsGrid" class="element-cards-grid"></div>
+    </section>
+
+    <!-- 6. DRAGON ABILITIES -->
+    <section id="abilitiesSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON ABILITIES</h2>
+          <p class="panel-sub">Fictional RPG breath attacks, movement, passive traits, ultimate arts, and weaknesses.</p>
+        </div>
+      </div>
+      <div id="abilitiesGrid" class="abilities-grid"></div>
+    </section>
+
+    <!-- 7. DRAGON STATISTICS -->
+    <section id="statsSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON STATISTICS</h2>
+          <p class="panel-sub">9 balanced RPG attributes shaped by species, age, size, rarity, and independent power rank.</p>
+        </div>
+        <span id="statsSummaryBadge" class="pixel-tag">AVG 0</span>
+      </div>
+      <div id="statsGrid" class="stats-grid"></div>
+    </section>
+
+    <!-- 8. DRAGON LORE -->
+    <section id="loreSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON HISTORY &amp; LORE</h2>
+          <p class="panel-sub">Origin, bloodline records, legendary achievements, famous battles, hidden secrets, and prophecies.</p>
+        </div>
+      </div>
+      <div id="loreGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 9. DRAGON EGG GENERATOR -->
+    <section id="eggSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON EGG GENERATOR</h2>
+          <p class="panel-sub">Discover mystical dragon eggs matching their predicted species and element — and hatch them into live Hatchlings.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateEgg" class="btn btn-gold">GENERATE DRAGON EGG</button>
+          <button type="button" id="btnHatchEgg" class="btn btn-primary hidden">HATCH PREDICTION</button>
+        </div>
+      </div>
+      <div id="eggContainer">
+        <div class="empty-state">Click <strong>GENERATE DRAGON EGG</strong> to discover a mysterious clutch with matching elemental signature and species prediction.</div>
+      </div>
+    </section>
+
+    <!-- 10. DRAGON LINEAGE GENERATOR -->
+    <section id="lineageSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON LINEAGE GENERATOR</h2>
+          <p class="panel-sub">Trace ancient dragon families, bloodline abilities, generational epochs, legendary ancestors, and bloodline secrets.</p>
+        </div>
+        <button type="button" id="btnGenerateLineage" class="btn btn-primary">GENERATE LINEAGE</button>
+      </div>
+      <div id="lineageContainer">
+        <div class="empty-state">Click <strong>GENERATE LINEAGE</strong> to unveil an ancestral draconic house tied to the skies.</div>
+      </div>
+    </section>
+
+    <!-- 11. DRAGON PAIR GENERATOR -->
+    <section id="pairSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON PAIR GENERATOR</h2>
+          <p class="panel-sub">Worldbuilding generator pairing two dragons as allies, rivals, kin, or sanctuary co-guardians (not a romance simulator).</p>
+        </div>
+        <button type="button" id="btnGeneratePair" class="btn btn-secondary">GENERATE DRAGON PAIR</button>
+      </div>
+      <div id="pairContainer">
+        <div class="empty-state">Click <strong>GENERATE DRAGON PAIR</strong> to weave shared history, elemental synergy, and combined lore for two dragons.</div>
+      </div>
+    </section>
+
+    <!-- 12. DRAGON COMPARISON -->
+    <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON COMPARISON</h2>
+          <p class="panel-sub">Compare two dragons across Species, Age, Size, Rarity, Element, Abilities, all 9 Statistics, and Power Rank.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or press <strong>COMPARE B</strong> on any dragon in your Compendium.</div>
+      </div>
+    </section>
+
+    <!-- 13. AI DRAGON IMAGE GENERATOR -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI DRAGON IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic 2D pixel-art illustrations (no API key, 45s cooldown) across 5 styles. Never modifies dragon stats or lore.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div id="artFrame" class="art-frame">
+            <img id="dragonArtImg" src="assets/placeholders/dragon-placeholder.svg" alt="Generated pixel-art dragon illustration" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art dragon placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Canvas Export Blocked by Remote CORS</strong>
+            <p>Use PRINT / SAVE PDF (includes AI artwork) or export PNG with the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="imageStyleSelect">Artwork Style (5 Modes)</label>
+            <select id="imageStyleSelect" class="input-ctrl">
+              <option value="portrait" selected>Dragon Portrait</option>
+              <option value="sprite">Full Body Dragon Sprite</option>
+              <option value="battle">Dragon Battle Artwork</option>
+              <option value="legendary">Legendary Dragon Illustration</option>
+              <option value="egg">Dragon Egg Illustration</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE IMAGE</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-primary">REGENERATE IMAGE</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE SAVED UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/*" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Storage: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (isolated <code>dragonRNG_uploads</code>).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED AI PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. DRAGON PROFILE CARD -->
+    <section id="cardPreviewSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">DRAGON PROFILE CARD EXPORT</h2>
+          <p class="panel-sub">Download a crisp 900&times;1280 PNG collectible dragon card or print/save a formatted PDF dossier.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnExportPng" class="btn btn-gold">DOWNLOAD PNG</button>
+          <button type="button" id="btnExportPdf" class="btn btn-primary">PRINT / SAVE PDF</button>
+          <button type="button" id="btnCardSaveCompendium" class="btn btn-emerald">SAVE TO COMPENDIUM</button>
+          <button type="button" id="btnCardCopyProfile" class="btn btn-ghost">COPY PROFILE</button>
+        </div>
+      </div>
+      <div id="profileCardPreview" class="collectible-card"></div>
+    </section>
+
+    <!-- 15. DRAGON COMPENDIUM -->
+    <section id="compendiumSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON COMPENDIUM</h2>
+          <p class="panel-sub">Search, filter, star favourites, inspect, compare, or delete recorded dragons saved in local storage.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="compendiumCountBadge" class="pixel-tag">0 / 0 DRAGONS</span>
+          <button type="button" id="btnClearCompendium" class="btn btn-xs btn-danger">CLEAR COMPENDIUM</button>
+        </div>
+      </div>
+
+      <div class="comp-toolbar">
+        <input type="search" id="compSearch" class="input-ctrl" placeholder="Search name, species, territory, ID..." />
+        <select id="compSpeciesFilter" class="input-ctrl"></select>
+        <select id="compRarityFilter" class="input-ctrl"></select>
+        <select id="compElementFilter" class="input-ctrl"></select>
+        <select id="compAgeFilter" class="input-ctrl"></select>
+        <select id="compRankFilter" class="input-ctrl"></select>
+        <select id="compSort" class="input-ctrl">
+          <option value="newest">Sort: Newest</option>
+          <option value="name_asc">Name (A &rarr; Z)</option>
+          <option value="name_desc">Name (Z &rarr; A)</option>
+          <option value="rarity_desc">Rarity (Highest)</option>
+          <option value="rarity_asc">Rarity (Lowest)</option>
+        </select>
+        <label class="lock-chip fav-filter-chip"><input type="checkbox" id="compFavOnly" /> ★ Favourites Only</label>
+      </div>
+
+      <div id="compendiumList" class="comp-grid"></div>
+    </section>
+
+    <!-- 16. ABOUT DRAGON RNG -->
+    <section id="aboutSection" class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT DRAGON RNG</h2>
+      <p>
+        <strong>DRAGON RNG</strong> is Generator #15 inside the <strong>RNGHub</strong> platform, built by
+        <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. It runs 100% client-side with zero paid APIs,
+        zero mandatory backend, isolated <code>LocalStorage</code> (<code>dragonRNG_*</code>), and GitHub Pages compatibility.
+      </p>
+      <p class="about-note">
+        <strong>Fantasy Worldbuilding Notice:</strong> All dragons, eggs, ancestral lineages, dragon pairs, abilities, and
+        prophecies are purely fictional RPG lore crafted for games, stories, and creative inspiration.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>DRAGON RNG v1.0.0 &middot; &ldquo;Legends Are Born With Wings.&rdquo;</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered by dependency, cache-busted ?v=1.0.0) -->
+  <script src="js/dragonData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/appearance.js?v=1.0.0"></script>
+  <script src="js/abilities.js?v=1.0.0"></script>
+  <script src="js/statistics.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/eggGenerator.js?v=1.0.0"></script>
+  <script src="js/lineageGenerator.js?v=1.0.0"></script>
+  <script src="js/pairGenerator.js?v=1.0.0"></script>
+  <script src="js/comparison.js?v=1.0.0"></script>
+  <script src="js/compendium.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

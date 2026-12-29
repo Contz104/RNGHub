@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANET RNG — Explore Worlds Beyond Imagination | RNGHub</title>
+  <meta name="description" content="PLANET RNG is a standalone sci-fi planetary & solar system generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/planet-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#homeSection" class="brand-link">
+        <img src="assets/icons/planet-icon.svg" alt="PLANET RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">PLANET RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // GENERATOR #14</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="PLANET RNG sections">
+        <a href="#generatorSection">Generator</a>
+        <a href="#overviewSection">Overview</a>
+        <a href="#astronomySection">Astronomy</a>
+        <a href="#envGeoSection">Env &amp; Geo</a>
+        <a href="#ecosystemSection">Lifeforms</a>
+        <a href="#civilizationSection">Civ</a>
+        <a href="#moonSection">Moons</a>
+        <a href="#mapSection">Map</a>
+        <a href="#solarSystemSection">Solar Sys</a>
+        <a href="#alienCivSection">Aliens</a>
+        <a href="#aiSection">AI Art</a>
+        <a href="#comparisonSection">Compare</a>
+        <a href="#galaxySection">Galaxy DB</a>
+        <a href="#cardPreviewSection">Card</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. PLANET RNG HOME -->
+    <section id="homeSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB EXPLORATION DATABASE &middot; PHASE 16 &middot; GENERATOR #14</div>
+      <h1 class="hero-title">PLANET RNG</h1>
+      <p class="hero-tagline">&ldquo;Explore Worlds Beyond Imagination.&rdquo;</p>
+      <p class="hero-desc">
+        Chart original fictional exoplanets, moons, and entire star systems with internally consistent astronomy,
+        climates, geography, rare planetary resources, ecosystems, civilizations, procedural 2D pixel-art exploration maps,
+        optional free AI planetary artwork, and exportable PNG / PDF survey cards.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="btnHeroGenerate" class="btn btn-gold">CHART NEW PLANET</button>
+        <button type="button" id="btnHeroSolar" class="btn btn-cyan">GENERATE SOLAR SYSTEM</button>
+        <button type="button" id="btnHeroAlien" class="btn btn-primary">ALIEN CIVILIZATION</button>
+        <a href="#galaxySection" id="btnHeroGalaxy" class="btn btn-ghost">OPEN GALAXY DATABASE</a>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. PLANET GENERATOR -->
+    <section id="generatorSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PLANET GENERATOR</h2>
+          <p class="panel-sub">Filter planet types, lock attributes, roll single or multi-world batches, or reroll individual sections.</p>
+        </div>
+        <span class="pixel-tag">17+ TYPES &middot; 8 RARITIES &middot; 9 RANKS</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="typeFilter">Planet Type Preference</label>
+          <select id="typeFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="batchCount">Multi-Planet Survey Batch</label>
+          <select id="batchCount" class="input-ctrl">
+            <option value="3">3 Planets</option>
+            <option value="5">5 Planets</option>
+            <option value="10">10 Planets</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Lock Bar -->
+      <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockType" /> Planet Type</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Exploration Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockStar" /> Star System</label>
+        <label class="lock-chip"><input type="checkbox" id="lockClimate" /> Climate</label>
+        <label class="lock-chip"><input type="checkbox" id="lockCivilization" /> Civilization Tier</label>
+      </div>
+
+      <!-- Primary Generator Controls -->
+      <div class="btn-row">
+        <button type="button" id="btnGenerate" class="btn btn-gold">GENERATE PLANET</button>
+        <button type="button" id="btnRegenerateAll" class="btn btn-cyan">REGENERATE ALL</button>
+        <button type="button" id="btnGenerateBatch" class="btn btn-primary">GENERATE MULTIPLE PLANETS</button>
+        <button type="button" id="btnSaveGalaxy" class="btn btn-emerald">SAVE TO GALAXY DATABASE</button>
+        <button type="button" id="btnCopyProfile" class="btn btn-ghost">COPY FULL PROFILE</button>
+        <button type="button" id="btnResetGenerator" class="btn btn-danger">RESET GENERATOR</button>
+      </div>
+
+      <!-- Individual Section Randomizers -->
+      <div class="sub-action-bar">
+        <span class="sub-action-label">RANDOMIZE SECTION:</span>
+        <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
+        <button type="button" id="btnRandAstronomy" class="btn btn-xs btn-ghost">Astronomy</button>
+        <button type="button" id="btnRandEnvironment" class="btn btn-xs btn-ghost">Environment</button>
+        <button type="button" id="btnRandGeography" class="btn btn-xs btn-ghost">Geography</button>
+        <button type="button" id="btnRandResources" class="btn btn-xs btn-ghost">Resources</button>
+        <button type="button" id="btnRandEcosystem" class="btn btn-xs btn-ghost">Ecosystem</button>
+        <button type="button" id="btnRandCivilization" class="btn btn-xs btn-ghost">Civilization</button>
+        <button type="button" id="btnRandMoons" class="btn btn-xs btn-ghost">Moons</button>
+        <button type="button" id="btnRandHistory" class="btn btn-xs btn-ghost">History &amp; Mystery</button>
+      </div>
+
+      <!-- Batch Tray -->
+      <div id="batchPanel" class="batch-panel hidden">
+        <div class="batch-head">
+          <h3>MULTI-PLANET SURVEY BATCH</h3>
+          <button type="button" id="btnClearBatch" class="btn btn-xs btn-ghost">DISMISS BATCH</button>
+        </div>
+        <div id="batchList" class="batch-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. PLANET OVERVIEW -->
+    <section id="overviewSection" class="panel rarity-framed">
+      <div class="profile-banner">
+        <div class="badge-strip">
+          <span id="rarityBadge" class="rarity-badge">RARE</span>
+          <span id="rankBadge" class="rank-badge">RANK C</span>
+          <span id="climateBadge" class="cyan-badge">TEMPERATE</span>
+          <span id="planetIdBadge" class="id-badge">PLN-0000</span>
+        </div>
+        <h2 id="planetTitleHeading" class="planet-name-heading">Scanning Sector...</h2>
+        <p id="planetSubtitle" class="planet-subtitle">Press GENERATE PLANET to chart a new fictional world.</p>
+      </div>
+
+      <div class="dossier-grid">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>PLANET IDENTITY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="identityBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>PLANETARY HISTORY &amp; MYSTERY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="historyBody" class="dossier-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. ASTRONOMICAL CHARACTERISTICS -->
+    <section id="astronomySection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ASTRONOMICAL CHARACTERISTICS</h2>
+          <p class="panel-sub">Host star telemetry, orbital mechanics, gravity, atmosphere, magnetosphere, rings, and moons.</p>
+        </div>
+        <span id="starSystemTag" class="pixel-tag">SYSTEM</span>
+      </div>
+      <div id="astronomyGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 5. ENVIRONMENT & GEOGRAPHY -->
+    <section id="envGeoSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ENVIRONMENT, GEOGRAPHY &amp; RESOURCES</h2>
+          <p class="panel-sub">Climate patterns, landforms, geographical overview, and fictional planetary mineral &amp; energy deposits.</p>
+        </div>
+      </div>
+
+      <div class="dossier-grid dossier-grid-3">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>ENVIRONMENT &amp; CLIMATE</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="environmentBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>GEOGRAPHY &amp; LANDMARKS</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="geographyBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>NATURAL RESOURCES</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="resourcesBody" class="dossier-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. LIFEFORMS & ECOSYSTEM -->
+    <section id="ecosystemSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">LIFEFORMS &amp; ECOSYSTEM</h2>
+          <p class="panel-sub">Original fictional organisms, food-chain balance, and adaptive evolutionary traits.</p>
+        </div>
+        <span id="ecosystemTypeTag" class="pixel-tag">BIOSPHERE</span>
+      </div>
+      <div id="ecosystemGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 7. CIVILIZATION EXPLORER -->
+    <section id="civilizationSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">CIVILIZATION EXPLORER</h2>
+          <p class="panel-sub">Sapient cultures, settlements, technology tiers, governance, and planetary status.</p>
+        </div>
+        <span id="civCategoryTag" class="pixel-tag">CIVILIZATION</span>
+      </div>
+      <div id="civilizationGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 8. MOON EXPLORER -->
+    <section id="moonSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MOON EXPLORER</h2>
+          <p class="panel-sub">Detailed orbital companions, surface terrain, and gravitational relationship to the parent world.</p>
+        </div>
+        <span id="moonCountTag" class="pixel-tag">0 MOONS</span>
+      </div>
+      <div id="moonsGrid" class="moons-grid"></div>
+    </section>
+
+    <!-- 9. PLANET MAP & EXPLORATION VIEW -->
+    <section id="mapSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PLANET MAP &amp; EXPLORATION VIEW</h2>
+          <p class="panel-sub">Switch between procedural 2D pixel-art orbital, surface, civilization, and resource scans.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnMapOverview" class="btn btn-xs btn-cyan">PLANET OVERVIEW</button>
+          <button type="button" id="btnMapSurface" class="btn btn-xs btn-ghost">SURFACE EXPLORATION</button>
+          <button type="button" id="btnMapCivilization" class="btn btn-xs btn-ghost">CIVILIZATION MAP</button>
+          <button type="button" id="btnMapResource" class="btn btn-xs btn-ghost">RESOURCE MAP</button>
+        </div>
+      </div>
+      <div class="map-stage">
+        <canvas id="planetMapCanvas" width="640" height="360" aria-label="Procedural pixel-art planetary exploration map"></canvas>
+      </div>
+      <div id="mapLegend" class="map-legend"></div>
+      <p class="map-disclaimer">
+        Note: Procedural 2D pixel-art exploration view for creative worldbuilding only — not a scientifically accurate planetary cartography simulation.
+      </p>
+    </section>
+
+    <!-- 10. SOLAR SYSTEM GENERATOR -->
+    <section id="solarSystemSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">SOLAR SYSTEM GENERATOR</h2>
+          <p class="panel-sub">Generate a complete multi-planet star system with ordered orbits, asteroid belts, comets, and shared history.</p>
+        </div>
+        <button type="button" id="btnGenerateSolarSystem" class="btn btn-cyan">GENERATE SOLAR SYSTEM</button>
+      </div>
+      <div id="solarSystemContainer">
+        <div class="empty-state">Click <strong>GENERATE SOLAR SYSTEM</strong> to chart a host star and 4–6 connected orbiting worlds you can inspect or save directly.</div>
+      </div>
+    </section>
+
+    <!-- 11. ALIEN CIVILIZATION GENERATOR -->
+    <section id="alienCivSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ALIEN CIVILIZATION GENERATOR</h2>
+          <p class="panel-sub">Standalone species &amp; society generator with physiology, architecture, language concepts, and chronicles.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateAlienCiv" class="btn btn-primary">GENERATE CIVILIZATION</button>
+          <button type="button" id="btnCopyAlienCiv" class="btn btn-xs btn-ghost">COPY CIVILIZATION</button>
+        </div>
+      </div>
+      <div id="alienCivContainer">
+        <div class="empty-state">Click <strong>GENERATE CIVILIZATION</strong> to create an original sapient species, language concept, and galactic history.</div>
+      </div>
+    </section>
+
+    <!-- 12. AI PLANET IMAGE GENERATOR -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI PLANET IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic pixel-art planetary illustrations (no API key, 45s cooldown) + prompt copy &amp; local upload. Never alters planet data.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div id="artFrame" class="art-frame">
+            <img id="planetArtImg" src="assets/placeholders/planet-placeholder.svg" alt="Generated planetary pixel artwork" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art planet placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Export Blocked by Remote CORS</strong>
+            <p>Use PRINT / SAVE PDF (includes AI artwork) or export PNG with the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="imageTypeSelect">Planetary Artwork Type (6 Styles)</label>
+            <select id="imageTypeSelect" class="input-ctrl">
+              <option value="overview" selected>Planet Overview</option>
+              <option value="surface">Planet Surface</option>
+              <option value="landscape">Alien Landscape</option>
+              <option value="civilization">Civilization / City</option>
+              <option value="moon">Planetary Moon</option>
+              <option value="ruins">Ancient Ruins</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE IMAGE</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-cyan">REGENERATE IMAGE</button>
+            <button type="button" id="btnUploadArt" class="btn btn-primary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE SAVED UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/*" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Quota: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (isolated <code>planetRNG_uploads</code>).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED AI PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. PLANET COMPARISON -->
+    <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PLANET COMPARISON</h2>
+          <p class="panel-sub">Compare two saved or generated planets side by side across Type, Gravity, Climate, Environment, Resources, Lifeforms, Civilization &amp; Rank.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-cyan">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any world in your Galaxy Database.</div>
+      </div>
+    </section>
+
+    <!-- 14. GALAXY DATABASE -->
+    <section id="galaxySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">GALAXY DATABASE</h2>
+          <p class="panel-sub">Search, filter, star favourites, inspect, compare, or delete cataloged worlds stored in isolated local storage.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="galaxyCountBadge" class="pixel-tag">0 / 0 PLANETS</span>
+          <button type="button" id="btnClearGalaxy" class="btn btn-xs btn-danger">CLEAR DATABASE</button>
+        </div>
+      </div>
+
+      <div class="db-toolbar">
+        <input type="search" id="dbSearch" class="input-ctrl" placeholder="Search name, designation, star, ID..." />
+        <select id="dbTypeFilter" class="input-ctrl"></select>
+        <select id="dbRarityFilter" class="input-ctrl"></select>
+        <select id="dbRankFilter" class="input-ctrl"></select>
+        <select id="dbClimateFilter" class="input-ctrl"></select>
+        <select id="dbCivFilter" class="input-ctrl"></select>
+        <select id="dbSort" class="input-ctrl">
+          <option value="newest">Sort: Newest</option>
+          <option value="name_asc">Name (A &rarr; Z)</option>
+          <option value="name_desc">Name (Z &rarr; A)</option>
+          <option value="rarity_desc">Rarity (Highest)</option>
+          <option value="rarity_asc">Rarity (Lowest)</option>
+        </select>
+        <label class="lock-chip fav-filter-chip"><input type="checkbox" id="dbFavOnly" /> ★ Favourites Only</label>
+      </div>
+
+      <div id="galaxyList" class="db-grid"></div>
+    </section>
+
+    <!-- 15. PLANET PROFILE CARD -->
+    <section id="cardPreviewSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">PLANET PROFILE CARD EXPORT</h2>
+          <p class="panel-sub">Download a crisp 900&times;1280 PNG expedition card or print/save a formatted PDF survey sheet.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnExportPng" class="btn btn-gold">DOWNLOAD PNG</button>
+          <button type="button" id="btnExportPdf" class="btn btn-cyan">PRINT / SAVE PDF</button>
+          <button type="button" id="btnCardSaveGalaxy" class="btn btn-emerald">SAVE TO GALAXY DB</button>
+          <button type="button" id="btnCardCopyProfile" class="btn btn-ghost">COPY PROFILE</button>
+        </div>
+      </div>
+      <div id="profileCardPreview" class="collectible-card"></div>
+    </section>
+
+    <!-- 16. ABOUT PLANET RNG -->
+    <section id="aboutSection" class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT PLANET RNG</h2>
+      <p>
+        <strong>PLANET RNG</strong> is Generator #14 inside the <strong>RNGHub</strong> collection, developed by
+        <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. It operates 100% client-side with zero paid APIs,
+        zero mandatory backend, isolated <code>LocalStorage</code> (<code>planetRNG_*</code>), and GitHub Pages compatibility.
+      </p>
+      <p class="about-note">
+        <strong>Worldbuilding Notice:</strong> All generated planets, astronomical figures, procedural pixel maps, ecosystems,
+        and alien civilizations are fictional creative content for games, stories, and entertainment.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>PLANET RNG v1.0.0 &middot; &ldquo;Explore Worlds Beyond Imagination.&rdquo;</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered by dependency, cache-busted ?v=1.0.0) -->
+  <script src="js/planetData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/astronomy.js?v=1.0.0"></script>
+  <script src="js/ecosystem.js?v=1.0.0"></script>
+  <script src="js/civilization.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/solarSystem.js?v=1.0.0"></script>
+  <script src="js/mapGenerator.js?v=1.0.0"></script>
+  <script src="js/comparison.js?v=1.0.0"></script>
+  <script src="js/galaxyDatabase.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "allies": [
+    "Cartographers' League of Aetherion",
+    "Order of the Silver Lantern",
+    "Harbor Pilots Union of Thaloria",
+    "Sanctuary Healers of Suncrest",
+    "Ironquill Smiths' Brotherhood",
+    "Watchers of the Northern Pass",
+    "Free Archivists of Ravencrest"
+  ],
+  "rivals": [
+    "The Gilded Talon Syndicate",
+    "Crimson Ledger Consortium",
+    "Obsidian Fang Mercenaries",
+    "High Spire Reformist Circle",
+    "Ironclad Salvage Company",
+    "Shadowveil Brokers of Veyrath"
+  ],
+  "neutrals": [
+    "The Amber Caravan Collective",
+    "Independent Maritime Court",
+    "Clockmakers' Assembly of Solmaria",
+    "Wandering Bards' Compact",
+    "Borderland Toll Wardens"
+  ],
+  "political": [
+    "Holds an advisory seat on the Municipal Guild Council",
+    "Maintains formal trade accords with three border baronies",
+    "Frequently consulted by regional magistrates on frontier safety",
+    "Preserves strict political neutrality to travel freely across borders",
+    "Negotiates collective charter protections for independent artisans"
+  ],
+  "royal": [
+    "Recognized by Royal Seal of Valdoria with annual ceremonial tribute",
+    "Informal correspondence with the Crown Archivist and Court Envoy",
+    "Independent of the throne, though respected for crisis assistance",
+    "Entrusted with escorting diplomatic delegations through wild territories",
+    "Cautious relationship with the High Court due to past charter disputes"
+  ],
+  "enemies": [
+    "The Hollow Crown Smugglers",
+    "Ash-Mask Relic Raiders",
+    "Rogue Bandit Coalition of the Bleak Wastes",
+    "Fractured Cult of the Silent Eclipse",
+    "Black-Sails Corsairs of the Outer Shoals"
+  ]
+}

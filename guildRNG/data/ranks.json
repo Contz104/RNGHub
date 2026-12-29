@@ -1,0 +1,83 @@
+{
+  "structures": {
+    "classic": {
+      "label": "Chartered Hall Hierarchy",
+      "ranks": [
+        { "title": "Founder", "role": "Original charter signatory & honorary patron" },
+        { "title": "Guild Master", "role": "Supreme executive overseeing contracts and treasury" },
+        { "title": "Vice Master", "role": "Deputy director coordinating chapter halls" },
+        { "title": "Elite Member", "role": "Handles S-tier expeditions and crisis dispatches" },
+        { "title": "Veteran", "role": "Mentors field squads and leads regional patrols" },
+        { "title": "Member", "role": "Full guild badge holder cleared for standard requests" },
+        { "title": "Apprentice", "role": "Supervised specialist training in core guild craft" },
+        { "title": "Recruit", "role": "Probationary initiate completing introductory trials" }
+      ],
+      "leaderRoles": ["Guild Master", "Vice Master", "Chief Quartermaster", "Veteran Captain"]
+    },
+    "martial": {
+      "label": "Regimental Command Chain",
+      "ranks": [
+        { "title": "Grandmaster", "role": "Supreme marshal commanding the entire order" },
+        { "title": "Commander", "role": "Leads regional garrisons and campaign strategy" },
+        { "title": "Captain", "role": "Directs active strike wings and bastion wards" },
+        { "title": "Elite Member", "role": "Decorated champion assigned to high-risk escorts" },
+        { "title": "Veteran", "role": "Seasoned defender anchoring squad formations" },
+        { "title": "Member", "role": "Sworn banner-bearer on active duty" },
+        { "title": "Recruit", "role": "Cadet undergoing discipline and arms drills" }
+      ],
+      "leaderRoles": ["Grandmaster", "High Commander", "Shield Captain", "Master of Arms"]
+    },
+    "arcane": {
+      "label": "Conclave Circle Structure",
+      "ranks": [
+        { "title": "Founder", "role": "Mythic arch-patron who inscribed the founding pact" },
+        { "title": "Grandmaster", "role": "Arch-Chancellor presiding over the high sanctum" },
+        { "title": "Vice Master", "role": "Keeper of Seals managing research vaults" },
+        { "title": "Senior Member", "role": "Circle Magus leading specialized arcane inquiry" },
+        { "title": "Elite Member", "role": "Field Warden stabilizing volatile phenomena" },
+        { "title": "Member", "role": "Licensed spellwright and archive contributor" },
+        { "title": "Apprentice", "role": "Acolyte studying under a senior mentor" }
+      ],
+      "leaderRoles": ["Grandmaster", "Vice Master", "Arch-Keeper", "Senior Magus"]
+    },
+    "syndicate": {
+      "label": "Directorate & Chapter Board",
+      "ranks": [
+        { "title": "Guild Master", "role": "Chair of the Grand Ledger and charter policy" },
+        { "title": "Vice Master", "role": "Director of Trade Routes and chapter arbitration" },
+        { "title": "Senior Member", "role": "Master artisan or senior factor owning a branch" },
+        { "title": "Veteran", "role": "Trusted inspector auditing quality and contracts" },
+        { "title": "Member", "role": "Certified journeyman operating under the guild seal" },
+        { "title": "Apprentice", "role": "Workshop trainee learning regulated techniques" },
+        { "title": "Recruit", "role": "Runner and hall assistant earning sponsorship" }
+      ],
+      "leaderRoles": ["Guild Master", "Vice Master", "Grand Treasurer", "Senior Factor"]
+    },
+    "shadow": {
+      "label": "Compartmentalized Cell Network",
+      "ranks": [
+        { "title": "Founder", "role": "Ghostly architect known only by a cipher mark" },
+        { "title": "Guild Master", "role": "Whisper-Broker coordinating independent cells" },
+        { "title": "Commander", "role": "Cell Handler managing safe-houses and intel" },
+        { "title": "Elite Member", "role": "Master operative trusted with silent recoveries" },
+        { "title": "Veteran", "role": "Field scout mapping city roofs and dead-drops" },
+        { "title": "Member", "role": "Sworn courier bound by the silent ledger" },
+        { "title": "Recruit", "role": "Lookout proving discretion before full induction" }
+      ],
+      "leaderRoles": ["Guild Master", "Cell Commander", "Cipher Master", "Quartermaster"]
+    },
+    "scholar": {
+      "label": "Collegiate Fellows Assembly",
+      "ranks": [
+        { "title": "Founder", "role": "Original benefactor who endowed the central library" },
+        { "title": "Guild Master", "role": "Dean of the Assembly overseeing fellowships" },
+        { "title": "Vice Master", "role": "Head Curator directing expeditions and grants" },
+        { "title": "Senior Member", "role": "Tenured Fellow publishing authoritative treatises" },
+        { "title": "Member", "role": "Field Researcher and licensed practitioner" },
+        { "title": "Apprentice", "role": "Junior Fellow assisting in labs and clinics" },
+        { "title": "Recruit", "role": "Scribe and catalog assistant" }
+      ],
+      "leaderRoles": ["Guild Master", "Vice Master", "Chief Archivist", "Senior Fellow"]
+    }
+  }
+}

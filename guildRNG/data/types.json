@@ -1,0 +1,164 @@
+{
+  "types": [
+    {
+      "name": "Adventurer Guild",
+      "classification": "Chartered Quest Hall",
+      "rankStyle": "classic",
+      "crestMotif": "crossed golden compass and compass-star shield emblem",
+      "specialties": ["Exploration", "Combat", "Monster Studies", "Treasure Recovery"],
+      "statBias": { "combatStrength": 10, "influence": 8, "wealth": 4, "reputation": 10, "intelligence": 4, "resources": 6, "memberLoyalty": 6, "organizationalStability": 8 }
+    },
+    {
+      "name": "Mercenary Guild",
+      "classification": "Contracted Martial Company",
+      "rankStyle": "martial",
+      "crestMotif": "iron battle-shield and crimson chevron banner",
+      "specialties": ["Combat", "Defence", "Hunting", "Transportation"],
+      "statBias": { "combatStrength": 18, "influence": 4, "wealth": 10, "reputation": -2, "intelligence": 2, "resources": 8, "memberLoyalty": 0, "organizationalStability": 2 }
+    },
+    {
+      "name": "Mage Association",
+      "classification": "Arcane Academic Body",
+      "rankStyle": "arcane",
+      "crestMotif": "levitating amethyst crystal framed by golden astrolabe rings",
+      "specialties": ["Magic", "Research", "Archaeology", "Diplomacy"],
+      "statBias": { "combatStrength": 8, "influence": 12, "wealth": 8, "reputation": 8, "intelligence": 16, "resources": 10, "memberLoyalty": 2, "organizationalStability": 6 }
+    },
+    {
+      "name": "Assassin Guild",
+      "classification": "Clandestine Shadow Syndicate",
+      "rankStyle": "shadow",
+      "crestMotif": "crescent obsidian raven wing over a hooded lantern seal",
+      "specialties": ["Intelligence", "Combat", "Hunting", "Treasure Recovery"],
+      "statBias": { "combatStrength": 14, "influence": 6, "wealth": 8, "reputation": -12, "intelligence": 18, "resources": 4, "memberLoyalty": 4, "organizationalStability": -4 }
+    },
+    {
+      "name": "Knight Order",
+      "classification": "Sworn Chivalric Brotherhood",
+      "rankStyle": "martial",
+      "crestMotif": "ornate gilded kite shield beneath a sovereign laurel crown",
+      "specialties": ["Defence", "Combat", "Diplomacy", "Exploration"],
+      "statBias": { "combatStrength": 16, "influence": 12, "wealth": 4, "reputation": 14, "intelligence": 2, "resources": 6, "memberLoyalty": 14, "organizationalStability": 12 }
+    },
+    {
+      "name": "Merchant Guild",
+      "classification": "Chartered Trade Consortium",
+      "rankStyle": "syndicate",
+      "crestMotif": "golden balanced scales and crowned coin medallion",
+      "specialties": ["Trading", "Transportation", "Diplomacy", "Crafting"],
+      "statBias": { "combatStrength": -8, "influence": 16, "wealth": 22, "reputation": 8, "intelligence": 10, "resources": 16, "memberLoyalty": 2, "organizationalStability": 10 }
+    },
+    {
+      "name": "Explorer Guild",
+      "classification": "Cartographic Expedition Society",
+      "rankStyle": "classic",
+      "crestMotif": "antique brass compass rose and twin mountain peaks emblem",
+      "specialties": ["Exploration", "Archaeology", "Transportation", "Treasure Recovery"],
+      "statBias": { "combatStrength": 4, "influence": 6, "wealth": 4, "reputation": 10, "intelligence": 12, "resources": 10, "memberLoyalty": 10, "organizationalStability": 6 }
+    },
+    {
+      "name": "Alchemist Guild",
+      "classification": "Transmutation & Apothecary Guild",
+      "rankStyle": "scholar",
+      "crestMotif": "glowing emerald alembic flask encircled by golden runes",
+      "specialties": ["Crafting", "Research", "Healing", "Magic"],
+      "statBias": { "combatStrength": -2, "influence": 6, "wealth": 12, "reputation": 6, "intelligence": 14, "resources": 14, "memberLoyalty": 4, "organizationalStability": 6 }
+    },
+    {
+      "name": "Hunter Guild",
+      "classification": "Wilderness Tracker Lodge",
+      "rankStyle": "classic",
+      "crestMotif": "silver stag antlers framing a golden crescent bow",
+      "specialties": ["Hunting", "Monster Studies", "Exploration", "Combat"],
+      "statBias": { "combatStrength": 12, "influence": 2, "wealth": 4, "reputation": 8, "intelligence": 6, "resources": 8, "memberLoyalty": 10, "organizationalStability": 6 }
+    },
+    {
+      "name": "Healer Association",
+      "classification": "Sanctuary Medical Order",
+      "rankStyle": "scholar",
+      "crestMotif": "radiant golden chalice blooming with emerald laurel leaves",
+      "specialties": ["Healing", "Research", "Diplomacy", "Magic"],
+      "statBias": { "combatStrength": -10, "influence": 10, "wealth": 4, "reputation": 18, "intelligence": 12, "resources": 10, "memberLoyalty": 14, "organizationalStability": 12 }
+    },
+    {
+      "name": "Blacksmith Guild",
+      "classification": "Master Forge Brotherhood",
+      "rankStyle": "syndicate",
+      "crestMotif": "gilded anvil and glowing forge ember crest",
+      "specialties": ["Crafting", "Trading", "Defence", "Research"],
+      "statBias": { "combatStrength": 6, "influence": 8, "wealth": 14, "reputation": 12, "intelligence": 4, "resources": 18, "memberLoyalty": 10, "organizationalStability": 12 }
+    },
+    {
+      "name": "Thieves Guild",
+      "classification": "Underground Lock & Ledger Network",
+      "rankStyle": "shadow",
+      "crestMotif": "silver skeleton key draped in violet twilight mist",
+      "specialties": ["Intelligence", "Treasure Recovery", "Trading", "Exploration"],
+      "statBias": { "combatStrength": 2, "influence": 10, "wealth": 14, "reputation": -14, "intelligence": 16, "resources": 8, "memberLoyalty": 2, "organizationalStability": -2 }
+    },
+    {
+      "name": "Scholar Society",
+      "classification": "Collegiate Lore Foundation",
+      "rankStyle": "scholar",
+      "crestMotif": "open gilded chronicle book beneath a starry owl crest",
+      "specialties": ["Research", "Archaeology", "Diplomacy", "Monster Studies"],
+      "statBias": { "combatStrength": -10, "influence": 10, "wealth": 6, "reputation": 12, "intelligence": 20, "resources": 10, "memberLoyalty": 8, "organizationalStability": 12 }
+    },
+    {
+      "name": "Monster Research Guild",
+      "classification": "Bestiary Field Directorate",
+      "rankStyle": "scholar",
+      "crestMotif": "faceted amber lens beside a coiled wyvern silhouette",
+      "specialties": ["Monster Studies", "Research", "Hunting", "Exploration"],
+      "statBias": { "combatStrength": 8, "influence": 6, "wealth": 6, "reputation": 10, "intelligence": 16, "resources": 10, "memberLoyalty": 8, "organizationalStability": 6 }
+    },
+    {
+      "name": "Arcane Order",
+      "classification": "Esoteric Spellcraft Covenant",
+      "rankStyle": "arcane",
+      "crestMotif": "floating violet prism surrounded by geometric starlight rings",
+      "specialties": ["Magic", "Research", "Defence", "Archaeology"],
+      "statBias": { "combatStrength": 10, "influence": 10, "wealth": 8, "reputation": 6, "intelligence": 18, "resources": 12, "memberLoyalty": 8, "organizationalStability": 8 }
+    },
+    {
+      "name": "Royal Guard Organization",
+      "classification": "Crown Sovereign Regiment",
+      "rankStyle": "martial",
+      "crestMotif": "royal golden crown above an obsidian bastion shield",
+      "specialties": ["Defence", "Combat", "Diplomacy", "Intelligence"],
+      "statBias": { "combatStrength": 16, "influence": 18, "wealth": 12, "reputation": 14, "intelligence": 8, "resources": 14, "memberLoyalty": 16, "organizationalStability": 14 }
+    },
+    {
+      "name": "Adventurer Support Guild",
+      "classification": "Logistics & Quartermaster Union",
+      "rankStyle": "syndicate",
+      "crestMotif": "gilded lantern and supply satchel heraldic shield",
+      "specialties": ["Transportation", "Healing", "Crafting", "Trading"],
+      "statBias": { "combatStrength": -2, "influence": 8, "wealth": 12, "reputation": 14, "intelligence": 8, "resources": 18, "memberLoyalty": 12, "organizationalStability": 12 }
+    },
+    {
+      "name": "Treasure Hunter Guild",
+      "classification": "Relic Salvage Collective",
+      "rankStyle": "classic",
+      "crestMotif": "gleaming golden chest lid and amethyst gem emblem",
+      "specialties": ["Treasure Recovery", "Archaeology", "Exploration", "Trading"],
+      "statBias": { "combatStrength": 6, "influence": 6, "wealth": 16, "reputation": 2, "intelligence": 10, "resources": 10, "memberLoyalty": 4, "organizationalStability": 0 }
+    },
+    {
+      "name": "Ancient Guardian Order",
+      "classification": "Ancestral Relic Wardens",
+      "rankStyle": "arcane",
+      "crestMotif": "stone sentinel crown encircled by luminous gold runes",
+      "specialties": ["Defence", "Magic", "Archaeology", "Monster Studies"],
+      "statBias": { "combatStrength": 14, "influence": 10, "wealth": 6, "reputation": 12, "intelligence": 12, "resources": 10, "memberLoyalty": 18, "organizationalStability": 14 }
+    },
+    {
+      "name": "Independent Adventurer Company",
+      "classification": "Free Charter Band",
+      "rankStyle": "classic",
+      "crestMotif": "weathered gold-trimmed pennant with a rising star gem",
+      "specialties": ["Exploration", "Combat", "Treasure Recovery", "Hunting"],
+      "statBias": { "combatStrength": 10, "influence": 2, "wealth": 4, "reputation": 8, "intelligence": 6, "resources": 4, "memberLoyalty": 14, "organizationalStability": 4 }
+    }
+  ]
+}

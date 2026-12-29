@@ -1,0 +1,108 @@
+{
+  "hqNames": [
+    "Starless Spire Hall",
+    "The Gilded Bastion",
+    "Highwatch Keep",
+    "Lanternstone Citadel",
+    "Hall of the Unbroken Seal",
+    "Aetherport Chapterhouse",
+    "Obsidian Archway Lodge",
+    "Crownbridge Pavilion",
+    "Whispering Library Annex",
+    "Ironhearth Guildhouse",
+    "Moonlit Courtyard Manor",
+    "Suncrest Cloister"
+  ],
+  "hqLocations": [
+    "Capital of Valdoria",
+    "Harbor District of Thaloria",
+    "High Peaks of Frosthaven",
+    "Sky-Terraces of Aetherion",
+    "Emerald Canopy of Sylvanor",
+    "Sandstone Citadel of Solmaria",
+    "Lantern Quarter of Ravencrest",
+    "Underground Vaults of Khaz-Dorum",
+    "Crossroads Free City of Veyrath",
+    "Floating Spire of Vaelis"
+  ],
+  "statuses": [
+    "Active & Expanding",
+    "Established & Stable",
+    "Rebuilding After Recent Upheaval",
+    "Operating Under Royal Charter",
+    "Quietly Influential",
+    "Selective & Secretive",
+    "Preparing Major Expedition"
+  ],
+  "recruitmentStatuses": [
+    "Open Recruitment",
+    "Seasonal Trials Only",
+    "By Member Sponsorship Only",
+    "Selective Invitation Only",
+    "Temporarily Closed (Full Roster)"
+  ],
+  "requirements": [
+    "Pass a practical field trial and swear the Guild Code of Conduct.",
+    "Earn two signed endorsements from active Veterans or Senior Members.",
+    "Demonstrate mastery of at least one core guild specialty during review.",
+    "Complete three supervised probationary contracts without disciplinary marks.",
+    "Present an original thesis, crafted work, or verified expedition log."
+  ],
+  "restrictions": [
+    "Members may not accept contracts that violate guild neutrality treaties.",
+    "Unauthorized sharing of internal archive maps results in suspension.",
+    "Dual membership with rival guilds is strictly prohibited.",
+    "All recovered artifacts must be logged before private auction.",
+    "No member may invoke the guild seal for personal political vendettas."
+  ],
+  "financial": [
+    "Modest dues treasury supplemented by municipal service stipends",
+    "Steady contract commissions and guildhouse tavern revenues",
+    "Diversified trade-route shares, vault endowments, and royal grants",
+    "Deep continental reserves backed by rare relic appraisals and tolls",
+    "Self-sustaining craft workshops and licensed charter royalties"
+  ],
+  "equipment": [
+    "Standardized iron-and-leather expedition kits with guild signal flares",
+    "Masterwork forged gear, reinforced shields, and enchanted travel cloaks",
+    "Custom runic field instruments, weather-proof satchels, and wards",
+    "Specialized reconnaissance lenses, grappling gear, and cipher satchels",
+    "Healer kits, alchemical tonics, and calibrated survey astrolabes"
+  ],
+  "facilities": [
+    "Main contract hall, training yard, mess kitchen, and member dormitories",
+    "Multi-level archive vault, alchemy workshop, and secure stables",
+    "Warded sparring arena, map room, infirmary wing, and courier rookery",
+    "Fortified courtyard, master forge bays, and subterranean relic depository",
+    "Observatory dome, lecture cloister, and diplomatic reception chamber"
+  ],
+  "magical": [
+    "Emergency hearth-ward stones and basic message-sending crystals",
+    "Attuned ley-line beacon, scrying basin, and elemental containment jars",
+    "Resonant teleportation relay pad reserved for senior dispatches",
+    "Archival library of protective glyphs and licensed enchanting tables",
+    "Moonlit focus crystals powering automated perimeter lanterns"
+  ],
+  "research": [
+    "Field specimen desk and regional map-making studio",
+    "Dedicated bestiary scriptorium, mineral lab, and translation wing",
+    "Ancient artifact restoration benches and botanical greenhouse",
+    "Encrypted intelligence ledger room and historical chronicle stacks",
+    "Arcane resonance testing chamber with reinforced stone shielding"
+  ],
+  "transportation": [
+    "Reinforced supply wagons, swift relay horses, and river skiffs",
+    "Chartered coastal brigantines and mountain pack-caravan teams",
+    "Small fleet of gilded sky-skiffs docked at the rooftop spire",
+    "Network of hidden urban relay tunnels and fast messenger couriers",
+    "Armored convoy carriages with licensed cross-border waybills"
+  ],
+  "specialAssets": [
+    "An ancient stone charter granting tax-free shelter across three kingdoms",
+    "A living ledger that glows whenever a distant member signals distress",
+    "Exclusive mapping rights to the newly discovered Sunken Archipelago",
+    "A private sanctuary island used for recovery and strategic summits",
+    "A sealed vault containing three cataloged relics from the First Dawn",
+    "A centuries-old pact with highland griffon handlers for urgent dispatches"
+  ]
+}

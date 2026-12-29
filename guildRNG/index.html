@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUILD RNG — Fantasy Organization Generator | RNGHub</title>
+  <meta name="description" content="GUILD RNG by Starless Studio (CONTZ104). Generate established fantasy RPG guilds with leadership, rank hierarchies, specialties, stats, resources, lore, AI emblems, and PNG card/banner + PDF exports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.10" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.10" media="print" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <img src="assets/icons/guild-icon.svg" alt="GUILD RNG heraldic crest" width="32" height="32" class="pixel-img" />
+        <div>
+          <h1 class="brand-title">GUILD <span class="gold">RNG</span></h1>
+          <p class="brand-sub">RNGHUB // FANTASY CHARTER REGISTRY</p>
+        </div>
+      </div>
+      <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ BACK TO RNGHUB</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Hero Section -->
+    <section class="pixel-panel hero-panel no-print" aria-label="Introduction">
+      <div class="hero-content">
+        <span class="eyebrow">STARLESS STUDIO // PHASE 10 · ORGANIZATION GENERATOR</span>
+        <h2 class="hero-heading">CHARTER LEGENDARY <span class="gold">FANTASY GUILDS</span></h2>
+        <p class="hero-desc">
+          Generate established RPG organizations—from Adventurer Guilds and Knight Orders to Mage Associations and Shadow Syndicates—complete with internal rank structures, leadership rosters, 8 stats, resources, diplomatic ties, history, AI pixel-art emblems, collectible cards, and wide heraldic banners.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroGenerateBtn" class="btn btn-primary btn-lg">◆ GENERATE GUILD</button>
+          <a href="#vaultSection" class="btn btn-secondary">CHARTER VAULT</a>
+        </div>
+      </div>
+      <div class="hero-badge-box" aria-hidden="true">
+        <img src="assets/placeholders/guild-placeholder.svg" alt="" width="104" height="104" class="pixel-img" />
+        <span>20 TYPES · 15 SPECIALTIES · 7 RARITIES</span>
+      </div>
+    </section>
+
+    <!-- Generation Controls -->
+    <section class="pixel-panel controls-panel no-print" aria-label="Generation Controls">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CHARTER HALL</p>
+          <h3 class="panel-title">GENERATION MODE &amp; PARAMETERS</h3>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">RESET</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect" class="field-label">GENERATION MODE</label>
+          <select id="modeSelect" class="pixel-input">
+            <option value="random">Full Random</option>
+            <option value="type">Type Focused</option>
+            <option value="specialty">Specialization Focused</option>
+            <option value="rarity_hunt">Rarity Hunt</option>
+            <option value="custom">Custom Guild</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="typeControlWrap">
+          <label for="typeSelect" class="field-label">GUILD TYPE</label>
+          <select id="typeSelect" class="pixel-input"></select>
+        </div>
+
+        <div class="field-group hidden" id="specialtyControlWrap">
+          <label for="specialtySelect" class="field-label">PRIMARY SPECIALIZATION</label>
+          <select id="specialtySelect" class="pixel-input"></select>
+        </div>
+
+        <div class="field-group hidden" id="rarityControlWrap">
+          <label for="raritySelect" class="field-label">TARGET RARITY</label>
+          <select id="raritySelect" class="pixel-input"></select>
+        </div>
+      </div>
+
+      <div class="custom-grid hidden" id="customControlsWrap">
+        <div class="field-group">
+          <label for="hqLocationSelect" class="field-label">HEADQUARTERS LOCATION</label>
+          <select id="hqLocationSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="recruitmentSelect" class="field-label">RECRUITMENT STATUS</label>
+          <select id="recruitmentSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="customNameInput" class="field-label">CUSTOM GUILD NAME (OPTIONAL)</label>
+          <input type="text" id="customNameInput" class="pixel-input" maxlength="64" placeholder="Leave blank for random guild name" />
+        </div>
+      </div>
+
+      <p id="modeHint" class="mode-hint"></p>
+
+      <div class="control-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE GUILD</button>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="pixel-panel empty-state no-print" aria-live="polite">
+      <img src="assets/placeholders/guild-placeholder.svg" alt="Guild banner placeholder" width="84" height="84" class="pixel-img" />
+      <h3>NO GUILD CHARTERED YET</h3>
+      <p>Press <strong>GENERATE GUILD</strong> above to establish your first fantasy organization.</p>
+    </section>
+
+    <!-- Result Section (Printable Guild Charter) -->
+    <section id="resultSection" class="result-section hidden" aria-label="Generated Guild Profile">
+      <article id="guildCardFrame" class="pixel-panel guild-card rarity-common">
+        <!-- Header Bar -->
+        <div class="card-top-bar">
+          <div class="card-id-group">
+            <span class="guild-id" id="resId">GLD-0000-00000</span>
+            <span class="mode-chip" id="resModeTag">FULL RANDOM</span>
+            <span class="hunt-chip hidden" id="resHuntNote"></span>
+          </div>
+          <span class="rarity-badge" id="resRarityBadge">COMMON (40%)</span>
+        </div>
+
+        <!-- Primary Split: Emblem/Banner Artwork + Identity & Stats -->
+        <div class="card-hero-grid">
+          <!-- Artwork Column -->
+          <div class="artwork-column">
+            <div class="artwork-frame">
+              <span class="img-mode-badge" id="resImgBadge">DEFAULT PLACEHOLDER</span>
+              <img id="resArtImg" src="assets/placeholders/guild-placeholder.svg" alt="Guild emblem pixel-art" class="pixel-art-display" />
+              <div id="resArtLoading" class="art-loading hidden" role="status" aria-live="polite">
+                <div class="pixel-spinner" aria-hidden="true"></div>
+                <span>FORGING GUILD CREST...</span>
+              </div>
+            </div>
+            <p class="img-caption no-print" id="resImgCaption"></p>
+
+            <!-- Exactly Four Image Action Buttons -->
+            <div class="img-actions-grid no-print">
+              <button type="button" id="generateImgBtn" class="btn btn-primary btn-sm">GENERATE IMAGE</button>
+              <button type="button" id="regenerateImgBtn" class="btn btn-secondary btn-sm">REGENERATE IMAGE</button>
+              <button type="button" id="uploadImgBtn" class="btn btn-secondary btn-sm">UPLOAD IMAGE</button>
+              <button type="button" id="restoreDefaultImgBtn" class="btn btn-ghost btn-sm">RESTORE DEFAULT</button>
+            </div>
+            <input type="file" id="uploadImgInput" accept="image/*" class="hidden" aria-label="Upload custom guild emblem" />
+
+            <div class="upload-meta-row no-print">
+              <span id="uploadQuotaText" class="quota-text">Uploaded emblem slots: 0/10</span>
+              <button type="button" id="removeUploadBtn" class="btn btn-danger btn-xs hidden">REMOVE UPLOAD</button>
+            </div>
+
+            <p id="imgStatusText" class="img-status-msg no-print" role="status" aria-live="polite"></p>
+
+            <!-- CORS Fallback Notice Box -->
+            <div id="corsFallbackBox" class="cors-fallback-box hidden no-print" role="alert">
+              <p id="corsFallbackMsg"></p>
+              <div class="cors-fallback-actions">
+                <button type="button" id="exportFallbackPngBtn" class="btn btn-primary btn-xs">EXPORT WITH FALLBACK ART</button>
+                <button type="button" id="dismissCorsBtn" class="btn btn-ghost btn-xs">DISMISS</button>
+              </div>
+            </div>
+
+            <!-- Visible Prompt Box -->
+            <div class="prompt-box no-print">
+              <div class="prompt-head">
+                <label for="resPromptText" class="field-label">PIXEL-ART EMBLEM PROMPT</label>
+                <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-xs">COPY PROMPT</button>
+              </div>
+              <textarea id="resPromptText" class="pixel-textarea" rows="3" readonly></textarea>
+              <p class="provider-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown/IP). Copy prompt or upload custom crest anytime.</p>
+            </div>
+          </div>
+
+          <!-- Core Identity & Stats Column -->
+          <div class="identity-column">
+            <h2 class="guild-name" id="resName">Guild Name</h2>
+            <p class="guild-title-quote" id="resTitle">"Guild Motto"</p>
+            <p class="guild-type-line" id="resTypeClass">Adventurer Guild · Chartered Quest Hall</p>
+
+            <div class="pill-row" id="resSpecBadges"></div>
+
+            <div class="identity-meta-grid">
+              <div class="meta-cell meta-span-2">
+                <span class="meta-label">HEADQUARTERS</span>
+                <span class="meta-value" id="resHq">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">FOUNDED &amp; AGE</span>
+                <span class="meta-value" id="resFounded">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">CURRENT STATUS</span>
+                <span class="meta-value" id="resStatus">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">MEMBERSHIP</span>
+                <span class="meta-value" id="resMemberCounts">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">RECRUITMENT</span>
+                <span class="meta-value" id="resRecruitment">—</span>
+              </div>
+            </div>
+
+            <div class="sub-panel">
+              <h3 class="sub-title">ORGANIZATION ATTRIBUTES (1–100)</h3>
+              <div id="resStatBars" class="stat-bars-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Dossier Grid (align-items: start + + OPEN / − HIDE badges) -->
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">♛ LEADERSHIP &amp; MEMBERS</span>
+            </summary>
+            <div class="dossier-body">
+              <h4 class="mini-head">LEADERSHIP TEAM</h4>
+              <div id="resLeadershipList" class="member-grid"></div>
+
+              <h4 class="mini-head">NOTABLE MEMBERS</h4>
+              <div id="resNotableList" class="member-grid"></div>
+
+              <h4 class="mini-head">FOUNDING MEMBERS</h4>
+              <ul id="resFoundingMembers" class="lore-list"></ul>
+
+              <dl class="kv-list">
+                <dt>Membership Requirements</dt>
+                <dd id="resMemReq">—</dd>
+                <dt>Membership Restrictions</dt>
+                <dd id="resMemRestr">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">◈ INTERNAL RANK STRUCTURE</span>
+            </summary>
+            <div class="dossier-body">
+              <p class="struct-banner">MODEL: <strong id="resRankStructName">—</strong></p>
+              <ol id="resRankList" class="rank-list"></ol>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">◆ RESOURCES &amp; ASSETS</span>
+            </summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Financial Resources</dt>
+                <dd id="resResFin">—</dd>
+                <dt>Equipment</dt>
+                <dd id="resResEquip">—</dd>
+                <dt>Headquarters Facilities</dt>
+                <dd id="resResFac">—</dd>
+                <dt>Magical Resources</dt>
+                <dd id="resResMag">—</dd>
+                <dt>Research Facilities</dt>
+                <dd id="resResResearch">—</dd>
+                <dt>Transportation</dt>
+                <dd id="resResTrans">—</dd>
+                <dt>Special Assets</dt>
+                <dd id="resResSpecial">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">⚑ DIPLOMACY &amp; RELATIONSHIPS</span>
+            </summary>
+            <div class="dossier-body">
+              <h4 class="mini-head">ALLIED ORGANIZATIONS</h4>
+              <ul id="resRelAllies" class="lore-list"></ul>
+
+              <h4 class="mini-head">RIVAL GUILDS</h4>
+              <ul id="resRelRivals" class="lore-list"></ul>
+
+              <h4 class="mini-head">NEUTRAL ORGANIZATIONS</h4>
+              <ul id="resRelNeutrals" class="lore-list"></ul>
+
+              <dl class="kv-list">
+                <dt>Political Connections</dt>
+                <dd id="resRelPolitical">—</dd>
+                <dt>Royal Connections</dt>
+                <dd id="resRelRoyal">—</dd>
+              </dl>
+
+              <h4 class="mini-head">KNOWN ENEMIES</h4>
+              <ul id="resRelEnemies" class="lore-list"></ul>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">✦ HISTORY, ACHIEVEMENTS &amp; OBJECTIVES</span>
+            </summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Founder Background</dt>
+                <dd id="resFounderBg">—</dd>
+                <dt>Founding Story</dt>
+                <dd id="resFoundingStory">—</dd>
+                <dt>Greatest Achievement</dt>
+                <dd id="resAchievement">—</dd>
+                <dt>Biggest Failure</dt>
+                <dd id="resFailure">—</dd>
+              </dl>
+
+              <h4 class="mini-head">HISTORICAL EVENTS</h4>
+              <ul id="resHistEvents" class="lore-list"></ul>
+
+              <h4 class="mini-head">CURRENT OBJECTIVES</h4>
+              <ul id="resObjectives" class="lore-list"></ul>
+            </div>
+          </details>
+
+          <details class="dossier-card">
+            <summary class="dossier-summary">
+              <span class="summary-title">❖ TRADITIONS, RULES &amp; SECRETS</span>
+            </summary>
+            <div class="dossier-body">
+              <h4 class="mini-head">FAMOUS MEMBERS</h4>
+              <ul id="resFamousMembers" class="lore-list"></ul>
+
+              <div class="lore-note">
+                <strong>Internal Traditions:</strong> <span id="resTraditions">—</span>
+              </div>
+
+              <h4 class="mini-head">GUILD RULES</h4>
+              <ul id="resRules" class="lore-list"></ul>
+
+              <div class="secret-box">
+                <span class="secret-label">HIDDEN GUILD SECRET</span>
+                <p id="resSecret">—</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Export & Action Bar -->
+        <div class="result-actions no-print">
+          <button type="button" id="generateAgainBtn" class="btn btn-primary">◆ GENERATE AGAIN</button>
+          <button type="button" id="saveGuildBtn" class="btn btn-secondary">SAVE GUILD</button>
+          <button type="button" id="exportCardBtn" class="btn btn-secondary">EXPORT GUILD CARD</button>
+          <button type="button" id="exportBannerBtn" class="btn btn-secondary">EXPORT BANNER</button>
+          <button type="button" id="printPdfBtn" class="btn btn-secondary">PRINT / SAVE PDF</button>
+          <button type="button" id="copyProfileBtn" class="btn btn-ghost">COPY PROFILE</button>
+        </div>
+
+        <!-- Print-Only Branding Footer -->
+        <div class="print-only-footer">
+          <span>RNGHUB · GUILD RNG v1.0.0</span>
+          <span>STARLESS STUDIO // CONTZ104</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Saved Guilds & Generation History -->
+    <section id="vaultSection" class="pixel-panel archive-panel no-print" aria-label="Saved Guilds and History">
+      <div class="panel-head">
+        <div class="tab-bar" role="tablist">
+          <button type="button" id="tabSavedBtn" class="tab-btn is-active" role="tab">
+            SAVED GUILDS (<span id="savedCount">0</span>)
+          </button>
+          <button type="button" id="tabHistoryBtn" class="tab-btn" role="tab">
+            GENERATION HISTORY (<span id="historyCount">0</span>)
+          </button>
+        </div>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger btn-xs hidden">CLEAR HISTORY</button>
+      </div>
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>RNGHUB · GUILD RNG v1.0.0</span>
+    <span class="sep">◆</span>
+    <span>DEV: CONTZ104</span>
+    <span class="sep">◆</span>
+    <span>STARLESS STUDIO</span>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.10"></script>
+  <script src="js/storage.js?v=1.0.10"></script>
+  <script src="js/generator.js?v=1.0.10"></script>
+  <script src="js/image-generator.js?v=1.0.10"></script>
+  <script src="js/export.js?v=1.0.10"></script>
+  <script src="js/app.js?v=1.0.10"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <!-- Deep Obsidian Hall Backdrop -->
+  <rect width="128" height="128" fill="#0B0B0B"/>
+  <rect x="6" y="6" width="116" height="116" fill="#14101D"/>
+  <!-- Border Frame -->
+  <rect x="6" y="6" width="116" height="3" fill="#3B2559"/>
+  <rect x="6" y="119" width="116" height="3" fill="#3B2559"/>
+  <rect x="6" y="6" width="3" height="116" fill="#3B2559"/>
+  <rect x="119" y="6" width="3" height="116" fill="#3B2559"/>
+  <!-- Banner Horizontal Pole & Golden Finials -->
+  <rect x="22" y="18" width="84" height="4" fill="#D4AF37"/>
+  <rect x="16" y="16" width="6" height="8" fill="#F5D76E"/>
+  <rect x="106" y="16" width="6" height="8" fill="#F5D76E"/>
+  <!-- Hanging Heraldic Swallowtail Banner -->
+  <rect x="30" y="22" width="68" height="70" fill="#2B1742"/>
+  <rect x="34" y="22" width="60" height="66" fill="#3B1D5E"/>
+  <!-- Swallowtail Bottom Points -->
+  <rect x="30" y="92" width="24" height="12" fill="#2B1742"/>
+  <rect x="34" y="104" width="14" height="8" fill="#2B1742"/>
+  <rect x="74" y="92" width="24" height="12" fill="#2B1742"/>
+  <rect x="80" y="104" width="14" height="8" fill="#2B1742"/>
+  <!-- Banner Gold Side Trim -->
+  <rect x="30" y="22" width="3" height="78" fill="#D4AF37"/>
+  <rect x="95" y="22" width="3" height="78" fill="#D4AF37"/>
+  <!-- Golden Royal Crown Above Crest -->
+  <rect x="46" y="28" width="6" height="10" fill="#F5D76E"/>
+  <rect x="61" y="24" width="6" height="14" fill="#FFF7D6"/>
+  <rect x="76" y="28" width="6" height="10" fill="#F5D76E"/>
+  <rect x="46" y="36" width="36" height="6" fill="#D4AF37"/>
+  <!-- Central Heraldic Shield Crest (Chevron + Diamond Gem — ZERO Crosses) -->
+  <rect x="44" y="46" width="40" height="28" fill="#181126"/>
+  <rect x="48" y="74" width="32" height="8" fill="#181126"/>
+  <rect x="54" y="82" width="20" height="6" fill="#181126"/>
+  <rect x="60" y="88" width="8" height="4" fill="#D4AF37"/>
+  <!-- Shield Gold Frame -->
+  <rect x="44" y="46" width="40" height="3" fill="#D4AF37"/>
+  <rect x="44" y="46" width="3" height="28" fill="#D4AF37"/>
+  <rect x="81" y="46" width="3" height="28" fill="#D4AF37"/>
+  <!-- Inner Diamond Gem -->
+  <rect x="61" y="53" width="6" height="4" fill="#FFF7D6"/>
+  <rect x="57" y="57" width="14" height="6" fill="#C084FC"/>
+  <rect x="61" y="63" width="6" height="4" fill="#9333EA"/>
+  <!-- Twin Golden V-Chevron Wings -->
+  <rect x="49" y="68" width="6" height="4" fill="#D4AF37"/>
+  <rect x="55" y="72" width="6" height="4" fill="#F5D76E"/>
+  <rect x="67" y="72" width="6" height="4" fill="#F5D76E"/>
+  <rect x="73" y="68" width="6" height="4" fill="#D4AF37"/>
+  <!-- Decorative Side Stars -->
+  <rect x="18" y="56" width="4" height="4" fill="#D4AF37"/>
+  <rect x="106" y="56" width="4" height="4" fill="#D4AF37"/>
+  <rect x="18" y="76" width="3" height="3" fill="#9B6FD4"/>
+  <rect x="107" y="76" width="3" height="3" fill="#9B6FD4"/>
+</svg>

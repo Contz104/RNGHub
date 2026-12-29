@@ -1,0 +1,81 @@
+{
+  "rarities": [
+    {
+      "name": "Common",
+      "chance": 40,
+      "tier": 1,
+      "color": "#9A96A6",
+      "border": "#6F6B7A",
+      "badgeBg": "#1F1E26",
+      "statRange": [24, 58],
+      "memberRange": [18, 95],
+      "prestige": "Regional Local Guild"
+    },
+    {
+      "name": "Uncommon",
+      "chance": 25,
+      "tier": 2,
+      "color": "#4ADE80",
+      "border": "#22C55E",
+      "badgeBg": "#10281B",
+      "statRange": [32, 68],
+      "memberRange": [60, 240],
+      "prestige": "Well-Known Provincial Order"
+    },
+    {
+      "name": "Rare",
+      "chance": 16,
+      "tier": 3,
+      "color": "#60A5FA",
+      "border": "#3B82F6",
+      "badgeBg": "#10203A",
+      "statRange": [40, 76],
+      "memberRange": [150, 520],
+      "prestige": "Realm-Wide Recognized Institution"
+    },
+    {
+      "name": "Epic",
+      "chance": 10,
+      "tier": 4,
+      "color": "#C084FC",
+      "border": "#A855F7",
+      "badgeBg": "#241338",
+      "statRange": [48, 84],
+      "memberRange": [320, 1100],
+      "prestige": "Renowned Cross-Border Power"
+    },
+    {
+      "name": "Legendary",
+      "chance": 5,
+      "tier": 5,
+      "color": "#D4AF37",
+      "border": "#E5C158",
+      "badgeBg": "#2D2410",
+      "statRange": [54, 90],
+      "memberRange": [650, 2400],
+      "prestige": "Historic Continental Legend"
+    },
+    {
+      "name": "Mythic",
+      "chance": 3,
+      "tier": 6,
+      "color": "#F43F5E",
+      "border": "#FB7185",
+      "badgeBg": "#32101A",
+      "statRange": [58, 94],
+      "memberRange": [200, 3800],
+      "prestige": "Myth-Shrouded Fabled Organization"
+    },
+    {
+      "name": "Divine",
+      "chance": 1,
+      "tier": 7,
+      "color": "#FFF7D6",
+      "border": "#F5D76E",
+      "badgeBg": "#352C16",
+      "statRange": [62, 97],
+      "memberRange": [120, 5000],
+      "prestige": "Celestial Sovereign Covenant"
+    }
+  ]
+}

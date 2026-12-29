@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#0B0B0B"/>
+  <rect x="2" y="2" width="28" height="28" fill="#171222"/>
+  <rect x="2" y="2" width="28" height="2" fill="#D4AF37"/>
+  <rect x="2" y="28" width="28" height="2" fill="#D4AF37"/>
+  <rect x="2" y="2" width="2" height="28" fill="#D4AF37"/>
+  <rect x="28" y="2" width="2" height="28" fill="#D4AF37"/>
+  <!-- Golden Crown -->
+  <rect x="9" y="5" width="2" height="4" fill="#F5D76E"/>
+  <rect x="15" y="4" width="2" height="5" fill="#FFF7D6"/>
+  <rect x="21" y="5" width="2" height="4" fill="#F5D76E"/>
+  <rect x="9" y="8" width="14" height="2" fill="#D4AF37"/>
+  <!-- Heraldic Crest Shield (No Cross) -->
+  <rect x="8" y="11" width="16" height="10" fill="#4C1D95"/>
+  <rect x="10" y="21" width="12" height="3" fill="#3B1578"/>
+  <rect x="12" y="24" width="8" height="2" fill="#2E1065"/>
+  <rect x="14" y="26" width="4" height="1" fill="#D4AF37"/>
+  <!-- Shield Gold Trim -->
+  <rect x="8" y="11" width="16" height="2" fill="#D4AF37"/>
+  <rect x="8" y="11" width="2" height="10" fill="#D4AF37"/>
+  <rect x="22" y="11" width="2" height="10" fill="#D4AF37"/>
+  <!-- Inner Diamond Gem & V-Chevron -->
+  <rect x="15" y="14" width="2" height="2" fill="#FFF7D6"/>
+  <rect x="14" y="16" width="4" height="2" fill="#F5D76E"/>
+  <rect x="15" y="18" width="2" height="2" fill="#D4AF37"/>
+  <rect x="11" y="19" width="2" height="2" fill="#C084FC"/>
+  <rect x="19" y="19" width="2" height="2" fill="#C084FC"/>
+</svg>

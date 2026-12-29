@@ -1,0 +1,19 @@
+{
+  "specialties": [
+    { "name": "Combat", "focus": "frontline battle tactics, duel training, and siege readiness", "statBoost": { "combatStrength": 10, "memberLoyalty": 4 } },
+    { "name": "Exploration", "focus": "charting unmapped borders, coastal routes, and subterranean passages", "statBoost": { "intelligence": 6, "resources": 6 } },
+    { "name": "Magic", "focus": "ritual wards, ley-line channeling, and arcane counter-measures", "statBoost": { "intelligence": 10, "combatStrength": 4 } },
+    { "name": "Research", "focus": "archival scholarship, field experiments, and methodical cataloging", "statBoost": { "intelligence": 12, "organizationalStability": 4 } },
+    { "name": "Crafting", "focus": "masterwork forging, enchanting, and bespoke tool production", "statBoost": { "resources": 10, "wealth": 8 } },
+    { "name": "Trading", "focus": "long-distance caravans, fair brokerage, and market charters", "statBoost": { "wealth": 12, "influence": 8 } },
+    { "name": "Healing", "focus": "restorative alchemy, field triage, and sanctuary hospitality", "statBoost": { "reputation": 12, "memberLoyalty": 8 } },
+    { "name": "Hunting", "focus": "tracking dangerous quarry and protecting rural settlements", "statBoost": { "combatStrength": 8, "reputation": 6 } },
+    { "name": "Intelligence", "focus": "information brokerage, quiet reconnaissance, and cipher decoding", "statBoost": { "intelligence": 12, "influence": 8 } },
+    { "name": "Defence", "focus": "bastion fortification, escort duties, and civilian evacuation", "statBoost": { "combatStrength": 8, "organizationalStability": 10 } },
+    { "name": "Archaeology", "focus": "excavating lost civilizations and restoring ancient inscriptions", "statBoost": { "intelligence": 8, "reputation": 6 } },
+    { "name": "Monster Studies", "focus": "documenting creature habitats, migrations, and safe containment", "statBoost": { "intelligence": 10, "combatStrength": 4 } },
+    { "name": "Treasure Recovery", "focus": "recovering lost heirlooms, sunken cargo, and sealed vault relics", "statBoost": { "wealth": 10, "resources": 6 } },
+    { "name": "Diplomacy", "focus": "mediating realm treaties, guild arbitrations, and envoy escorts", "statBoost": { "influence": 12, "reputation": 10 } },
+    { "name": "Transportation", "focus": "rapid courier networks, airship docks, and guarded supply convoys", "statBoost": { "resources": 10, "wealth": 6 } }
+  ]
+}

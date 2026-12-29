@@ -1,0 +1,154 @@
+/* ==========================================================================
+   GUILD RNG — Clean Printable Charter / PDF Layout
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  .result-section {
+    display: block !important;
+  }
+
+  .guild-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2px solid #2b1742 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+  }
+
+  .card-top-bar {
+    border-bottom: 1px solid #cccccc !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .guild-id,
+  .rarity-badge,
+  .guild-name,
+  .guild-title-quote,
+  .guild-type-line,
+  .sub-title,
+  .summary-title,
+  .mini-head,
+  .kv-list dt,
+  .secret-label,
+  .rank-row strong,
+  .member-head strong {
+    color: #1c102d !important;
+  }
+
+  .rarity-badge,
+  .mode-chip,
+  .hunt-chip,
+  .spec-pill,
+  .member-rank,
+  .rank-tier {
+    background: #f4f1fa !important;
+    border: 1px solid #4c2d73 !important;
+    color: #1c102d !important;
+  }
+
+  .card-hero-grid {
+    grid-template-columns: 185px 1fr !important;
+    gap: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .artwork-frame {
+    border: 2px solid #2b1742 !important;
+    background: #14101d !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .img-mode-badge {
+    display: none !important;
+  }
+
+  .meta-cell,
+  .sub-panel,
+  .dossier-card,
+  .rank-row,
+  .member-card,
+  .lore-note,
+  .secret-box {
+    background: #faf9fc !important;
+    border-color: #cccccc !important;
+    color: #111111 !important;
+  }
+
+  .meta-value,
+  .stat-name,
+  .stat-val,
+  .rank-row p,
+  .member-card p,
+  .kv-list dd,
+  .lore-list,
+  .secret-box p {
+    color: #111111 !important;
+  }
+
+  .stat-track {
+    background: #e5e2ec !important;
+    border-color: #999999 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stat-fill {
+    background: #4c2d73 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .dossier-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .dossier-summary {
+    background: #efeaf7 !important;
+    padding: 7px 10px !important;
+  }
+
+  .dossier-summary::after {
+    display: none !important;
+  }
+
+  .dossier-card {
+    break-inside: avoid;
+  }
+
+  .print-only-footer {
+    display: flex !important;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid #cccccc;
+    font-weight: 700;
+    font-size: 10px;
+    color: #333333 !important;
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "prefixes": [
+    "Ashen", "Astral", "Aurelian", "Azure", "Blackthorn", "Bronze",
+    "Cinder", "Cobalt", "Crimson", "Dawn", "Dusk", "Ebon",
+    "Emerald", "Frost", "Gilded", "Golden", "Hollow", "Iron",
+    "Ivory", "Lunar", "Midnight", "Obsidian", "Opal", "Radiant",
+    "Sapphire", "Scarlet", "Shadow", "Silver", "Solar", "Starless",
+    "Storm", "Sunlit", "Twilight", "Valiant", "Velvet", "Verdant"
+  ],
+  "cores": [
+    "Aegis", "Banner", "Bastion", "Beacon", "Blade", "Chalice",
+    "Citadel", "Compass", "Covenant", "Crest", "Crown", "Falcon",
+    "Fang", "Flame", "Forge", "Gryphon", "Hammer", "Hearth",
+    "Horizon", "Keystone", "Lantern", "Laurel", "Loom", "Mantle",
+    "Owl", "Pact", "Phoenix", "Quill", "Raven", "Shield",
+    "Spire", "Stag", "Standard", "Vanguard", "Ward", "Wolf"
+  ],
+  "suffixes": [
+    "Guild", "Order", "Company", "Fellowship", "Syndicate",
+    "Brotherhood", "Association", "Conclave", "Compact", "League",
+    "Society", "Watch", "Covenant", "Union", "Circle", "Legion"
+  ],
+  "titles": [
+    "Keepers of the Frontier Road",
+    "Stewards of Forgotten Relics",
+    "Shield of the Starless Realm",
+    "Seekers Beyond the Horizon",
+    "Sentinels of the Midnight Watch",
+    "Architects of Trade and Trust",
+    "Guardians of the Ancient Accord",
+    "Chroniclers of the Uncharted Wilds",
+    "Heralds of the Golden Lantern",
+    "Vanguard of the Shattered Crown",
+    "Weavers of Arcane Balance",
+    "Defenders of the Quiet Hearth",
+    "Pathfinders of the Sunken Seas",
+    "Masters of Steel and Resonance"
+  ],
+  "memberFirst": [
+    "Aldric", "Alya", "Bram", "Caelum", "Dahlia", "Elowen",
+    "Fiora", "Garrick", "Hana", "Ivor", "Jorah", "Kaelen",
+    "Lyra", "Mirella", "Nadia", "Orin", "Petra", "Quentin",
+    "Rowan", "Seraphina", "Talen", "Ulric", "Valen", "Wren",
+    "Xander", "Yara", "Zane", "Isolde", "Corvus", "Soren"
+  ],
+  "memberLast": [
+    "Ashford", "Blackwood", "Brighthelm", "Coldwater", "Crestfall",
+    "Dawnbreaker", "Dunmore", "Fairwind", "Frostbane", "Goldleaf",
+    "Hawthorne", "Ironquill", "Larkspur", "Mooncrest", "Nightvale",
+    "Oakhart", "Ravensong", "Silverbrook", "Starling", "Stonehelm",
+    "Sunweaver", "Thornfield", "Vance", "Valemont", "Winterborn"
+  ],
+  "memberEpithets": [
+    "the Unwavering", "of the Quiet Lantern", "the Cartographer",
+    "the Iron-Handed", "of the Silver Ledger", "the Lorekeeper",
+    "the Swift", "of Starless Keep", "the Hearth-Mender",
+    "the Runecarver", "the Pathbreaker", "the Keen-Eyed"
+  ]
+}

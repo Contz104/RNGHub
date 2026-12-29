@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BACKSTORY RNG — Character Lore &amp; Story Generator | RNGHub</title>
+  <meta name="description" content="BACKSTORY RNG is a standalone multi-genre character lore, timeline, arc, and narrative generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/backstory-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#dashboardSection" class="brand-link">
+        <img src="assets/icons/backstory-icon.svg" alt="BACKSTORY RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">BACKSTORY RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // GENERATOR #18</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="BACKSTORY RNG navigation">
+        <a href="#dashboardSection">Dashboard</a>
+        <a href="#characterSection">Character</a>
+        <a href="#originSection">Origin</a>
+        <a href="#timelineSection">Timeline</a>
+        <a href="#personalitySection">Personality</a>
+        <a href="#relationshipsSection">Relations</a>
+        <a href="#conflictSection">Conflict</a>
+        <a href="#arcSection">Arc</a>
+        <a href="#secretSection">Secrets</a>
+        <a href="#backstorySection">Full Story</a>
+        <a href="#connectionsSection">Connections</a>
+        <a href="#archiveSection">Archive</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. DASHBOARD -->
+    <section id="dashboardSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB CHRONICLE ENGINE &middot; PHASE 20 &middot; GENERATOR #18</div>
+      <h1 class="hero-title">BACKSTORY RNG</h1>
+      <p class="hero-tagline">Multi-Genre Character Lore, Chronological Timelines &amp; Story Arcs</p>
+      <p class="hero-desc">
+        Craft cohesive fictional character histories across Fantasy RPG, Medieval, Dark Fantasy, Sci-Fi, Cyberpunk, Modern Fiction,
+        and Original Character (OC) worlds—complete with origin presets, ordered life timelines, motivations, relationships,
+        major conflicts, character arcs, hidden secrets, 7 narrative writing styles, Story Connections, an editable 5-tab
+        Chronicle Archive, optional free AI pixel portraits, and PNG / PDF exports.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="btnHeroGenerate" class="btn btn-gold">GENERATE FULL CHARACTER</button>
+        <button type="button" id="btnHeroBackstory" class="btn btn-primary">JUMP TO FULL STORY</button>
+        <button type="button" id="btnHeroConnection" class="btn btn-secondary">CONNECT TWO CHARACTERS</button>
+        <a href="#archiveSection" id="btnHeroArchive" class="btn btn-ghost">CHRONICLE ARCHIVE</a>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat"><strong id="dashCharCount">0</strong><span>Characters</span></div>
+        <div class="dash-stat"><strong id="dashStoryCount">0</strong><span>Backstories</span></div>
+        <div class="dash-stat"><strong id="dashTimelineCount">0</strong><span>Timelines</span></div>
+        <div class="dash-stat"><strong id="dashArcCount">0</strong><span>Arcs</span></div>
+        <div class="dash-stat"><strong id="dashConnCount">0</strong><span>Connections</span></div>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. CHARACTER GENERATOR -->
+    <section id="characterSection" class="panel rarity-framed">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">CHARACTER IDENTITY GENERATOR</h2>
+          <p class="panel-sub">Select world setting, naming style, origin preset, or lock individual sections during rerolls.</p>
+        </div>
+        <span class="pixel-tag">7 SETTINGS &middot; 10 ORIGINS &middot; 7 STYLES</span>
+      </div>
+
+      <div class="controls-grid no-print">
+        <div class="control-group">
+          <label for="settingFilter">World Setting</label>
+          <select id="settingFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="namingStyleSelect">Naming Style</label>
+          <select id="namingStyleSelect" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="originPresetFilter">Origin Preset</label>
+          <select id="originPresetFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="batchCount">Generate Multiple</label>
+          <select id="batchCount" class="input-ctrl">
+            <option value="3">3 Characters</option>
+            <option value="5">5 Characters</option>
+            <option value="10">10 Characters</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lock / Unlock Controls -->
+      <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockSetting" /> World Setting</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
+        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin</label>
+        <label class="lock-chip"><input type="checkbox" id="lockPersonality" /> Personality</label>
+        <label class="lock-chip"><input type="checkbox" id="lockArc" /> Character Arc</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSecret" /> Hidden Secret</label>
+      </div>
+
+      <!-- Primary Generator Controls -->
+      <div class="btn-row no-print">
+        <button type="button" id="btnGenerateChar" class="btn btn-gold">GENERATE</button>
+        <button type="button" id="btnRerollAll" class="btn btn-primary">REROLL ALL</button>
+        <button type="button" id="btnGenerateBatch" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="btnSaveCharacter" class="btn btn-emerald">SAVE TO CHRONICLE ARCHIVE</button>
+        <button type="button" id="btnCopyCharacter" class="btn btn-ghost">COPY RESULT</button>
+        <button type="button" id="btnResetGenerator" class="btn btn-danger">RESET</button>
+      </div>
+
+      <!-- Individual Section Rerolls -->
+      <div class="sub-action-bar no-print">
+        <span class="sub-action-label">REROLL SECTION:</span>
+        <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
+        <button type="button" id="btnRandOrigin" class="btn btn-xs btn-ghost">Origin</button>
+        <button type="button" id="btnRandTimeline" class="btn btn-xs btn-ghost">Timeline</button>
+        <button type="button" id="btnRandPersonality" class="btn btn-xs btn-ghost">Personality</button>
+        <button type="button" id="btnRandRelationships" class="btn btn-xs btn-ghost">Relationships</button>
+        <button type="button" id="btnRandConflict" class="btn btn-xs btn-ghost">Conflict</button>
+        <button type="button" id="btnRandArc" class="btn btn-xs btn-ghost">Character Arc</button>
+        <button type="button" id="btnRandSecret" class="btn btn-xs btn-ghost">Secret</button>
+      </div>
+
+      <!-- Batch Tray -->
+      <div id="batchPanel" class="batch-panel hidden no-print">
+        <div class="batch-head">
+          <h3>GENERATED CHARACTER ROSTER</h3>
+          <button type="button" id="btnClearBatch" class="btn btn-xs btn-ghost">DISMISS BATCH</button>
+        </div>
+        <div id="batchList" class="batch-grid"></div>
+      </div>
+
+      <!-- Identity Banner & Details -->
+      <div class="char-result-wrap">
+        <div class="profile-banner">
+          <div class="badge-strip">
+            <span id="rarityBadge" class="rarity-badge">RARE</span>
+            <span id="settingBadge" class="rank-badge">FANTASY RPG</span>
+            <span id="originBadge" class="elem-badge">WANDERING NOMAD</span>
+            <span id="charIdBadge" class="id-badge">CHR-0000</span>
+          </div>
+          <h3 id="charTitleHeading" class="char-name-heading">Chronicling Character...</h3>
+          <p id="charSubtitle" class="char-subtitle">Press GENERATE to weave a new character history.</p>
+        </div>
+
+        <div id="identityGrid" class="telemetry-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. ORIGIN STORY GENERATOR -->
+    <section id="originSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">ORIGIN STORY GENERATOR</h2>
+          <p class="panel-sub">Birthplace, homeland, family background, childhood memories, early talents, and hidden potential.</p>
+        </div>
+        <button type="button" id="btnRegenOriginSection" class="btn btn-xs btn-gold">REROLL ORIGIN</button>
+      </div>
+      <div id="originGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 4. LIFE EVENTS TIMELINE -->
+    <section id="timelineSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">CHRONOLOGICAL LIFE EVENTS TIMELINE</h2>
+          <p class="panel-sub">Ordered chronological events (3–10) consistent with the character's age category and life stages.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="eventCountSelect" class="input-ctrl input-sm">
+            <option value="3">3 Events</option>
+            <option value="5" selected>5 Events</option>
+            <option value="7">7 Events</option>
+            <option value="10">10 Events</option>
+          </select>
+          <button type="button" id="btnRegenTimeline" class="btn btn-xs btn-gold">GENERATE TIMELINE</button>
+          <button type="button" id="btnSaveTimeline" class="btn btn-xs btn-emerald">SAVE TIMELINE</button>
+        </div>
+      </div>
+      <div id="timelineContainer" class="timeline-list"></div>
+    </section>
+
+    <!-- 5. PERSONALITY & MOTIVATION -->
+    <section id="personalitySection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">PERSONALITY &amp; MOTIVATION</h2>
+          <p class="panel-sub">Traits, strengths, weaknesses, habits, fears, dreams, values, regrets, and core conflicts.</p>
+        </div>
+        <span id="motivationTag" class="pixel-tag">MOTIVATION</span>
+      </div>
+      <div class="dossier-grid">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>TRAITS, HABITS &amp; VALUES</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="personalityLeftBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>DREAMS, FEARS &amp; CONFLICTS</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="personalityRightBody" class="dossier-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. RELATIONSHIP HISTORY -->
+    <section id="relationshipsSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">RELATIONSHIP HISTORY</h2>
+          <p class="panel-sub">1–6 important fictional ties across family, friendship, mentorship, rivalry, and story relevance.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="relationCountSelect" class="input-ctrl input-sm">
+            <option value="1">1 Connection</option>
+            <option value="2">2 Connections</option>
+            <option value="3" selected>3 Connections</option>
+            <option value="4">4 Connections</option>
+            <option value="6">6 Connections</option>
+          </select>
+          <button type="button" id="btnRegenRelationships" class="btn btn-xs btn-gold">GENERATE RELATIONS</button>
+        </div>
+      </div>
+      <div id="relationshipsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- 7. MAJOR CONFLICT -->
+    <section id="conflictSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">MAJOR CONFLICT</h2>
+          <p class="panel-sub">The defining internal struggle, external challenge, stakes, and possible resolution in the character's life.</p>
+        </div>
+        <button type="button" id="btnRegenConflict" class="btn btn-xs btn-gold">REROLL CONFLICT</button>
+      </div>
+      <div id="conflictGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 8. CHARACTER ARC -->
+    <section id="arcSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">CHARACTER ARC &amp; POSSIBLE ENDING</h2>
+          <p class="panel-sub">Choose from 10 classic story arc presets and 6 distinct ending tones.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="arcPresetSelect" class="input-ctrl input-sm"></select>
+          <select id="endingTypeSelect" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnRegenArc" class="btn btn-xs btn-gold">GENERATE ARC</button>
+          <button type="button" id="btnSaveArc" class="btn btn-xs btn-emerald">SAVE ARC</button>
+        </div>
+      </div>
+      <div id="arcGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 9. SECRETS & MYSTERIES -->
+    <section id="secretSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">SECRETS &amp; MYSTERIES</h2>
+          <p class="panel-sub">Hidden truths, discovery clues, witnesses, consequences of revelation, and narrative twists.</p>
+        </div>
+        <button type="button" id="btnRegenSecret" class="btn btn-xs btn-gold">REROLL SECRET</button>
+      </div>
+      <div id="secretGrid" class="telemetry-grid"></div>
+    </section>
+
+    <!-- 10. COMPLETE BACKSTORY & EXPORT -->
+    <section id="backstorySection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">COMPLETE BACKSTORY DOCUMENT</h2>
+          <p class="panel-sub">Switch writing styles seamlessly without regenerating your character—then save, copy, or print as PDF.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="writingStyleSelect" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnSaveBackstory" class="btn btn-xs btn-emerald">SAVE BACKSTORY</button>
+          <button type="button" id="btnCopyBackstory" class="btn btn-xs btn-ghost">COPY STORY</button>
+          <button type="button" id="btnPrintBackstoryPdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+        </div>
+      </div>
+      <div id="completeBackstoryBox" class="story-paper"></div>
+    </section>
+
+    <!-- AI PIXEL-ART PORTRAIT & CHARACTER CARD EXPORT -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI PIXEL-ART PORTRAIT &amp; PROFILE CARD</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic character portraits tailored to setting &amp; lore (no API key, 45s cooldown) + 900&times;1280 PNG Profile Card export.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div id="artFrame" class="art-frame">
+            <img id="charArtImg" src="assets/placeholders/backstory-placeholder.svg" alt="Generated character pixel portrait" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art character placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Export Blocked by Remote CORS</strong>
+            <p>Use PRINT / SAVE PDF (includes AI portrait) or export PNG with the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE PORTRAIT</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-primary">REGENERATE PORTRAIT</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE UPLOAD</button>
+            <button type="button" id="btnExportProfilePng" class="btn btn-emerald">DOWNLOAD PROFILE CARD PNG</button>
+            <input type="file" id="uploadArtInput" accept="image/*" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Quota: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (isolated <code>backstoryRNG_uploads</code>).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED PORTRAIT PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. STORY CONNECTIONS -->
+    <section id="connectionsSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">STORY CONNECTION GENERATOR</h2>
+          <p class="panel-sub">Weave shared history, conflict, and future story hooks between two characters. Lock either character while rerolling.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateConnection" class="btn btn-gold">GENERATE CONNECTION</button>
+          <button type="button" id="btnSaveConnection" class="btn btn-emerald">SAVE CONNECTION</button>
+        </div>
+      </div>
+
+      <div class="lock-bar">
+        <span class="lock-bar-label">CHARACTER LOCKS:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockConnA" /> Lock Character A (<span id="connALabel">Current</span>)</label>
+        <label class="lock-chip"><input type="checkbox" id="lockConnB" /> Lock Character B (<span id="connBLabel">Random</span>)</label>
+      </div>
+
+      <div id="connectionContainer">
+        <div class="empty-state">Click <strong>GENERATE CONNECTION</strong> to link two characters with shared history and future story hooks.</div>
+      </div>
+    </section>
+
+    <!-- 12. CHRONICLE ARCHIVE (5 SEPARATE TABS + INLINE EDIT) -->
+    <section id="archiveSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">CHRONICLE ARCHIVE</h2>
+          <p class="panel-sub">Save, search, filter, sort, star favourites, edit, open, or delete your characters, backstories, timelines, arcs, and connections.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="archiveCountBadge" class="pixel-tag">0 / 0 CHARACTERS</span>
+          <button type="button" id="btnClearArchiveTab" class="btn btn-xs btn-danger">CLEAR CURRENT TAB</button>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Chronicle Archive tabs">
+        <button type="button" id="tabCharacters" class="tab-btn active" data-tab="characters" role="tab">CHARACTERS</button>
+        <button type="button" id="tabBackstories" class="tab-btn" data-tab="backstories" role="tab">BACKSTORIES</button>
+        <button type="button" id="tabTimelines" class="tab-btn" data-tab="timelines" role="tab">TIMELINES</button>
+        <button type="button" id="tabArcs" class="tab-btn" data-tab="arcs" role="tab">CHARACTER ARCS</button>
+        <button type="button" id="tabConnections" class="tab-btn" data-tab="connections" role="tab">CONNECTIONS</button>
+      </div>
+
+      <div class="arch-toolbar">
+        <input type="search" id="archSearch" class="input-ctrl" placeholder="Search name, ID, note..." />
+        <select id="archSettingFilter" class="input-ctrl"></select>
+        <select id="archOriginFilter" class="input-ctrl"></select>
+        <select id="archPersonalityFilter" class="input-ctrl"></select>
+        <select id="archArcFilter" class="input-ctrl"></select>
+        <select id="archSort" class="input-ctrl">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="name_asc">Name (A &rarr; Z)</option>
+          <option value="name_desc">Name (Z &rarr; A)</option>
+        </select>
+        <label class="lock-chip fav-filter-chip"><input type="checkbox" id="archFavOnly" /> ★ Favourites Only</label>
+      </div>
+
+      <!-- Inline Edit Saved Entry Panel -->
+      <div id="archiveEditPanel" class="edit-panel hidden">
+        <h3 class="edit-title">EDIT SAVED ARCHIVE ENTRY (<span id="editEntryId"></span>)</h3>
+        <div class="controls-grid controls-grid-2">
+          <div class="control-group">
+            <label for="editNameInput">Entry / Character Name</label>
+            <input type="text" id="editNameInput" class="input-ctrl" />
+          </div>
+          <div class="control-group">
+            <label for="editNoteInput">Custom Author Note / Tag</label>
+            <input type="text" id="editNoteInput" class="input-ctrl" placeholder="Campaign note, party role, revision tag..." />
+          </div>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnSaveArchiveEdit" class="btn btn-xs btn-emerald">SAVE CHANGES</button>
+          <button type="button" id="btnCancelArchiveEdit" class="btn btn-xs btn-ghost">CANCEL</button>
+        </div>
+      </div>
+
+      <div id="archiveList" class="arch-grid"></div>
+    </section>
+
+    <!-- ABOUT PANEL -->
+    <section class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT BACKSTORY RNG</h2>
+      <p>
+        <strong>BACKSTORY RNG</strong> is Generator #18 inside <strong>RNGHub</strong>, created by <strong>CONTZ104</strong>
+        at <strong>STARLESS STUDIO</strong>. Runs 100% client-side with zero paid APIs, isolated <code>backstoryRNG_*</code>
+        <code>LocalStorage</code> keys, and GitHub Pages compatibility.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>BACKSTORY RNG v1.0.0 &middot; Character Lore &amp; Story Generator</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered by dependency, cache-busted ?v=1.0.0) -->
+  <script src="js/backstoryData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/archive.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

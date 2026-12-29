@@ -1,0 +1,93 @@
+/* ==========================================================================
+   BACKSTORY RNG — Paginated Backstory Document Print-to-PDF Stylesheet
+   Clean typography and page breaks for Character Identity, Biography,
+   Timeline, Relationships, Major Conflict, Character Arc & Ending.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-family: Inter, Georgia, serif !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  #dashboardSection,
+  #aiSection,
+  #connectionsSection,
+  #archiveSection,
+  #statusMessage {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .panel {
+    background: #ffffff !important;
+    border: 1.5px solid #2e1a47 !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  .story-paper {
+    background: #ffffff !important;
+    border: 2px solid #2e1a47 !important;
+    padding: 16px !important;
+    page-break-inside: avoid;
+  }
+
+  .char-name-heading,
+  .story-doc-title,
+  .timeline-item h4,
+  .rel-card h4 {
+    color: #111111 !important;
+  }
+
+  .char-subtitle,
+  .panel-title,
+  .kv-label,
+  .tl-loc,
+  .story-doc-footer {
+    color: #3e2a63 !important;
+  }
+
+  .story-doc-body p,
+  .kv-val,
+  .tl-desc,
+  .tl-meta,
+  .rel-card p {
+    color: #222222 !important;
+  }
+
+  .tele-tile,
+  .timeline-item,
+  .rel-card,
+  .dossier-card {
+    background: #f6f4fa !important;
+    border-color: #c5bdd8 !important;
+    page-break-inside: avoid;
+  }
+
+  .dossier-summary {
+    background: #ebe6f5 !important;
+    color: #2e1a47 !important;
+  }
+
+  .toggle-chip {
+    display: none !important;
+  }
+}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,21 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="PLANET RNG sections">
+      <nav class="top-nav" aria-label="planetRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#overviewSection">Overview</a>
-        <a href="#astronomySection">Astronomy</a>
-        <a href="#envGeoSection">Env &amp; Geo</a>
-        <a href="#ecosystemSection">Lifeforms</a>
-        <a href="#civilizationSection">Civ</a>
-        <a href="#moonSection">Moons</a>
-        <a href="#mapSection">Map</a>
-        <a href="#solarSystemSection">Solar Sys</a>
-        <a href="#alienCivSection">Aliens</a>
-        <a href="#aiSection">AI Art</a>
-        <a href="#comparisonSection">Compare</a>
+        <a href="#solarSystemSection">More Tools</a>
         <a href="#galaxySection">Galaxy DB</a>
-        <a href="#cardPreviewSection">Card</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -92,15 +81,7 @@
       </div>
 
       <!-- Attribute Lock Bar -->
-      <div class="lock-bar">
-        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockType" /> Planet Type</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Exploration Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockStar" /> Star System</label>
-        <label class="lock-chip"><input type="checkbox" id="lockClimate" /> Climate</label>
-        <label class="lock-chip"><input type="checkbox" id="lockCivilization" /> Civilization Tier</label>
-      </div>
+      
 
       <!-- Primary Generator Controls -->
       <div class="btn-row">
@@ -113,7 +94,19 @@
       </div>
 
       <!-- Individual Section Randomizers -->
-      <div class="sub-action-bar">
+      <details class="advanced-drawer">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockType" /> Planet Type</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Exploration Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockStar" /> Star System</label>
+        <label class="lock-chip"><input type="checkbox" id="lockClimate" /> Climate</label>
+        <label class="lock-chip"><input type="checkbox" id="lockCivilization" /> Civilization Tier</label>
+      </div>
+          <div class="sub-action-bar">
         <span class="sub-action-label">RANDOMIZE SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandAstronomy" class="btn btn-xs btn-ghost">Astronomy</button>
@@ -125,6 +118,8 @@
         <button type="button" id="btnRandMoons" class="btn btn-xs btn-ghost">Moons</button>
         <button type="button" id="btnRandHistory" class="btn btn-xs btn-ghost">History &amp; Mystery</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden">
@@ -136,8 +131,15 @@
       </div>
     </section>
 
+    <!-- EMPTY STATE (Shown until user presses GENERATE) -->
+    <section id="emptyState" class="panel empty-hero-state no-print" aria-live="polite">
+      <img src="assets/placeholders/planet-placeholder.svg" alt="Placeholder illustration" width="88" height="88" />
+      <h3>CHART A PLANET TO BEGIN</h3>
+      <p>Nothing has been generated yet. Press <strong>GENERATE PLANET</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; card export.</p>
+    </section>
+
     <!-- 3. PLANET OVERVIEW -->
-    <section id="overviewSection" class="panel rarity-framed">
+    <section id="overviewSection" class="panel rarity-framed requires-result hidden">
       <div class="profile-banner">
         <div class="badge-strip">
           <span id="rarityBadge" class="rarity-badge">RARE</span>
@@ -169,7 +171,9 @@
     </section>
 
     <!-- 4. ASTRONOMICAL CHARACTERISTICS -->
-    <section id="astronomySection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="astronomySection">
+      <summary class="tool-summary"><span>PLANET DETAILS: ASTRONOMY & ORBIT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="astronomySection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">ASTRONOMICAL CHARACTERISTICS</h2>
@@ -179,9 +183,12 @@
       </div>
       <div id="astronomyGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 5. ENVIRONMENT & GEOGRAPHY -->
-    <section id="envGeoSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="envGeoSection">
+      <summary class="tool-summary"><span>PLANET DETAILS: ENVIRONMENT, CLIMATE & GEOGRAPHY</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="envGeoSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">ENVIRONMENT, GEOGRAPHY &amp; RESOURCES</h2>
@@ -215,9 +222,12 @@
         </details>
       </div>
     </section>
+    </details>
 
     <!-- 6. LIFEFORMS & ECOSYSTEM -->
-    <section id="ecosystemSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="ecosystemSection">
+      <summary class="tool-summary"><span>PLANET DETAILS: RESOURCES & ECOSYSTEM</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="ecosystemSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">LIFEFORMS &amp; ECOSYSTEM</h2>
@@ -227,9 +237,12 @@
       </div>
       <div id="ecosystemGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 7. CIVILIZATION EXPLORER -->
-    <section id="civilizationSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="civilizationSection">
+      <summary class="tool-summary"><span>PLANET DETAILS: CIVILIZATION & MYSTERIES</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="civilizationSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">CIVILIZATION EXPLORER</h2>
@@ -239,9 +252,12 @@
       </div>
       <div id="civilizationGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 8. MOON EXPLORER -->
-    <section id="moonSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="moonSection">
+      <summary class="tool-summary"><span>PLANET DETAILS: MOONS & SATELLITES</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="moonSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MOON EXPLORER</h2>
@@ -251,9 +267,12 @@
       </div>
       <div id="moonsGrid" class="moons-grid"></div>
     </section>
+    </details>
 
     <!-- 9. PLANET MAP & EXPLORATION VIEW -->
-    <section id="mapSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="mapSection">
+      <summary class="tool-summary"><span>PLANET DETAILS: 2D PIXEL PLANET MAP</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="mapSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">PLANET MAP &amp; EXPLORATION VIEW</h2>
@@ -274,9 +293,12 @@
         Note: Procedural 2D pixel-art exploration view for creative worldbuilding only — not a scientifically accurate planetary cartography simulation.
       </p>
     </section>
+    </details>
 
     <!-- 10. SOLAR SYSTEM GENERATOR -->
-    <section id="solarSystemSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="solarSystemSection">
+      <summary class="tool-summary"><span>BONUS TOOL: SOLAR SYSTEM GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="solarSystemSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">SOLAR SYSTEM GENERATOR</h2>
@@ -288,9 +310,12 @@
         <div class="empty-state">Click <strong>GENERATE SOLAR SYSTEM</strong> to chart a host star and 4–6 connected orbiting worlds you can inspect or save directly.</div>
       </div>
     </section>
+    </details>
 
     <!-- 11. ALIEN CIVILIZATION GENERATOR -->
-    <section id="alienCivSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="alienCivSection">
+      <summary class="tool-summary"><span>BONUS TOOL: ALIEN CIVILIZATION GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="alienCivSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">ALIEN CIVILIZATION GENERATOR</h2>
@@ -305,9 +330,10 @@
         <div class="empty-state">Click <strong>GENERATE CIVILIZATION</strong> to create an original sapient species, language concept, and galactic history.</div>
       </div>
     </section>
+    </details>
 
     <!-- 12. AI PLANET IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI PLANET IMAGE GENERATOR</h2>
@@ -369,7 +395,9 @@
     </section>
 
     <!-- 13. PLANET COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: PLANET COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">PLANET COMPARISON</h2>
@@ -385,6 +413,7 @@
         <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any world in your Galaxy Database.</div>
       </div>
     </section>
+    </details>
 
     <!-- 14. GALAXY DATABASE -->
     <section id="galaxySection" class="panel no-print">
@@ -420,7 +449,7 @@
     </section>
 
     <!-- 15. PLANET PROFILE CARD -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">PLANET PROFILE CARD EXPORT</h2>
@@ -472,6 +501,6 @@
   <script src="js/galaxyDatabase.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

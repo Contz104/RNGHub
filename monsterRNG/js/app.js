@@ -764,11 +764,6 @@
     populateSelects();
     bindEvents();
     refreshBestiary();
-
-    const last = STORAGE.getCurrentMonster();
-    if (last) {
-      renderMonster(last, false);
-    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

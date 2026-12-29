@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,15 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="MAGIC RNG navigation">
-        <a href="#dashboardSection">Dashboard</a>
-        <a href="#magicGenSection">Magic</a>
-        <a href="#spellGenSection">Spells</a>
-        <a href="#comboSection">Combination</a>
-        <a href="#systemSection">Magic System</a>
-        <a href="#evolutionSection">Evolution</a>
+      <nav class="top-nav" aria-label="magicRNG navigation">
+        <a href="#magicGenSection">Generator</a>
+        <a href="#spellGenSection">More Tools</a>
         <a href="#grimoireSection">Grimoire</a>
-        <a href="#comparisonSection">Comparison</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -96,15 +91,7 @@
       </div>
 
       <!-- Lock / Unlock Controls -->
-      <div class="lock-bar no-print">
-        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
-        <label class="lock-chip"><input type="checkbox" id="lockSchool" /> School</label>
-        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin</label>
-      </div>
+      
 
       <!-- Primary Generator Controls -->
       <div class="btn-row no-print">
@@ -117,7 +104,19 @@
       </div>
 
       <!-- Reroll Individual Section -->
-      <div class="sub-action-bar no-print">
+      <details class="advanced-drawer no-print">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSchool" /> School</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin</label>
+      </div>
+          <div class="sub-action-bar no-print">
         <span class="sub-action-label">REROLL SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandAppearance" class="btn btn-xs btn-ghost">Appearance</button>
@@ -126,6 +125,8 @@
         <button type="button" id="btnRandMastery" class="btn btn-xs btn-ghost">Mastery &amp; Evolution</button>
         <button type="button" id="btnRandOrigin" class="btn btn-xs btn-ghost">Origin</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden no-print">
@@ -137,7 +138,13 @@
       </div>
 
       <!-- Generated Magic Result Profile -->
-      <div class="magic-result-wrap">
+      <div id="emptyState" class="empty-hero-state no-print" aria-live="polite">
+        <img src="assets/placeholders/magic-placeholder.svg" alt="Placeholder illustration" width="84" height="84" />
+        <h3>WEAVE YOUR FIRST MAGIC</h3>
+        <p>Nothing has been generated yet. Press <strong>GENERATE</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; exports.</p>
+      </div>
+
+      <div class="magic-result-wrap requires-result hidden">
         <div class="profile-banner">
           <div class="badge-strip">
             <span id="rarityBadge" class="rarity-badge">RARE</span>
@@ -170,7 +177,7 @@
     </section>
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
@@ -221,7 +228,7 @@
     </section>
 
     <!-- MAGIC CARD & GRIMOIRE PAGE EXPORT -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">MAGIC CARD &amp; GRIMOIRE PAGE EXPORT</h2>
@@ -237,7 +244,9 @@
     </section>
 
     <!-- 3. SPELL GENERATOR -->
-    <section id="spellGenSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="spellGenSection">
+      <summary class="tool-summary"><span>BONUS TOOL: SPELL GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="spellGenSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">SPELL GENERATOR</h2>
@@ -267,9 +276,12 @@
         <div class="empty-state">Click <strong>GENERATE SPELL</strong> to conjure a complete fantasy RPG spell formula.</div>
       </div>
     </section>
+    </details>
 
     <!-- 4. MAGIC COMBINATION GENERATOR -->
-    <section id="comboSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comboSection">
+      <summary class="tool-summary"><span>BONUS TOOL: MAGIC COMBINATION GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comboSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MAGIC COMBINATION GENERATOR</h2>
@@ -294,9 +306,12 @@
         <div class="empty-state">Click <strong>COMBINE MAGIC</strong> to weave two elements into a hybrid arcane art.</div>
       </div>
     </section>
+    </details>
 
     <!-- 5. MAGIC SYSTEM GENERATOR -->
-    <section id="systemSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="systemSection">
+      <summary class="tool-summary"><span>BONUS TOOL: COMPLETE MAGIC SYSTEM GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="systemSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MAGIC SYSTEM GENERATOR</h2>
@@ -312,9 +327,12 @@
         <div class="empty-state">Click <strong>GENERATE MAGIC SYSTEM</strong> to forge a full fantasy RPG magic architecture.</div>
       </div>
     </section>
+    </details>
 
     <!-- 6. MAGIC MASTERY & EVOLUTION -->
-    <section id="evolutionSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
+      <summary class="tool-summary"><span>BONUS TOOL: MAGIC MASTERY & EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="evolutionSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MAGIC MASTERY &amp; EVOLUTION</h2>
@@ -329,6 +347,7 @@
         <div class="empty-state">Click <strong>EVOLVE CURRENT MAGIC</strong> to discover the next advanced evolutionary form of your active Magic discipline.</div>
       </div>
     </section>
+    </details>
 
     <!-- 7. GRIMOIRE COLLECTION (4 SEPARATE TABS) -->
     <section id="grimoireSection" class="panel no-print">
@@ -369,7 +388,9 @@
     </section>
 
     <!-- 8. MAGIC COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: MAGIC COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MAGIC COMPARISON</h2>
@@ -385,6 +406,7 @@
         <div class="empty-state">Save Magic profiles and click <strong>COMPARE TWO SAVED</strong>, press <strong>CURRENT VS RANDOM</strong>, or choose <strong>COMPARE B</strong> inside the Grimoire.</div>
       </div>
     </section>
+    </details>
 
     <!-- ABOUT FOOTER PANEL -->
     <section class="panel about-panel no-print">
@@ -413,6 +435,6 @@
   <script src="js/grimoire.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

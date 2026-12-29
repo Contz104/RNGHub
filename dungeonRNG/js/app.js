@@ -918,11 +918,6 @@
     populateSelects();
     bindEvents();
     refreshArchive();
-
-    const last = STORAGE.getCurrentDungeon();
-    if (last) {
-      renderDungeon(last, false);
-    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

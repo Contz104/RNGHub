@@ -255,6 +255,7 @@
   }
 
   function renderArena(arena) {
+    openDrawerFor("arenaGenSection");
     if (!arena) return;
     state.currentArena = arena;
     ARENA_VIEW.renderArenaPreview(el("arenaPreviewCanvas"), arena);
@@ -272,7 +273,34 @@
     ].join("");
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderBoss(boss, opts) {
+    revealMainResults();
     if (!boss) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentBoss = boss;
@@ -381,6 +409,7 @@
   }
 
   function renderEncounter(enc) {
+    openDrawerFor("encounterGenSection");
     if (!enc) return;
     state.currentEncounter = enc;
     renderArena(enc.arena);
@@ -410,6 +439,7 @@
   }
 
   function renderEvolution(evo) {
+    openDrawerFor("evolutionSection");
     if (!evo) return;
     state.currentEvolution = evo;
     el("evolutionContainer").innerHTML = `
@@ -433,6 +463,7 @@
   }
 
   function renderRelationship(rel) {
+    openDrawerFor("relationshipSection");
     if (!rel) return;
     state.currentRelationship = rel;
     el("relationshipContainer").innerHTML = `
@@ -454,6 +485,7 @@
   }
 
   function renderComparison(bA, bB) {
+    openDrawerFor("comparisonSection");
     const host = el("comparisonContainer");
     if (!host || !bA || !bB) return;
     state.compareA = bA;
@@ -910,11 +942,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentBoss();
-    const initialBoss = stored || GEN.generateBoss();
-    renderArena(GEN.generateArena(initialBoss._elemObj));
-    renderBoss(initialBoss);
+    bindDrawerLinks();
     refreshHall();
     updateUploadQuotaUI();
     startCooldownTicker();

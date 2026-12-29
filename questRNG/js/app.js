@@ -847,14 +847,6 @@
     populateSelects();
     bindEvents();
     refreshBoard();
-
-    const lastQ = STORAGE.getCurrentQuest();
-    if (lastQ) renderQuest(lastQ, false);
-
-    const lastChain = STORAGE.getChain();
-    if (lastChain && Array.isArray(lastChain.quests) && lastChain.quests.length) {
-      renderChain(lastChain);
-    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -189,7 +189,34 @@
     updateUploadQuotaUI();
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderMagic(magic, opts) {
+    revealMainResults();
     if (!magic) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentMagic = magic;
@@ -344,6 +371,7 @@
   }
 
   function renderMagicSystem(sys) {
+    openDrawerFor("systemSection");
     if (!sys) return;
     state.currentSystem = sys;
     const schoolsList = (sys.magicSchools || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
@@ -375,6 +403,7 @@
   }
 
   function renderEvolution(evo) {
+    openDrawerFor("evolutionSection");
     if (!evo) return;
     state.currentEvolution = evo;
     const ladderHtml = (evo.ladder || [])
@@ -403,6 +432,7 @@
   }
 
   function renderComparison(mA, mB) {
+    openDrawerFor("comparisonSection");
     const host = el("comparisonContainer");
     if (!host || !mA || !mB) return;
     state.compareA = mA;
@@ -857,9 +887,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentMagic();
-    renderMagic(stored || GEN.generateMagic());
+    bindDrawerLinks();
     refreshGrimoire();
     updateUploadQuotaUI();
     startCooldownTicker();

@@ -409,6 +409,7 @@
   }
 
   function renderIdeasSection(ideas) {
+    openDrawerFor("ideasSection");
     state.currentIdeas = Array.isArray(ideas) ? ideas : [];
     if (state.currentIdeas.length === 0) {
       el("ideasContainer").innerHTML = '<div class="empty-state">Click <strong>1 IDEA</strong>, <strong>5 IDEAS</strong>, or <strong>10 IDEAS</strong> to brainstorm fresh concepts.</div>';
@@ -458,6 +459,7 @@
   }
 
   function renderCollabSection(collab) {
+    openDrawerFor("collabSection");
     state.currentCollab = collab;
     el("collabContainer").innerHTML = `
       <div class="special-card">
@@ -556,7 +558,34 @@
     `;
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderProfile(profile, opts) {
+    revealMainResults();
     if (!profile) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentProfile = profile;
@@ -577,6 +606,7 @@
   }
 
   function renderComparison(vA, vB) {
+    openDrawerFor("comparisonSection");
     state.compareA = vA;
     state.compareB = vB;
     const res = CMP.compareVtubers(vA, vB);
@@ -678,7 +708,9 @@
           renderProfile(entry);
           el("generatorSection").scrollIntoView({ behavior: "smooth" });
         } else if (tab === "avatars") {
-          if (entry.isAlternate) {
+          if (!state.currentProfile) {
+            renderAvatarSection(entry, null);
+          } else if (entry.isAlternate) {
             state.currentAltAvatar = entry;
             renderAvatarSection(state.currentProfile.avatar, entry);
           } else {
@@ -884,10 +916,11 @@
 
     // Avatar & Alternate Outfit Controls
     el("btnGenAltOutfit").addEventListener("click", () => {
-      if (!state.currentProfile) return;
+      if (!state.currentProfile) return showStatus("Generate a VTuber profile first.", "warn");
       const alt = GEN.generateAvatar(state.currentProfile.identity, el("altOutfitSelect").value, "Any", true);
       state.currentAltAvatar = alt;
       renderAvatarSection(state.currentProfile.avatar, alt);
+      openDrawerFor("avatarSection");
       showStatus(`Generated "${alt.outfitTheme}" alternate outfit (VTuber identity preserved)!`, "success");
     });
     el("btnSaveAvatar").addEventListener("click", () =>
@@ -1040,10 +1073,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentProfile();
-    renderProfile(stored || GEN.generateCompleteProfile());
-    renderCollabSection(GEN.generateCollaboration(state.currentProfile, null, {}));
+    bindDrawerLinks();
     refreshArchive();
     updateUploadQuotaUI();
     startCooldownTicker();

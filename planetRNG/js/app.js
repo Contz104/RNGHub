@@ -290,7 +290,34 @@
     updateUploadQuotaUI();
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderPlanet(planet, opts) {
+    revealMainResults();
     if (!planet) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentPlanet = planet;
@@ -518,6 +545,7 @@
   }
 
   function renderSolarSystem(sys) {
+    openDrawerFor("solarSystemSection");
     const host = el("solarSystemContainer");
     if (!host || !sys) return;
     state.currentSolarSystem = sys;
@@ -1023,10 +1051,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentPlanet();
-    const initial = stored || GEN.generatePlanet();
-    renderPlanet(initial);
+    bindDrawerLinks();
     refreshGalaxyDb();
     updateUploadQuotaUI();
     startCooldownTicker();

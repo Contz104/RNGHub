@@ -236,7 +236,34 @@
     updateUploadQuotaUI();
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderDragon(dragon, opts) {
+    revealMainResults();
     if (!dragon) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentDragon = dragon;
@@ -470,6 +497,7 @@
   }
 
   function renderEgg(egg) {
+    openDrawerFor("eggSection");
     const host = el("eggContainer");
     if (!host || !egg) return;
     state.currentEgg = egg;
@@ -498,6 +526,7 @@
   }
 
   function renderLineage(lin) {
+    openDrawerFor("lineageSection");
     const host = el("lineageContainer");
     if (!host || !lin) return;
     state.currentLineage = lin;
@@ -522,6 +551,7 @@
   }
 
   function renderPair(pair) {
+    openDrawerFor("pairSection");
     const host = el("pairContainer");
     if (!host || !pair) return;
     state.currentPair = pair;
@@ -1006,9 +1036,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentDragon();
-    renderDragon(stored || GEN.generateDragon());
+    bindDrawerLinks();
     refreshCompendium();
     updateUploadQuotaUI();
     startCooldownTicker();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,17 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="GUN RNG navigation">
-        <a href="#dashboardSection">Dashboard</a>
-        <a href="#equipmentSection">Equipment</a>
-        <a href="#energySection">Energy</a>
-        <a href="#abilitySection">Abilities</a>
-        <a href="#evolutionSection">Evolution</a>
-        <a href="#customSection">Skins</a>
-        <a href="#setsSection">Sets</a>
-        <a href="#comparisonSection">Compare</a>
-        <a href="#loadoutSection">Loadout</a>
-        <a href="#armorySection">Galactic Armory</a>
+      <nav class="top-nav" aria-label="gunRNG navigation">
+        <a href="#equipmentSection">Generator</a>
+        <a href="#energySection">More Tools</a>
+        <a href="#armorySection">Armory</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -98,15 +91,7 @@
       </div>
 
       <!-- Lock / Unlock Bar -->
-      <div class="lock-bar no-print">
-        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
-        <label class="lock-chip"><input type="checkbox" id="lockManufacturer" /> Creator</label>
-        <label class="lock-chip"><input type="checkbox" id="lockEnergy" /> Energy Type</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Power Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockTheme" /> Visual Theme</label>
-      </div>
+      
 
       <!-- Primary Generator Buttons -->
       <div class="btn-row no-print">
@@ -119,7 +104,19 @@
       </div>
 
       <!-- Individual Section Rerolls -->
-      <div class="sub-action-bar no-print">
+      <details class="advanced-drawer no-print">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
+        <label class="lock-chip"><input type="checkbox" id="lockManufacturer" /> Creator</label>
+        <label class="lock-chip"><input type="checkbox" id="lockEnergy" /> Energy Type</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Power Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockTheme" /> Visual Theme</label>
+      </div>
+          <div class="sub-action-bar no-print">
         <span class="sub-action-label">REROLL SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandAttributes" class="btn btn-xs btn-ghost">RPG Attributes</button>
@@ -128,6 +125,8 @@
         <button type="button" id="btnRandTraits" class="btn btn-xs btn-ghost">Strengths &amp; Limits</button>
         <button type="button" id="btnRandLore" class="btn btn-xs btn-ghost">Origin &amp; Lore</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden no-print">
@@ -139,7 +138,13 @@
       </div>
 
       <!-- Generated Equipment Profile -->
-      <div class="eq-result-wrap">
+      <div id="emptyState" class="empty-hero-state no-print" aria-live="polite">
+        <img src="assets/placeholders/gun-placeholder.svg" alt="Placeholder illustration" width="84" height="84" />
+        <h3>FORGE FICTIONAL ENERGY GEAR</h3>
+        <p>Nothing has been generated yet. Press <strong>GENERATE</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; exports.</p>
+      </div>
+
+      <div class="eq-result-wrap requires-result hidden">
         <div class="profile-banner">
           <div class="badge-strip">
             <span id="rarityBadge" class="rarity-badge">RARE</span>
@@ -176,7 +181,9 @@
     </section>
 
     <!-- 3. ENERGY & ELEMENT GENERATOR -->
-    <section id="energySection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="energySection">
+      <summary class="tool-summary"><span>BONUS TOOL: ENERGY &amp; ELEMENT GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="energySection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">ENERGY &amp; ELEMENT GENERATOR</h2>
@@ -191,9 +198,12 @@
         <div class="empty-state">Click <strong>GENERATE ENERGY CORE</strong> to forge an imaginary crystal, plasma, quantum, or void energy cell.</div>
       </div>
     </section>
+    </details>
 
     <!-- 4. FICTIONAL ABILITY GENERATOR -->
-    <section id="abilitySection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="abilitySection">
+      <summary class="tool-summary"><span>BONUS TOOL: FICTIONAL ABILITY GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="abilitySection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">FICTIONAL ABILITY GENERATOR</h2>
@@ -208,9 +218,12 @@
         <div class="empty-state">Click <strong>GENERATE ABILITY</strong> to conjure a standalone abstract RPG skill for your equipment.</div>
       </div>
     </section>
+    </details>
 
     <!-- 5. EQUIPMENT EVOLUTION -->
-    <section id="evolutionSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
+      <summary class="tool-summary"><span>BONUS TOOL: EQUIPMENT EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="evolutionSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">EQUIPMENT EVOLUTION GENERATOR</h2>
@@ -225,9 +238,12 @@
         <div class="empty-state">Click <strong>EVOLVE CURRENT EQUIPMENT</strong> to forge an Ascendant dual-energy version.</div>
       </div>
     </section>
+    </details>
 
     <!-- 6. COSMETIC CUSTOMIZATION -->
-    <section id="customSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="customSection">
+      <summary class="tool-summary"><span>BONUS TOOL: COSMETIC SKIN CUSTOMIZATION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="customSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">COSMETIC CUSTOMIZATION GENERATOR</h2>
@@ -243,9 +259,12 @@
         <div class="empty-state">Click <strong>GENERATE COSMETIC SKIN</strong> to explore alternate sci-fi / fantasy visual finishes.</div>
       </div>
     </section>
+    </details>
 
     <!-- 7. EQUIPMENT SET GENERATOR -->
-    <section id="setsSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="setsSection">
+      <summary class="tool-summary"><span>BONUS TOOL: EQUIPMENT SET GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="setsSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">EQUIPMENT SET GENERATOR</h2>
@@ -267,9 +286,12 @@
         <div class="empty-state">Choose a collection size and click <strong>GENERATE SET</strong> to build a themed equipment archive.</div>
       </div>
     </section>
+    </details>
 
     <!-- 8. EQUIPMENT COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: EQUIPMENT COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">EQUIPMENT COMPARISON</h2>
@@ -285,9 +307,12 @@
         <div class="empty-state">Save items in Galactic Armory and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
       </div>
     </section>
+    </details>
 
     <!-- 9. RANDOM LOADOUT GENERATOR -->
-    <section id="loadoutSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="loadoutSection">
+      <summary class="tool-summary"><span>BONUS TOOL: 3-SLOT RPG LOADOUT GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="loadoutSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">RANDOM RPG LOADOUT GENERATOR</h2>
@@ -313,9 +338,10 @@
         <div class="empty-state">Click <strong>GENERATE LOADOUT</strong> to assemble a themed 3-slot RPG inventory loadout with shared energy bonus.</div>
       </div>
     </section>
+    </details>
 
     <!-- AI PIXEL-ART GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
@@ -374,7 +400,7 @@
     </section>
 
     <!-- EQUIPMENT CARD EXPORT -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">EQUIPMENT CARD &amp; EXPORT</h2>
@@ -475,6 +501,6 @@
   <script src="js/armory.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

@@ -261,7 +261,34 @@
     if (qEl) qEl.textContent = `${STORE.getUploadCount()} / ${STORE.MAX_UPLOADS}`;
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderWeapon(weapon, opts) {
+    revealMainResults();
     if (!weapon) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentWeapon = weapon;
@@ -468,6 +495,7 @@
   }
 
   function renderWeaponSet(setObj) {
+    openDrawerFor("setSection");
     const host = el("setResultContainer");
     if (!host || !setObj) return;
     state.currentSet = setObj;
@@ -982,10 +1010,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentWeapon();
-    const initial = stored || GEN.generateWeapon();
-    renderWeapon(initial);
+    bindDrawerLinks();
     refreshArmory();
     updateUploadQuotaUI();
     startCooldownTicker();

@@ -1109,3 +1109,11 @@ html, body {
   .pixel-spinner { animation: none; }
   .btn { transition: none; }
 }
+
+/* Simplified Collapsible Advanced Options Drawer (v1.1.0) */
+.advanced-drawer { margin-top: 14px; border: 1px solid var(--border-subtle, #38275c); background: rgba(12, 9, 22, 0.72); }
+.advanced-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; cursor: pointer; font-family: var(--font-pixel, "Press Start 2P", monospace); font-size: 0.62rem; color: var(--gold-bright, #f5d76e); user-select: none; }
+.advanced-summary::-webkit-details-marker { display: none; }
+.adv-chip::after { content: "+ OPEN"; display: inline-block; font-family: monospace; font-size: 0.8rem; color: #f5d76e; border: 1px solid #d4af37; background: rgba(212, 175, 55, 0.14); padding: 2px 8px; }
+.advanced-drawer[open] > .advanced-summary .adv-chip::after { content: "− HIDE"; color: #c084fc; border-color: #c084fc; background: rgba(192, 132, 252, 0.14); }
+.advanced-body { padding: 12px 14px; border-top: 1px dashed rgba(192, 132, 252, 0.25); }

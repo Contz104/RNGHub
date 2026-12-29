@@ -218,7 +218,33 @@
     `;
   }
 
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderCharacter(c, opts) {
+    revealMainResults();
     if (!c) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentChar = c;
@@ -385,6 +411,7 @@
   }
 
   function renderConnection(conn) {
+    openDrawerFor("connectionsSection");
     if (!conn) return;
     state.currentConnection = conn;
     el("connALabel").textContent = conn.charA.identity.name;
@@ -838,9 +865,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentCharacter();
-    renderCharacter(stored || GEN.generateCharacter(state.settings));
+    bindDrawerLinks();
     refreshArchive();
     updateUploadQuotaUI();
     startCooldownTicker();

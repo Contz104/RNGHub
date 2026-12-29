@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,15 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="WEAPON RNG sections">
-        <a href="#generatorSection">Forge</a>
-        <a href="#profileSection">Profile</a>
-        <a href="#setSection">Sets</a>
-        <a href="#legendarySection">Legendary</a>
-        <a href="#aiSection">AI Art</a>
-        <a href="#comparisonSection">Compare</a>
+      <nav class="top-nav" aria-label="weaponRNG navigation">
+        <a href="#generatorSection">Generator</a>
+        <a href="#setSection">More Tools</a>
         <a href="#armorySection">Armory</a>
-        <a href="#aboutSection">About</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -92,15 +87,7 @@
       </div>
 
       <!-- Attribute Lock Bar -->
-      <div class="lock-bar">
-        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
-        <label class="lock-chip"><input type="checkbox" id="lockMaterial" /> Material</label>
-        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin / Forge</label>
-      </div>
+      
 
       <!-- Primary Generator Buttons -->
       <div class="btn-row">
@@ -113,7 +100,19 @@
       </div>
 
       <!-- Individual Section Randomizers -->
-      <div class="sub-action-bar">
+      <details class="advanced-drawer">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockMaterial" /> Material</label>
+        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin / Forge</label>
+      </div>
+          <div class="sub-action-bar">
         <span class="sub-action-label">RANDOMIZE SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandAppearance" class="btn btn-xs btn-ghost">Appearance</button>
@@ -122,6 +121,8 @@
         <button type="button" id="btnRandLore" class="btn btn-xs btn-ghost">Origin &amp; Lore</button>
         <button type="button" id="btnRandRequirements" class="btn btn-xs btn-ghost">Requirements</button>
       </div>
+        </div>
+      </details>
 
       <!-- Multi-Weapon Batch Results Tray -->
       <div id="batchPanel" class="batch-panel hidden">
@@ -133,8 +134,15 @@
       </div>
     </section>
 
+    <!-- EMPTY STATE (Shown until user presses GENERATE) -->
+    <section id="emptyState" class="panel empty-hero-state no-print" aria-live="polite">
+      <img src="assets/placeholders/weapon-placeholder.svg" alt="Placeholder illustration" width="88" height="88" />
+      <h3>FORGE A WEAPON TO BEGIN</h3>
+      <p>Nothing has been generated yet. Press <strong>GENERATE WEAPON</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; card export.</p>
+    </section>
+
     <!-- 3. GENERATED WEAPON PROFILE -->
-    <section id="profileSection" class="panel rarity-framed">
+    <section id="profileSection" class="panel rarity-framed requires-result hidden">
       <div class="profile-banner">
         <div>
           <div class="badge-strip">
@@ -186,7 +194,7 @@
     </section>
 
     <!-- 4. WEAPON STATISTICS -->
-    <section id="statsSection" class="panel">
+    <section id="statsSection" class="panel requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">WEAPON STATISTICS</h2>
@@ -198,7 +206,7 @@
     </section>
 
     <!-- 5. WEAPON ABILITIES -->
-    <section id="abilitiesSection" class="panel">
+    <section id="abilitiesSection" class="panel requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">WEAPON ABILITIES</h2>
@@ -209,7 +217,9 @@
     </section>
 
     <!-- 6. WEAPON SET GENERATOR -->
-    <section id="setSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="setSection">
+      <summary class="tool-summary"><span>BONUS TOOL: WEAPON SET GENERATOR (4 MATCHING WEAPONS)</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="setSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">WEAPON SET GENERATOR</h2>
@@ -221,9 +231,12 @@
         <div class="empty-state">Click <strong>GENERATE MATCHING SET</strong> to forge a coordinated 4-weapon armory collection with 2-piece and 4-piece bonuses.</div>
       </div>
     </section>
+    </details>
 
     <!-- 7. LEGENDARY WEAPON GENERATOR -->
-    <section id="legendarySection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="legendarySection">
+      <summary class="tool-summary"><span>BONUS TOOL: LEGENDARY WEAPON SPOTLIGHT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="legendarySection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">LEGENDARY WEAPON GENERATOR</h2>
@@ -235,9 +248,10 @@
         <div class="empty-state">Press <strong>FORGE LEGENDARY WEAPON</strong> to awaken a rare high-tier relic and load it directly into your Weapon Profile.</div>
       </div>
     </section>
+    </details>
 
     <!-- 8. AI WEAPON IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI WEAPON IMAGE GENERATOR</h2>
@@ -297,7 +311,9 @@
     </section>
 
     <!-- 9. WEAPON COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: WEAPON COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">WEAPON COMPARISON</h2>
@@ -313,9 +329,10 @@
         <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any weapon in your Armory.</div>
       </div>
     </section>
+    </details>
 
     <!-- 10. WEAPON PROFILE CARD (PRINTABLE + EXPORTABLE) -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">COLLECTIBLE WEAPON PROFILE CARD</h2>
@@ -395,6 +412,6 @@
   <script src="js/armory.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

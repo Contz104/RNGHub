@@ -202,7 +202,34 @@
   }
 
   // Complete Wizard Profile + Student Profile + School Life
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderCompleteWizardView() {
+    revealMainResults();
     const c = state.complete;
     if (!c) return;
     const w = c.wizard;
@@ -603,26 +630,33 @@
           loadCompleteProfile(entry, false);
           el("wizardSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "wizard") {
+          if (!state.complete) state.complete = GEN.generateCompleteWizard();
           state.complete.wizard = entry;
           renderCompleteWizardView();
           el("wizardSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "house") {
           renderHouseSorting(entry);
+          openDrawerFor("houseSection");
           el("houseSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "wand") {
           renderWandCard(entry);
+          openDrawerFor("wandSection");
           el("wandSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "patronus") {
           renderPatronusCard(entry);
+          openDrawerFor("patronusSection");
           el("patronusSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "spell") {
           renderSpellCard(entry);
+          openDrawerFor("spellSection");
           el("spellSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "creature") {
           renderCreatureCard(entry);
+          openDrawerFor("creatureSection");
           el("creatureSection").scrollIntoView({ behavior: "smooth" });
         } else if (entry.type === "schoolLife") {
           renderSchoolLifeCard(entry);
+          openDrawerFor("schoolLifeSection");
           el("schoolLifeSection").scrollIntoView({ behavior: "smooth" });
         }
         showStatus(`Loaded "${entry.name}" from Wizard Archive.`, "info");
@@ -852,6 +886,7 @@
     });
     el("btnSaveWand").addEventListener("click", () => handleSaveEntry(state.activeWand));
     el("btnCompareWands").addEventListener("click", () => {
+      if (!state.activeWand) return showStatus("Generate a Wand first before comparing.", "warn");
       state.compareWandB = GEN.generateWand();
       const cmp = GEN.compareWands(state.activeWand, state.compareWandB);
       renderComparisonTable("wandCompareBox", cmp, state.activeWand.wandName, state.compareWandB.wandName);
@@ -888,6 +923,7 @@
     });
     el("btnSaveSpell").addEventListener("click", () => handleSaveEntry(state.activeSpell));
     el("btnCompareSpells").addEventListener("click", () => {
+      if (!state.activeSpell) return showStatus("Generate a Spell first before comparing.", "warn");
       state.compareSpellB = GEN.generateSpell("Any");
       const cmp = GEN.compareSpells(state.activeSpell, state.compareSpellB);
       renderComparisonTable("spellCompareBox", cmp, state.activeSpell.spellName, state.compareSpellB.spellName);
@@ -904,6 +940,7 @@
     });
     el("btnSaveCreature").addEventListener("click", () => handleSaveEntry(state.activeCreature));
     el("btnCompareCreatures").addEventListener("click", () => {
+      if (!state.activeCreature) return showStatus("Generate a Creature first before comparing.", "warn");
       state.compareCreatureB = GEN.generateCreature("Any");
       const cmp = GEN.compareCreatures(state.activeCreature, state.compareCreatureB);
       renderComparisonTable("creatureCompareBox", cmp, state.activeCreature.creatureName, state.compareCreatureB.creatureName);
@@ -1044,9 +1081,11 @@
     renderAllFourHouses();
     applySettingsToDOM();
     bindEvents();
-
-    const stored = ARC.getCurrentComplete();
-    loadCompleteProfile(stored || GEN.generateCompleteWizard(), !stored);
+    bindDrawerLinks();
+    renderRecentProfiles();
+    renderPatronusCollection();
+    renderSpellCollection();
+    renderCreatureCollection();
     renderArchive();
     updateUploadQuotaUI();
     startCooldownTicker();

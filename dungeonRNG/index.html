@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -23,11 +23,8 @@
         </div>
       </div>
       <nav class="quick-nav" aria-label="Section navigation">
-        <a href="#homeSection" class="nav-chip">HOME</a>
         <a href="#generatorSection" class="nav-chip">GENERATOR</a>
-        <a href="#mapSection" class="nav-chip">MAP</a>
         <a href="#archiveSection" class="nav-chip">ARCHIVE</a>
-        <a href="#aboutSection" class="nav-chip">ABOUT</a>
         <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
       </nav>
     </div>
@@ -78,39 +75,49 @@
         </div>
       </div>
 
-      <!-- Attribute Locks -->
-      <div class="locks-panel">
-        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
-        <div class="locks-grid">
-          <label class="lock-chip"><input type="checkbox" id="lockType" /> <span>Dungeon Type</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockEnvironment" /> <span>Environment</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockFloors" /> <span>Floor Count</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockBoss" /> <span>Boss</span></label>
-        </div>
-      </div>
-
       <div class="control-actions">
         <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE DUNGEON</button>
-        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
-        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE</button>
         <button type="button" id="saveArchiveTopBtn" class="btn btn-secondary">SAVE TO ARCHIVE</button>
         <button type="button" id="copyProfileTopBtn" class="btn btn-ghost">COPY PROFILE</button>
       </div>
 
-      <div class="section-rand-bar">
-        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
-        <div class="section-rand-btns">
-          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
-          <button type="button" id="randEnvBtn" class="btn btn-ghost btn-xs">ENVIRONMENT</button>
-          <button type="button" id="randFloorsBtn" class="btn btn-ghost btn-xs">FLOORS &amp; MAP</button>
-          <button type="button" id="randInhabBtn" class="btn btn-ghost btn-xs">INHABITANTS &amp; TRAPS</button>
-          <button type="button" id="randBossBtn" class="btn btn-ghost btn-xs">BOSS</button>
-          <button type="button" id="randTreasuresBtn" class="btn btn-ghost btn-xs">TREASURES</button>
-          <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+      <details class="advanced-drawer">
+        <summary class="advanced-summary">
+          <span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span>
+          <span class="adv-chip" aria-hidden="true"></span>
+        </summary>
+        <div class="advanced-body">
+          <div class="locks-panel">
+            <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+            <div class="locks-grid">
+              <label class="lock-chip"><input type="checkbox" id="lockType" /> <span>Dungeon Type</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockEnvironment" /> <span>Environment</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockFloors" /> <span>Floor Count</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockBoss" /> <span>Boss</span></label>
+            </div>
+          </div>
+
+          <div class="control-actions" style="margin-top:10px">
+            <button type="button" id="batchGenerateBtn" class="btn btn-secondary btn-sm">GENERATE MULTIPLE BATCH</button>
+          </div>
+
+          <div class="section-rand-bar">
+            <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+            <div class="section-rand-btns">
+              <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+              <button type="button" id="randEnvBtn" class="btn btn-ghost btn-xs">ENVIRONMENT</button>
+              <button type="button" id="randFloorsBtn" class="btn btn-ghost btn-xs">FLOORS &amp; MAP</button>
+              <button type="button" id="randInhabBtn" class="btn btn-ghost btn-xs">INHABITANTS &amp; TRAPS</button>
+              <button type="button" id="randBossBtn" class="btn btn-ghost btn-xs">BOSS</button>
+              <button type="button" id="randTreasuresBtn" class="btn btn-ghost btn-xs">TREASURES</button>
+              <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Batch Drawer -->
@@ -515,6 +522,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/archive.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

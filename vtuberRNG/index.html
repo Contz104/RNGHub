@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,20 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="VTUBER RNG navigation">
-        <a href="#dashboardSection">Dashboard</a>
+      <nav class="top-nav" aria-label="vtuberRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#avatarSection">Avatar</a>
-        <a href="#loreSection">Lore</a>
-        <a href="#personalitySection">Personality</a>
-        <a href="#streamingSection">Streaming</a>
-        <a href="#brandingSection">Branding</a>
-        <a href="#assetsSection">Assets</a>
-        <a href="#debutSection">Debut</a>
-        <a href="#ideasSection">Ideas</a>
-        <a href="#collabSection">Collab</a>
+        <a href="#ideasSection">More Tools</a>
         <a href="#archiveSection">Archive</a>
-        <a href="#comparisonSection">Compare</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -126,16 +116,7 @@
       </div>
 
       <!-- Lock / Unlock Bar -->
-      <div class="lock-bar no-print">
-        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockIdentity" /> Identity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockArchetype" /> Archetype</label>
-        <label class="lock-chip"><input type="checkbox" id="lockAvatar" /> Avatar</label>
-        <label class="lock-chip"><input type="checkbox" id="lockLore" /> Lore</label>
-        <label class="lock-chip"><input type="checkbox" id="lockPersonality" /> Personality</label>
-        <label class="lock-chip"><input type="checkbox" id="lockStreaming" /> Streaming</label>
-        <label class="lock-chip"><input type="checkbox" id="lockBranding" /> Branding</label>
-      </div>
+      
 
       <!-- Main Generator Buttons -->
       <div class="btn-row no-print">
@@ -148,7 +129,20 @@
       </div>
 
       <!-- Individual Section Rerolls -->
-      <div class="sub-action-bar no-print">
+      <details class="advanced-drawer no-print">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockIdentity" /> Identity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockArchetype" /> Archetype</label>
+        <label class="lock-chip"><input type="checkbox" id="lockAvatar" /> Avatar</label>
+        <label class="lock-chip"><input type="checkbox" id="lockLore" /> Lore</label>
+        <label class="lock-chip"><input type="checkbox" id="lockPersonality" /> Personality</label>
+        <label class="lock-chip"><input type="checkbox" id="lockStreaming" /> Streaming</label>
+        <label class="lock-chip"><input type="checkbox" id="lockBranding" /> Branding</label>
+      </div>
+          <div class="sub-action-bar no-print">
         <span class="sub-action-label">REROLL INDIVIDUAL SECTION:</span>
         <button type="button" id="btnRerollIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRerollAvatar" class="btn btn-xs btn-ghost">Avatar</button>
@@ -158,6 +152,8 @@
         <button type="button" id="btnRerollBranding" class="btn btn-xs btn-ghost">Branding</button>
         <button type="button" id="btnRerollDebut" class="btn btn-xs btn-ghost">Debut</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden no-print">
@@ -169,7 +165,13 @@
       </div>
 
       <!-- Active VTuber Identity Summary -->
-      <div class="result-wrap">
+      <div id="emptyState" class="empty-hero-state no-print" aria-live="polite">
+        <img src="assets/placeholders/vtuber-placeholder.svg" alt="Placeholder illustration" width="84" height="84" />
+        <h3>CREATE A VTUBER CONCEPT</h3>
+        <p>Nothing has been generated yet. Press <strong>GENERATE</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; exports.</p>
+      </div>
+
+      <div class="result-wrap requires-result hidden">
         <div class="profile-banner">
           <div class="badge-strip">
             <span id="rarityBadge" class="rarity-badge">RARE</span>
@@ -203,7 +205,9 @@
     </section>
 
     <!-- 3. AVATAR APPEARANCE & ALTERNATE OUTFITS -->
-    <section id="avatarSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="avatarSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: AVATAR APPEARANCE &amp; ALT OUTFITS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="avatarSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AVATAR APPEARANCE &amp; ALTERNATE OUTFITS</h2>
@@ -219,9 +223,12 @@
       <div id="avatarContainer" style="margin-bottom:14px"></div>
       <div id="altAvatarContainer"></div>
     </section>
+    </details>
 
     <!-- 4. VTUBER LORE GENERATOR -->
-    <section id="loreSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="loreSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: LORE GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="loreSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">VTUBER LORE GENERATOR</h2>
@@ -234,9 +241,12 @@
       </div>
       <div id="loreContainer"></div>
     </section>
+    </details>
 
     <!-- 5. PERSONALITY GENERATOR -->
-    <section id="personalitySection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="personalitySection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: PERSONALITY PROFILE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="personalitySection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">PERSONALITY PROFILE</h2>
@@ -245,9 +255,12 @@
       </div>
       <div id="personalityContainer"></div>
     </section>
+    </details>
 
     <!-- 6. STREAMING STYLE GENERATOR -->
-    <section id="streamingSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="streamingSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: STREAMING STYLE &amp; SCHEDULE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="streamingSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">STREAMING STYLE &amp; FICTIONAL SCHEDULE</h2>
@@ -256,9 +269,12 @@
       </div>
       <div id="streamingContainer"></div>
     </section>
+    </details>
 
     <!-- 7. CHANNEL BRANDING GENERATOR -->
-    <section id="brandingSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="brandingSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: CHANNEL BRANDING</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="brandingSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">CHANNEL BRANDING GENERATOR</h2>
@@ -268,9 +284,12 @@
       </div>
       <div id="brandingContainer"></div>
     </section>
+    </details>
 
     <!-- 8. VTUBER ASSETS CONCEPT GENERATOR -->
-    <section id="assetsSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="assetsSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: 11 STREAM ASSET CONCEPTS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="assetsSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">VTUBER ASSETS CONCEPT GENERATOR</h2>
@@ -280,9 +299,12 @@
       </div>
       <div id="assetsContainer"></div>
     </section>
+    </details>
 
     <!-- 9. DEBUT & GROWTH PLANNER -->
-    <section id="debutSection" class="panel no-print">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="debutSection">
+      <summary class="tool-summary"><span>VTUBER DETAILS: DEBUT &amp; GROWTH PLANNER</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="debutSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DEBUT &amp; GROWTH PLANNER</h2>
@@ -291,9 +313,12 @@
       </div>
       <div id="debutContainer"></div>
     </section>
+    </details>
 
     <!-- 10. CONTENT IDEA GENERATOR -->
-    <section id="ideasSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="ideasSection">
+      <summary class="tool-summary"><span>BONUS TOOL: CONTENT IDEA GENERATOR (1 / 5 / 10)</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="ideasSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">CONTENT IDEA GENERATOR</h2>
@@ -307,9 +332,12 @@
       </div>
       <div id="ideasContainer"></div>
     </section>
+    </details>
 
     <!-- 11. VTUBER COLLABORATION GENERATOR -->
-    <section id="collabSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="collabSection">
+      <summary class="tool-summary"><span>BONUS TOOL: VTUBER COLLABORATION GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="collabSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">VTUBER COLLABORATION GENERATOR</h2>
@@ -324,9 +352,10 @@
       </div>
       <div id="collabContainer"></div>
     </section>
+    </details>
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
@@ -386,7 +415,7 @@
     </section>
 
     <!-- PROFILE CARD & CREATOR PROFILE SHEET EXPORT -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">VTUBER PROFILE CARD &amp; CREATOR PROFILE SHEET</h2>
@@ -465,7 +494,9 @@
     </section>
 
     <!-- 13. VTUBER COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: VTUBER COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">VTUBER COMPARISON</h2>
@@ -481,6 +512,7 @@
         <div class="empty-state">Save profiles in Virtual Talent Archive and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
       </div>
     </section>
+    </details>
 
     <!-- ABOUT -->
     <section class="panel about-panel no-print">
@@ -510,6 +542,6 @@
   <script src="js/archive.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

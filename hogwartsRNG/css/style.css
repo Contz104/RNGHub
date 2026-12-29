@@ -1010,3 +1010,87 @@ body.no-anim *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Simplified RNG 1-9 Style UX: Empty State & Collapsible Drawers (v1.1.0)
+   ========================================================================== */
+.empty-hero-state {
+  text-align: center;
+  padding: 28px 20px;
+  margin-top: 16px;
+  border: 2px dashed var(--border-pixel);
+  background: rgba(10, 7, 18, 0.72);
+}
+.empty-hero-state img {
+  margin: 0 auto 12px;
+  image-rendering: pixelated;
+  opacity: 0.92;
+}
+.empty-hero-state h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+}
+.empty-hero-state p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.89rem;
+}
+.advanced-drawer,
+.tool-drawer {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-pixel);
+}
+.advanced-drawer {
+  margin-top: 14px;
+  border-width: 1px;
+  background: var(--bg-card);
+}
+.advanced-summary,
+.tool-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  color: var(--gold-bright);
+  user-select: none;
+}
+.advanced-summary::-webkit-details-marker,
+.tool-summary::-webkit-details-marker {
+  display: none;
+}
+.drawer-chip::after {
+  content: "+ OPEN";
+  display: inline-block;
+  font-family: var(--font-retro);
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold);
+  background: rgba(212, 175, 55, 0.14);
+  padding: 1px 8px;
+}
+.advanced-drawer[open] > .advanced-summary .drawer-chip::after,
+.tool-drawer[open] > .tool-summary .drawer-chip::after {
+  content: "− HIDE";
+  color: var(--purple-glow);
+  border-color: var(--purple-glow);
+  background: rgba(192, 132, 252, 0.14);
+}
+.advanced-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tool-drawer > .panel {
+  border: 0;
+  border-top: 1px dashed var(--border-pixel);
+  margin: 0;
+}

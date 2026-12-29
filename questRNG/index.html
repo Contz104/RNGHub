@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -23,11 +23,8 @@
         </div>
       </div>
       <nav class="quick-nav" aria-label="Section navigation">
-        <a href="#homeSection" class="nav-chip">HOME</a>
         <a href="#generatorSection" class="nav-chip">GENERATOR</a>
-        <a href="#chainSection" class="nav-chip">CHAINS</a>
         <a href="#boardSection" class="nav-chip">QUEST BOARD</a>
-        <a href="#aboutSection" class="nav-chip">ABOUT</a>
         <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
       </nav>
     </div>
@@ -78,39 +75,49 @@
         </div>
       </div>
 
-      <!-- Attribute Locks -->
-      <div class="locks-panel">
-        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
-        <div class="locks-grid">
-          <label class="lock-chip"><input type="checkbox" id="lockCategory" /> <span>Category</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockDifficulty" /> <span>Difficulty Rank</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockGiver" /> <span>Quest Giver</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockLocation" /> <span>Location</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockObjective" /> <span>Objectives</span></label>
-        </div>
-      </div>
-
       <div class="control-actions">
         <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE QUEST</button>
-        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
-        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE</button>
         <button type="button" id="saveBoardTopBtn" class="btn btn-secondary">SAVE TO QUEST BOARD</button>
         <button type="button" id="copyQuestTopBtn" class="btn btn-ghost">COPY FULL QUEST</button>
       </div>
 
-      <div class="section-rand-bar">
-        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
-        <div class="section-rand-btns">
-          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
-          <button type="button" id="randObjBtn" class="btn btn-ghost btn-xs">OBJECTIVES</button>
-          <button type="button" id="randGiverBtn" class="btn btn-ghost btn-xs">QUEST GIVER</button>
-          <button type="button" id="randLocBtn" class="btn btn-ghost btn-xs">LOCATION</button>
-          <button type="button" id="randStoryBtn" class="btn btn-ghost btn-xs">STORY &amp; OBSTACLES</button>
-          <button type="button" id="randRewardsBtn" class="btn btn-ghost btn-xs">REWARDS</button>
-          <button type="button" id="randOutcomesBtn" class="btn btn-ghost btn-xs">OUTCOMES &amp; LINKS</button>
+      <details class="advanced-drawer">
+        <summary class="advanced-summary">
+          <span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span>
+          <span class="adv-chip" aria-hidden="true"></span>
+        </summary>
+        <div class="advanced-body">
+          <div class="locks-panel">
+            <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+            <div class="locks-grid">
+              <label class="lock-chip"><input type="checkbox" id="lockCategory" /> <span>Category</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockDifficulty" /> <span>Difficulty Rank</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockGiver" /> <span>Quest Giver</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockLocation" /> <span>Location</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockObjective" /> <span>Objectives</span></label>
+            </div>
+          </div>
+
+          <div class="control-actions" style="margin-top:10px">
+            <button type="button" id="batchGenerateBtn" class="btn btn-secondary btn-sm">GENERATE MULTIPLE BATCH</button>
+          </div>
+
+          <div class="section-rand-bar">
+            <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+            <div class="section-rand-btns">
+              <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+              <button type="button" id="randObjBtn" class="btn btn-ghost btn-xs">OBJECTIVES</button>
+              <button type="button" id="randGiverBtn" class="btn btn-ghost btn-xs">QUEST GIVER</button>
+              <button type="button" id="randLocBtn" class="btn btn-ghost btn-xs">LOCATION</button>
+              <button type="button" id="randStoryBtn" class="btn btn-ghost btn-xs">STORY &amp; OBSTACLES</button>
+              <button type="button" id="randRewardsBtn" class="btn btn-ghost btn-xs">REWARDS</button>
+              <button type="button" id="randOutcomesBtn" class="btn btn-ghost btn-xs">OUTCOMES &amp; LINKS</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Batch Multi-Quest Drawer -->
@@ -517,6 +524,6 @@
   <script src="js/questBoard.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

@@ -191,7 +191,34 @@
     updateUploadQuotaUI();
   }
 
+  
+  function revealMainResults() {
+    const empty = el("emptyState");
+    if (empty) empty.classList.add("hidden");
+    document.querySelectorAll(".requires-result").forEach((node) => node.classList.remove("hidden"));
+  }
+
+  function openDrawerFor(nodeOrId) {
+    const target = typeof nodeOrId === "string" ? el(nodeOrId) : nodeOrId;
+    if (!target) return;
+    let cur = target;
+    while (cur && cur !== document.body) {
+      if (cur.tagName === "DETAILS") cur.open = true;
+      cur = cur.parentElement;
+    }
+  }
+
+  function bindDrawerLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        if (id) openDrawerFor(id);
+      });
+    });
+  }
+
   function renderEquipment(eq, opts) {
+    revealMainResults();
     if (!eq) return;
     const preserveArt = Boolean(opts && opts.preserveArt);
     state.currentEq = eq;
@@ -311,6 +338,7 @@
   }
 
   function renderEnergy(en) {
+    openDrawerFor("energySection");
     state.currentEnergy = en;
     el("energyContainer").innerHTML = `
       <div class="special-card" style="border-color:${escapeHtml(en.colour)}">
@@ -332,6 +360,7 @@
   }
 
   function renderAbility(ab) {
+    openDrawerFor("abilitySection");
     state.currentAbility = ab;
     el("abilityContainer").innerHTML = `
       <div class="special-card" style="border-color:${escapeHtml(ab.elementColor)}">
@@ -354,6 +383,7 @@
   }
 
   function renderEvolution(evo) {
+    openDrawerFor("evolutionSection");
     state.currentEvolution = evo;
     const u = evo.updatedAttributes;
     el("evolutionContainer").innerHTML = `
@@ -378,6 +408,7 @@
   }
 
   function renderCustomDesign(skin) {
+    openDrawerFor("customSection");
     state.currentCustom = skin;
     el("customContainer").innerHTML = `
       <div class="special-card">
@@ -404,6 +435,7 @@
   }
 
   function renderEquipmentSet(setObj) {
+    openDrawerFor("setsSection");
     state.currentSet = setObj;
     el("setContainer").innerHTML = `
       <div class="special-card" style="border-color:${escapeHtml(setObj.energyColor || "#D4AF37")}">
@@ -457,6 +489,7 @@
   }
 
   function renderLoadout(ldt) {
+    openDrawerFor("loadoutSection");
     state.currentLoadout = ldt;
     const slotCard = (slotName, item) => `
       <article class="arm-card" style="border-color:${escapeHtml(item.rarity.color)}66">
@@ -491,6 +524,7 @@
   }
 
   function renderComparison(eqA, eqB) {
+    openDrawerFor("comparisonSection");
     state.compareA = eqA;
     state.compareB = eqB;
     const res = CMP.compareEquipment(eqA, eqB);
@@ -966,9 +1000,7 @@
   function init() {
     populateDropdowns();
     bindEvents();
-
-    const stored = STORE.getCurrentEquipment();
-    renderEquipment(stored || GEN.generateEquipment());
+    bindDrawerLinks();
     refreshArmory();
     updateUploadQuotaUI();
     startCooldownTicker();

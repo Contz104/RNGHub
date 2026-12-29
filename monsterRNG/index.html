@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -23,10 +23,8 @@
         </div>
       </div>
       <nav class="quick-nav" aria-label="Section navigation">
-        <a href="#homeSection" class="nav-chip">HOME</a>
         <a href="#generatorSection" class="nav-chip">GENERATOR</a>
         <a href="#bestiarySection" class="nav-chip">BESTIARY</a>
-        <a href="#aboutSection" class="nav-chip">ABOUT</a>
         <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
       </nav>
     </div>
@@ -81,41 +79,51 @@
         </div>
       </div>
 
-      <!-- Attribute Lock Controls -->
-      <div class="locks-panel">
-        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
-        <div class="locks-grid">
-          <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> <span>Species</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockElement" /> <span>Element</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> <span>Habitat</span></label>
-          <label class="lock-chip"><input type="checkbox" id="lockSize" /> <span>Size</span></label>
-        </div>
-      </div>
-
       <!-- Primary Generator Action Buttons -->
       <div class="control-actions">
         <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE MONSTER</button>
-        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
-        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE</button>
         <button type="button" id="saveBestiaryTopBtn" class="btn btn-secondary">SAVE TO BESTIARY</button>
         <button type="button" id="copyProfileTopBtn" class="btn btn-ghost">COPY PROFILE</button>
       </div>
 
-      <!-- Individual Section Randomizers -->
-      <div class="section-rand-bar">
-        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
-        <div class="section-rand-btns">
-          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
-          <button type="button" id="randPhysicalBtn" class="btn btn-ghost btn-xs">PHYSICAL</button>
-          <button type="button" id="randAbilitiesBtn" class="btn btn-ghost btn-xs">ABILITIES</button>
-          <button type="button" id="randBehaviourBtn" class="btn btn-ghost btn-xs">BEHAVIOUR</button>
-          <button type="button" id="randHabitatBtn" class="btn btn-ghost btn-xs">HABITAT</button>
-          <button type="button" id="randStatsBtn" class="btn btn-ghost btn-xs">STATS</button>
-          <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+      <!-- Collapsible Advanced Options (Locks, Batch & Section Rerolls) -->
+      <details class="advanced-drawer">
+        <summary class="advanced-summary">
+          <span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span>
+          <span class="adv-chip" aria-hidden="true"></span>
+        </summary>
+        <div class="advanced-body">
+          <div class="locks-panel">
+            <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+            <div class="locks-grid">
+              <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> <span>Species</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockElement" /> <span>Element</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> <span>Habitat</span></label>
+              <label class="lock-chip"><input type="checkbox" id="lockSize" /> <span>Size</span></label>
+            </div>
+          </div>
+
+          <div class="control-actions" style="margin-top:10px">
+            <button type="button" id="batchGenerateBtn" class="btn btn-secondary btn-sm">GENERATE MULTIPLE BATCH</button>
+          </div>
+
+          <div class="section-rand-bar">
+            <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+            <div class="section-rand-btns">
+              <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+              <button type="button" id="randPhysicalBtn" class="btn btn-ghost btn-xs">PHYSICAL</button>
+              <button type="button" id="randAbilitiesBtn" class="btn btn-ghost btn-xs">ABILITIES</button>
+              <button type="button" id="randBehaviourBtn" class="btn btn-ghost btn-xs">BEHAVIOUR</button>
+              <button type="button" id="randHabitatBtn" class="btn btn-ghost btn-xs">HABITAT</button>
+              <button type="button" id="randStatsBtn" class="btn btn-ghost btn-xs">STATS</button>
+              <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Batch Multi-Monster Drawer -->
@@ -425,6 +433,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/bestiary.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

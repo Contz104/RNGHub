@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,17 +24,10 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="BOSS RNG navigation">
-        <a href="#dashboardSection">Dashboard</a>
-        <a href="#bossGenSection">Bosses</a>
-        <a href="#abilityGenSection">Abilities</a>
-        <a href="#phaseGenSection">Phases</a>
-        <a href="#arenaGenSection">Arena</a>
-        <a href="#encounterGenSection">Encounter</a>
-        <a href="#evolutionSection">Evolution</a>
-        <a href="#relationshipSection">Relations</a>
-        <a href="#hallSection">Hall of Legends</a>
-        <a href="#comparisonSection">Compare</a>
+      <nav class="top-nav" aria-label="bossRNG navigation">
+        <a href="#bossGenSection">Generator</a>
+        <a href="#arenaGenSection">More Tools</a>
+        <a href="#hallSection">Boss Hall</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
     </div>
@@ -98,15 +91,7 @@
       </div>
 
       <!-- Lock / Unlock Controls -->
-      <div class="lock-bar no-print">
-        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockBossType" /> Boss Type</label>
-        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
-        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Threat Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> Habitat</label>
-      </div>
+      
 
       <!-- Primary Generator Buttons -->
       <div class="btn-row no-print">
@@ -119,7 +104,19 @@
       </div>
 
       <!-- Reroll Individual Section -->
-      <div class="sub-action-bar no-print">
+      <details class="advanced-drawer no-print">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar no-print">
+        <span class="lock-bar-label">LOCK / UNLOCK SECTION:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockBossType" /> Boss Type</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Threat Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> Habitat</label>
+      </div>
+          <div class="sub-action-bar no-print">
         <span class="sub-action-label">REROLL SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandStats" class="btn btn-xs btn-ghost">RPG Stats</button>
@@ -128,6 +125,8 @@
         <button type="button" id="btnRandLoot" class="btn btn-xs btn-ghost">Abilities &amp; Loot</button>
         <button type="button" id="btnRandHabitat" class="btn btn-xs btn-ghost">Habitat</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden no-print">
@@ -139,7 +138,13 @@
       </div>
 
       <!-- Boss Profile Result -->
-      <div class="boss-result-wrap">
+      <div id="emptyState" class="empty-hero-state no-print" aria-live="polite">
+        <img src="assets/placeholders/boss-placeholder.svg" alt="Placeholder illustration" width="84" height="84" />
+        <h3>SUMMON YOUR FIRST BOSS</h3>
+        <p>Nothing has been generated yet. Press <strong>GENERATE</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; exports.</p>
+      </div>
+
+      <div class="boss-result-wrap requires-result hidden">
         <div class="profile-banner">
           <div class="badge-strip">
             <span id="rarityBadge" class="rarity-badge">LEGENDARY</span>
@@ -176,7 +181,9 @@
     </section>
 
     <!-- 3. ABILITY GENERATOR -->
-    <section id="abilityGenSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="abilityGenSection">
+      <summary class="tool-summary"><span>BOSS DETAILS: BOSS ABILITIES</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="abilityGenSection" class="panel">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">BOSS ABILITY GENERATOR</h2>
@@ -190,9 +197,12 @@
       </div>
       <div id="abilitiesGrid" class="abilities-grid"></div>
     </section>
+    </details>
 
     <!-- 4. PHASE GENERATOR -->
-    <section id="phaseGenSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="phaseGenSection">
+      <summary class="tool-summary"><span>BOSS DETAILS: MULTI-PHASE ENCOUNTER</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="phaseGenSection" class="panel">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">BOSS PHASE GENERATOR</h2>
@@ -210,9 +220,12 @@
       </div>
       <div id="phasesGrid" class="phases-grid"></div>
     </section>
+    </details>
 
     <!-- 5. ARENA GENERATOR -->
-    <section id="arenaGenSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="arenaGenSection">
+      <summary class="tool-summary"><span>BONUS TOOL: BOSS ARENA GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="arenaGenSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">BOSS ARENA GENERATOR</h2>
@@ -230,9 +243,12 @@
       </div>
       <div id="arenaDetailsGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 6. ENCOUNTER GENERATOR -->
-    <section id="encounterGenSection" class="panel">
+    <details class="tool-drawer no-print" data-drawer-for="encounterGenSection">
+      <summary class="tool-summary"><span>BONUS TOOL: COMPLETE BOSS ENCOUNTER</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="encounterGenSection" class="panel">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">BOSS ENCOUNTER GENERATOR</h2>
@@ -256,9 +272,12 @@
         <div class="empty-state">Choose a difficulty preset and press <strong>GENERATE ENCOUNTER</strong> to assemble a complete Boss Encounter Report.</div>
       </div>
     </section>
+    </details>
 
     <!-- 7. BOSS EVOLUTION -->
-    <section id="evolutionSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
+      <summary class="tool-summary"><span>BONUS TOOL: BOSS EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="evolutionSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">BOSS EVOLUTION GENERATOR</h2>
@@ -273,9 +292,12 @@
         <div class="empty-state">Click <strong>EVOLVE CURRENT BOSS</strong> to forge a higher-tier Ascended Form without modifying the original boss.</div>
       </div>
     </section>
+    </details>
 
     <!-- 8. BOSS RELATIONSHIPS -->
-    <section id="relationshipSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="relationshipSection">
+      <summary class="tool-summary"><span>BONUS TOOL: BOSS RELATIONSHIPS & FACTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="relationshipSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">BOSS RELATIONSHIP GENERATOR</h2>
@@ -290,9 +312,10 @@
         <div class="empty-state">Click <strong>GENERATE RELATIONSHIP</strong> to connect your active boss to a legendary counterpart with shared lore.</div>
       </div>
     </section>
+    </details>
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
@@ -350,7 +373,7 @@
     </section>
 
     <!-- BOSS PROFILE CARD EXPORT -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">BOSS PROFILE CARD EXPORT</h2>
@@ -404,7 +427,9 @@
     </section>
 
     <!-- 10. BOSS COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: BOSS COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">BOSS COMPARISON</h2>
@@ -420,6 +445,7 @@
         <div class="empty-state">Save Bosses and click <strong>COMPARE TWO SAVED</strong>, press <strong>CURRENT VS RANDOM</strong>, or click <strong>COMPARE B</strong> inside Hall of Legends.</div>
       </div>
     </section>
+    </details>
 
     <!-- ABOUT PANEL -->
     <section class="panel about-panel no-print">
@@ -449,6 +475,6 @@
   <script src="js/hallOfLegends.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

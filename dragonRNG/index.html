@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -24,20 +24,9 @@
         </div>
       </a>
 
-      <nav class="top-nav" aria-label="DRAGON RNG sections">
+      <nav class="top-nav" aria-label="dragonRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#profileSection">Profile</a>
-        <a href="#appearanceSection">Body</a>
-        <a href="#elementSection">Element</a>
-        <a href="#abilitiesSection">Abilities</a>
-        <a href="#statsSection">Stats</a>
-        <a href="#loreSection">Lore</a>
-        <a href="#eggSection">Eggs</a>
-        <a href="#lineageSection">Lineage</a>
-        <a href="#pairSection">Pairs</a>
-        <a href="#comparisonSection">Compare</a>
-        <a href="#aiSection">AI Art</a>
-        <a href="#cardPreviewSection">Card</a>
+        <a href="#eggSection">More Tools</a>
         <a href="#compendiumSection">Compendium</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -100,15 +89,7 @@
       </div>
 
       <!-- Attribute Lock Bar -->
-      <div class="lock-bar">
-        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
-        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Power Rank</label>
-        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
-        <label class="lock-chip"><input type="checkbox" id="lockAge" /> Age / Size</label>
-        <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> Habitat</label>
-      </div>
+      
 
       <!-- Primary Generator Controls -->
       <div class="btn-row">
@@ -121,7 +102,19 @@
       </div>
 
       <!-- Individual Section Randomizers -->
-      <div class="sub-action-bar">
+      <details class="advanced-drawer">
+        <summary class="advanced-summary"><span>ADVANCED OPTIONS, LOCKS &amp; SECTION REROLLS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+        <div class="advanced-body">
+          <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> Species</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Power Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockAge" /> Age / Size</label>
+        <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> Habitat</label>
+      </div>
+          <div class="sub-action-bar">
         <span class="sub-action-label">RANDOMIZE SECTION:</span>
         <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
         <button type="button" id="btnRandAppearance" class="btn btn-xs btn-ghost">Appearance</button>
@@ -132,6 +125,8 @@
         <button type="button" id="btnRandStats" class="btn btn-xs btn-ghost">Statistics</button>
         <button type="button" id="btnRandLore" class="btn btn-xs btn-ghost">Lore</button>
       </div>
+        </div>
+      </details>
 
       <!-- Batch Tray -->
       <div id="batchPanel" class="batch-panel hidden">
@@ -143,8 +138,15 @@
       </div>
     </section>
 
+    <!-- EMPTY STATE (Shown until user presses GENERATE) -->
+    <section id="emptyState" class="panel empty-hero-state no-print" aria-live="polite">
+      <img src="assets/placeholders/dragon-placeholder.svg" alt="Placeholder illustration" width="88" height="88" />
+      <h3>SUMMON A DRAGON TO BEGIN</h3>
+      <p>Nothing has been generated yet. Press <strong>GENERATE DRAGON</strong> above (or open a saved entry below) to reveal the full profile, AI art &amp; card export.</p>
+    </section>
+
     <!-- 3. DRAGON PROFILE -->
-    <section id="profileSection" class="panel rarity-framed">
+    <section id="profileSection" class="panel rarity-framed requires-result hidden">
       <div class="profile-banner">
         <div class="badge-strip">
           <span id="rarityBadge" class="rarity-badge">LEGENDARY</span>
@@ -185,7 +187,9 @@
     </section>
 
     <!-- 4. PHYSICAL APPEARANCE -->
-    <section id="appearanceSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="appearanceSection">
+      <summary class="tool-summary"><span>DRAGON DETAILS: PHYSICAL APPEARANCE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="appearanceSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">PHYSICAL APPEARANCE</h2>
@@ -194,9 +198,12 @@
       </div>
       <div id="appearanceGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 5. ELEMENTAL AFFINITY -->
-    <section id="elementSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="elementSection">
+      <summary class="tool-summary"><span>DRAGON DETAILS: ELEMENTAL AFFINITY</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="elementSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">ELEMENTAL AFFINITY</h2>
@@ -206,9 +213,12 @@
       </div>
       <div id="elementCardsGrid" class="element-cards-grid"></div>
     </section>
+    </details>
 
     <!-- 6. DRAGON ABILITIES -->
-    <section id="abilitiesSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="abilitiesSection">
+      <summary class="tool-summary"><span>DRAGON DETAILS: DRAGON ABILITIES</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="abilitiesSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON ABILITIES</h2>
@@ -217,9 +227,10 @@
       </div>
       <div id="abilitiesGrid" class="abilities-grid"></div>
     </section>
+    </details>
 
     <!-- 7. DRAGON STATISTICS -->
-    <section id="statsSection" class="panel">
+    <section id="statsSection" class="panel requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON STATISTICS</h2>
@@ -231,7 +242,9 @@
     </section>
 
     <!-- 8. DRAGON LORE -->
-    <section id="loreSection" class="panel">
+    <details class="tool-drawer requires-result hidden" data-drawer-for="loreSection">
+      <summary class="tool-summary"><span>DRAGON DETAILS: PERSONALITY, HABITAT & LORE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="loreSection" class="panel">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON HISTORY &amp; LORE</h2>
@@ -240,9 +253,12 @@
       </div>
       <div id="loreGrid" class="telemetry-grid"></div>
     </section>
+    </details>
 
     <!-- 9. DRAGON EGG GENERATOR -->
-    <section id="eggSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="eggSection">
+      <summary class="tool-summary"><span>BONUS TOOL: DRAGON EGG GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="eggSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON EGG GENERATOR</h2>
@@ -257,9 +273,12 @@
         <div class="empty-state">Click <strong>GENERATE DRAGON EGG</strong> to discover a mysterious clutch with matching elemental signature and species prediction.</div>
       </div>
     </section>
+    </details>
 
     <!-- 10. DRAGON LINEAGE GENERATOR -->
-    <section id="lineageSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="lineageSection">
+      <summary class="tool-summary"><span>BONUS TOOL: DRAGON LINEAGE GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="lineageSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON LINEAGE GENERATOR</h2>
@@ -271,9 +290,12 @@
         <div class="empty-state">Click <strong>GENERATE LINEAGE</strong> to unveil an ancestral draconic house tied to the skies.</div>
       </div>
     </section>
+    </details>
 
     <!-- 11. DRAGON PAIR GENERATOR -->
-    <section id="pairSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="pairSection">
+      <summary class="tool-summary"><span>BONUS TOOL: DRAGON PAIR GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="pairSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON PAIR GENERATOR</h2>
@@ -285,9 +307,12 @@
         <div class="empty-state">Click <strong>GENERATE DRAGON PAIR</strong> to weave shared history, elemental synergy, and combined lore for two dragons.</div>
       </div>
     </section>
+    </details>
 
     <!-- 12. DRAGON COMPARISON -->
-    <section id="comparisonSection" class="panel no-print">
+    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
+      <summary class="tool-summary"><span>BONUS TOOL: DRAGON COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">DRAGON COMPARISON</h2>
@@ -303,9 +328,10 @@
         <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or press <strong>COMPARE B</strong> on any dragon in your Compendium.</div>
       </div>
     </section>
+    </details>
 
     <!-- 13. AI DRAGON IMAGE GENERATOR -->
-    <section id="aiSection" class="panel no-print">
+    <section id="aiSection" class="panel no-print requires-result hidden">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">AI DRAGON IMAGE GENERATOR</h2>
@@ -366,7 +392,7 @@
     </section>
 
     <!-- 14. DRAGON PROFILE CARD -->
-    <section id="cardPreviewSection" class="panel">
+    <section id="cardPreviewSection" class="panel requires-result hidden">
       <div class="panel-head no-print">
         <div>
           <h2 class="panel-title">DRAGON PROFILE CARD EXPORT</h2>
@@ -452,6 +478,6 @@
   <script src="js/compendium.js?v=1.0.0"></script>
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

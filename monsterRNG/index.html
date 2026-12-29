@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONSTER RNG — Discover the Unknown. | RNGHub</title>
+  <meta name="description" content="MONSTER RNG by Starless Studio (CONTZ104). Fantasy RPG monster research database generator with 16+ species, 15 elements, 8 rarity tiers, independent F–EX threat ranks, attribute locking, Bestiary, AI pixel art, and PNG/PDF cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <img src="assets/icons/monster-icon.svg" alt="MONSTER RNG emblem" width="32" height="32" class="pixel-img" />
+        <div>
+          <h1 class="brand-title">MONSTER <span class="gold">RNG</span></h1>
+          <p class="brand-sub">GENERATOR #10 // DISCOVER THE UNKNOWN.</p>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="Section navigation">
+        <a href="#homeSection" class="nav-chip">HOME</a>
+        <a href="#generatorSection" class="nav-chip">GENERATOR</a>
+        <a href="#bestiarySection" class="nav-chip">BESTIARY</a>
+        <a href="#aboutSection" class="nav-chip">ABOUT</a>
+        <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 1. MONSTER RNG HOME -->
+    <section id="homeSection" class="pixel-panel hero-panel no-print" aria-label="MONSTER RNG Home">
+      <div class="hero-content">
+        <span class="eyebrow">STARLESS STUDIO // PHASE 12 · FANTASY MONSTER RESEARCH DATABASE</span>
+        <h2 class="hero-heading">DISCOVER THE <span class="gold">UNKNOWN.</span></h2>
+        <p class="hero-desc">
+          Catalog original fantasy RPG monsters with 16 core species plus procedural original lineages, 15 elemental affinities (with dual-element resonance), 8 rarity tiers, independent F–EX threat ranks, attribute locking, section-level rerolling, batch scouting, an interactive Bestiary, optional AI pixel-art illustrations, and collectible PNG/PDF cards.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroGenerateBtn" class="btn btn-primary btn-lg">◆ GENERATE MONSTER</button>
+          <button type="button" id="viewBestiaryBtn" class="btn btn-secondary btn-lg">VIEW BESTIARY</button>
+        </div>
+      </div>
+      <div class="hero-badge-box" aria-hidden="true">
+        <img src="assets/placeholders/monster-placeholder.svg" alt="" width="106" height="106" class="pixel-img" />
+        <span>16+ SPECIES · 15 ELEMENTS · F–EX THREATS</span>
+      </div>
+    </section>
+
+    <!-- 2. MONSTER GENERATOR CONTROLS -->
+    <section id="generatorSection" class="pixel-panel controls-panel no-print" aria-label="Monster Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">FIELD TERMINAL // SPECIMEN SYNTHESIS</p>
+          <h3 class="panel-title">MONSTER GENERATOR CONTROLS</h3>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">RESET GENERATOR</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="speciesSelect" class="field-label">SPECIES FILTER</label>
+          <select id="speciesSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="elementSelect" class="field-label">ELEMENTAL AFFINITY</label>
+          <select id="elementSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="batchCountSelect" class="field-label">MULTI-MONSTER BATCH SIZE</label>
+          <select id="batchCountSelect" class="pixel-input">
+            <option value="3">3 Monsters</option>
+            <option value="5">5 Monsters</option>
+            <option value="10">10 Monsters</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Lock Controls -->
+      <div class="locks-panel">
+        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+        <div class="locks-grid">
+          <label class="lock-chip"><input type="checkbox" id="lockSpecies" /> <span>Species</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockElement" /> <span>Element</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockHabitat" /> <span>Habitat</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockSize" /> <span>Size</span></label>
+        </div>
+      </div>
+
+      <!-- Primary Generator Action Buttons -->
+      <div class="control-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE MONSTER</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
+        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="saveBestiaryTopBtn" class="btn btn-secondary">SAVE TO BESTIARY</button>
+        <button type="button" id="copyProfileTopBtn" class="btn btn-ghost">COPY PROFILE</button>
+      </div>
+
+      <!-- Individual Section Randomizers -->
+      <div class="section-rand-bar">
+        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+        <div class="section-rand-btns">
+          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+          <button type="button" id="randPhysicalBtn" class="btn btn-ghost btn-xs">PHYSICAL</button>
+          <button type="button" id="randAbilitiesBtn" class="btn btn-ghost btn-xs">ABILITIES</button>
+          <button type="button" id="randBehaviourBtn" class="btn btn-ghost btn-xs">BEHAVIOUR</button>
+          <button type="button" id="randHabitatBtn" class="btn btn-ghost btn-xs">HABITAT</button>
+          <button type="button" id="randStatsBtn" class="btn btn-ghost btn-xs">STATS</button>
+          <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Multi-Monster Drawer -->
+    <section id="batchSection" class="pixel-panel batch-panel hidden no-print" aria-label="Generated Batch Results">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">FIELD SURVEY // MULTI-ROLL BATCH</p>
+          <h3 class="panel-title">GENERATED MONSTER BATCH</h3>
+        </div>
+        <button type="button" id="closeBatchBtn" class="btn btn-ghost btn-xs">CLOSE BATCH</button>
+      </div>
+      <div id="batchGrid" class="batch-grid"></div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="pixel-panel empty-state no-print" aria-live="polite">
+      <img src="assets/placeholders/monster-placeholder.svg" alt="Monster scanner placeholder" width="88" height="88" class="pixel-img" />
+      <h3>NO SPECIMEN CATALOGED</h3>
+      <p>Press <strong>GENERATE MONSTER</strong> above to synthesize your first fantasy creature.</p>
+    </section>
+
+    <!-- 3. GENERATED MONSTER PROFILE -->
+    <section id="profileSection" class="hidden" aria-label="Generated Monster Profile">
+      <article id="monsterProfileCard" class="pixel-panel monster-card rarity-common">
+        <div class="card-top-bar">
+          <div class="card-id-group">
+            <span class="monster-id" id="resId">MON-0000-00000</span>
+            <span class="threat-badge" id="resThreatBadge">RANK C · SQUAD HAZARD</span>
+          </div>
+          <span class="rarity-badge" id="resRarityBadge">COMMON (35%)</span>
+        </div>
+
+        <div class="profile-hero">
+          <h2 class="monster-name" id="resName">Monster Name</h2>
+          <p class="monster-title" id="resTitle">"Monster Title"</p>
+          <div class="pill-row">
+            <span class="info-pill is-gold" id="resSpecies">Beast</span>
+            <span class="info-pill" id="resClassification">Terrestrial Fauna</span>
+            <span class="info-pill is-element" id="resElementBadge">ELEMENT: FIRE</span>
+            <span class="info-pill" id="resDiscoveryStatus">Confirmed</span>
+          </div>
+          <p class="appearance-banner" id="resNaturalAppearance"></p>
+        </div>
+
+        <!-- Collapsible Research Dossiers (STRICT align-items: start + + OPEN / − HIDE badges) -->
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">◈ PHYSICAL CHARACTERISTICS</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Body Structure</dt><dd id="resBodyStructure">—</dd>
+                <dt>Size &amp; Height Category</dt><dd id="resSizeHeight">—</dd>
+                <dt>Colours (Main / Secondary)</dt><dd id="resColours">—</dd>
+                <dt>Skin / Body Texture</dt><dd id="resTexture">—</dd>
+                <dt>Eyes</dt><dd id="resEyes">—</dd>
+                <dt>Head Structure</dt><dd id="resHead">—</dd>
+                <dt>Limbs</dt><dd id="resLimbs">—</dd>
+                <dt>Distinctive Features</dt><dd id="resDistinctive">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">✦ ABILITIES &amp; AFFINITIES</span></summary>
+            <div class="dossier-body">
+              <div class="ability-stack">
+                <div class="ab-box"><span class="ab-tag">MAIN</span><strong id="resAbMainName">—</strong><p id="resAbMainDesc">—</p></div>
+                <div class="ab-box"><span class="ab-tag">SECONDARY</span><strong id="resAbSecName">—</strong><p id="resAbSecDesc">—</p></div>
+                <div class="ab-box"><span class="ab-tag">PASSIVE</span><strong id="resAbPassName">—</strong><p id="resAbPassDesc">—</p></div>
+                <div class="ab-box"><span class="ab-tag">SPECIAL</span><strong id="resAbSpecName">—</strong><p id="resAbSpecDesc">—</p></div>
+                <div class="ab-box is-ult"><span class="ab-tag">ULTIMATE</span><strong id="resAbUltName">—</strong><p id="resAbUltDesc">—</p></div>
+              </div>
+              <dl class="kv-list">
+                <dt>Weakness</dt><dd id="resWeakness">—</dd>
+                <dt>Resistance</dt><dd id="resResistance">—</dd>
+                <dt>Unique Trait</dt><dd id="resUniqueTrait">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">⚑ BEHAVIOUR &amp; ECOLOGY</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Temperament</dt><dd id="resTemp">—</dd>
+                <dt>Intelligence</dt><dd id="resIntel">—</dd>
+                <dt>Aggression Level</dt><dd id="resAggr">—</dd>
+                <dt>Social Behaviour</dt><dd id="resSocial">—</dd>
+                <dt>Hunting Style</dt><dd id="resHunting">—</dd>
+                <dt>Activity Period</dt><dd id="resActivity">—</dd>
+                <dt>Territorial Behaviour</dt><dd id="resTerritorial">—</dd>
+                <dt>Special Behaviour</dt><dd id="resSpecBehav">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">◆ HABITAT &amp; ENVIRONMENT</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Primary Habitat</dt><dd id="resHabPrimary">—</dd>
+                <dt>Secondary Habitat</dt><dd id="resHabSecondary">—</dd>
+                <dt>Climate</dt><dd id="resHabClimate">—</dd>
+                <dt>Preferred Environment</dt><dd id="resHabEnv">—</dd>
+                <dt>Territory</dt><dd id="resHabTerritory">—</dd>
+                <dt>Natural Resources</dt><dd id="resHabResources">—</dd>
+                <dt>Habitat Notes</dt><dd id="resHabDesc">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card dossier-span-2" open>
+            <summary class="dossier-summary"><span class="summary-title">❖ LORE, DISCOVERY &amp; MYSTERIOUS SECRET</span></summary>
+            <div class="dossier-body lore-two-col">
+              <dl class="kv-list">
+                <dt>Origin</dt><dd id="resLoreOrigin">—</dd>
+                <dt>Backstory</dt><dd id="resLoreBackstory">—</dd>
+                <dt>Historical Records</dt><dd id="resLoreHistory">—</dd>
+                <dt>Known Legends</dt><dd id="resLoreLegends">—</dd>
+              </dl>
+              <dl class="kv-list">
+                <dt>Discovery Location</dt><dd id="resLoreDiscovery">—</dd>
+                <dt>Ecological Role</dt><dd id="resLoreEco">—</dd>
+                <dt>Unique Trivia</dt><dd id="resLoreTrivia">—</dd>
+                <dt>Mysterious Secret</dt><dd class="secret-dd" id="resLoreSecret">—</dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. MONSTER STATISTICS -->
+    <section id="statsSection" class="pixel-panel hidden" aria-label="Monster Statistics">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">RPG COMBAT TELEMETRY</p>
+          <h3 class="panel-title">MONSTER STATISTICS</h3>
+        </div>
+        <span id="resPowerSummary" class="power-summary">HP 0</span>
+      </div>
+      <div id="resStatBars" class="stat-bars-grid"></div>
+    </section>
+
+    <!-- 5. AI MONSTER IMAGE GENERATOR -->
+    <section id="aiSection" class="pixel-panel hidden no-print" aria-label="AI Monster Image Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">OPTIONAL FREE PIXEL-ART SYNTHESIS</p>
+          <h3 class="panel-title">AI MONSTER IMAGE GENERATOR</h3>
+        </div>
+        <span id="uploadQuotaText" class="quota-text">Uploaded image slots: 0/10</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="artwork-column">
+          <div class="artwork-frame">
+            <span class="img-mode-badge" id="resImgBadge">DEFAULT PLACEHOLDER</span>
+            <img id="resArtImg" src="assets/placeholders/monster-placeholder.svg" alt="Monster pixel-art illustration" class="pixel-art-display" />
+            <div id="resArtLoading" class="art-loading hidden" role="status" aria-live="polite">
+              <div class="pixel-spinner" aria-hidden="true"></div>
+              <span>RENDERING MONSTER...</span>
+            </div>
+          </div>
+          <p class="img-caption" id="resImgCaption"></p>
+        </div>
+
+        <div class="ai-controls-column">
+          <div class="img-actions-grid">
+            <button type="button" id="generateImgBtn" class="btn btn-primary btn-sm">GENERATE IMAGE</button>
+            <button type="button" id="regenerateImgBtn" class="btn btn-secondary btn-sm">REGENERATE IMAGE</button>
+            <button type="button" id="uploadImgBtn" class="btn btn-secondary btn-sm">UPLOAD IMAGE</button>
+            <button type="button" id="restoreDefaultImgBtn" class="btn btn-ghost btn-sm">RESTORE DEFAULT</button>
+          </div>
+          <input type="file" id="uploadImgInput" accept="image/*" class="hidden" aria-label="Upload custom monster illustration" />
+
+          <div class="upload-meta-row">
+            <button type="button" id="removeUploadBtn" class="btn btn-danger btn-xs hidden">REMOVE UPLOADED IMAGE</button>
+          </div>
+
+          <p id="imgStatusText" class="img-status-msg" role="status" aria-live="polite"></p>
+
+          <div id="corsFallbackBox" class="cors-fallback-box hidden" role="alert">
+            <p id="corsFallbackMsg"></p>
+            <div class="cors-fallback-actions">
+              <button type="button" id="exportFallbackPngBtn" class="btn btn-primary btn-xs">EXPORT PNG WITH FALLBACK ART</button>
+              <button type="button" id="dismissCorsBtn" class="btn btn-ghost btn-xs">DISMISS</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="resPromptText" class="field-label">GENERATED PIXEL-ART IMAGE PROMPT</label>
+              <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-xs">COPY PROMPT</button>
+            </div>
+            <textarea id="resPromptText" class="pixel-textarea" rows="4" readonly></textarea>
+            <p class="provider-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown/IP). Regenerating artwork never changes monster stats or lore.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MONSTER PROFILE CARD PREVIEW & EXPORT -->
+    <section id="cardPreviewSection" class="pixel-panel hidden" aria-label="Monster Profile Card Preview">
+      <div class="panel-head no-print">
+        <div>
+          <p class="eyebrow">COLLECTIBLE EXPORT // PNG &amp; PRINT PDF</p>
+          <h3 class="panel-title">MONSTER PROFILE CARD PREVIEW</h3>
+        </div>
+      </div>
+
+      <div id="previewCardBox" class="preview-card rarity-common">
+        <div class="preview-top">
+          <span class="monster-id" id="previewId">MON-0000-00000</span>
+          <div class="preview-badges">
+            <span class="threat-badge" id="previewThreat">RANK C</span>
+            <span class="rarity-badge" id="previewRarity">COMMON</span>
+          </div>
+        </div>
+        <div class="preview-body">
+          <img id="previewArtImg" src="assets/placeholders/monster-placeholder.svg" alt="Monster card artwork preview" class="preview-art" />
+          <div class="preview-info">
+            <h4 class="preview-name" id="previewName">Monster Name</h4>
+            <p class="preview-sub"><span id="previewSpecies">Beast</span> · <span id="previewElement">Fire</span> · <span id="previewHabitat">Habitat</span></p>
+            <div class="preview-stats-mini" id="previewStatsMini"></div>
+            <p class="preview-ability"><strong>MAIN ABILITY:</strong> <span id="previewMainAb">—</span></p>
+            <p class="preview-lore" id="previewShortLore">—</p>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <span>RNGHUB · MONSTER RNG v1.0.0</span>
+          <span>STARLESS STUDIO // CONTZ104</span>
+        </div>
+      </div>
+
+      <div class="export-actions no-print">
+        <button type="button" id="exportPngBtn" class="btn btn-primary">DOWNLOAD PNG CARD</button>
+        <button type="button" id="printPdfBtn" class="btn btn-secondary">PRINT / SAVE PDF</button>
+        <button type="button" id="saveBestiaryBtn" class="btn btn-secondary">SAVE TO BESTIARY</button>
+        <button type="button" id="copyProfileBtn" class="btn btn-ghost">COPY MONSTER PROFILE</button>
+      </div>
+    </section>
+
+    <!-- 7. MONSTER BESTIARY -->
+    <section id="bestiarySection" class="pixel-panel no-print" aria-label="Monster Bestiary">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">LOCAL ARCHIVE // ISOLATED STORAGE (monsterRNG_*)</p>
+          <h3 class="panel-title">MONSTER BESTIARY (<span id="bestiaryCount">0 / 0 saved</span>)</h3>
+        </div>
+        <button type="button" id="clearBestiaryBtn" class="btn btn-danger btn-xs">CLEAR BESTIARY</button>
+      </div>
+
+      <div class="bestiary-filters">
+        <input type="search" id="bestiarySearch" class="pixel-input" placeholder="Search by monster name, species, or ID..." aria-label="Search Bestiary" />
+        <select id="bestiarySpeciesFilter" class="pixel-input" aria-label="Filter by species"></select>
+        <select id="bestiaryRarityFilter" class="pixel-input" aria-label="Filter by rarity"></select>
+        <select id="bestiaryElementFilter" class="pixel-input" aria-label="Filter by element"></select>
+        <select id="bestiaryThreatFilter" class="pixel-input" aria-label="Filter by threat rank"></select>
+        <select id="bestiarySort" class="pixel-input" aria-label="Sort Bestiary">
+          <option value="newest">Sort: Newest Saved</option>
+          <option value="name_asc">Sort: Name (A–Z)</option>
+          <option value="name_desc">Sort: Name (Z–A)</option>
+          <option value="rarity_desc">Sort: Rarity (Highest)</option>
+          <option value="rarity_asc">Sort: Rarity (Lowest)</option>
+        </select>
+      </div>
+
+      <div id="bestiaryList" class="bestiary-list"></div>
+    </section>
+
+    <!-- 8. ABOUT MONSTER RNG -->
+    <section id="aboutSection" class="pixel-panel no-print" aria-label="About MONSTER RNG">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">DATABASE DOCUMENTATION</p>
+          <h3 class="panel-title">ABOUT MONSTER RNG</h3>
+        </div>
+        <span class="version-pill">v1.0.0 · PHASE 12</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-block">
+          <h4>RARITY VS. THREAT INDEPENDENCE</h4>
+          <p>Rarity (Common 35% down to Unknown 1%) measures how rarely a monster is sighted, while Threat Rank (Rank F through Rank EX) is rolled independently—meaning a Common monster can still be a deadly Rank S threat, and a Legendary specimen may be peaceful or elusive.</p>
+        </div>
+        <div class="about-block">
+          <h4>FREE-FIRST &amp; PRIVATE STORAGE</h4>
+          <p>Built by <strong>CONTZ104 / STARLESS STUDIO</strong> with HTML5, CSS3, and Vanilla JavaScript. All Bestiary saves, locks, and up to 10 compressed uploaded images stay strictly in isolated browser LocalStorage keys prefixed with <code>monsterRNG_</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>RNGHUB · MONSTER RNG v1.0.0</span>
+    <span class="sep">◆</span>
+    <span>DEV: CONTZ104</span>
+    <span class="sep">◆</span>
+    <span>STARLESS STUDIO</span>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/monsterData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/bestiary.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

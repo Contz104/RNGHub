@@ -1,0 +1,102 @@
+/* ==========================================================================
+   MONSTER RNG — Clean Printable Monster Profile & Card PDF Layout
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 10px !important;
+  }
+
+  .pixel-panel,
+  .preview-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2px solid #2b1742 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    break-inside: avoid;
+  }
+
+  .monster-name,
+  .monster-title,
+  .panel-title,
+  .summary-title,
+  .preview-name,
+  .preview-sub,
+  .kv-list dt,
+  .ab-box strong {
+    color: #1c102d !important;
+  }
+
+  .rarity-badge,
+  .threat-badge,
+  .info-pill,
+  .ab-tag,
+  .preview-stats-mini span {
+    background: #f4f1fa !important;
+    border: 1px solid #4c2d73 !important;
+    color: #1c102d !important;
+  }
+
+  .preview-stats-mini strong,
+  .kv-list dd,
+  .ab-box p,
+  .appearance-banner,
+  .preview-ability,
+  .preview-lore,
+  .stat-name,
+  .stat-val {
+    color: #111111 !important;
+  }
+
+  .dossier-card,
+  .ab-box,
+  .appearance-banner,
+  .secret-dd {
+    background: #faf9fc !important;
+    border-color: #cccccc !important;
+  }
+
+  .dossier-summary {
+    background: #efeaf7 !important;
+    padding: 7px 10px !important;
+  }
+
+  .dossier-summary::after {
+    display: none !important;
+  }
+
+  .stat-track,
+  .stat-fill,
+  .preview-art {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stat-track {
+    background: #e5e2ec !important;
+  }
+
+  .stat-fill {
+    background: #4c2d73 !important;
+  }
+}

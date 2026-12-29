@@ -1,0 +1,97 @@
+/* ==========================================================================
+   QUEST RNG — Clean Printable Quest Card & Profile PDF Layout
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 10px !important;
+  }
+
+  .pixel-panel,
+  .preview-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2px solid #2b1742 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    break-inside: avoid;
+  }
+
+  .quest-name,
+  .quest-title,
+  .panel-title,
+  .summary-title,
+  .preview-name,
+  .preview-sub,
+  .kv-list dt,
+  .mini-head,
+  .obj-tag,
+  .cond-k,
+  .rew-k,
+  .rew-stat strong {
+    color: #1c102d !important;
+  }
+
+  .rarity-badge,
+  .diff-badge,
+  .status-pill,
+  .info-pill {
+    background: #f4f1fa !important;
+    border: 1px solid #4c2d73 !important;
+    color: #1c102d !important;
+  }
+
+  .dossier-card,
+  .obj-box,
+  .cond-cell,
+  .rew-stat,
+  .rew-card,
+  .highlight-dd {
+    background: #faf9fc !important;
+    border-color: #cccccc !important;
+    color: #111111 !important;
+  }
+
+  .kv-list dd,
+  .lore-list,
+  .obj-box p,
+  .cond-cell p,
+  .rew-card p,
+  .preview-line,
+  .preview-lore {
+    color: #111111 !important;
+  }
+
+  .dossier-summary {
+    background: #efeaf7 !important;
+    padding: 7px 10px !important;
+  }
+
+  .dossier-summary::after {
+    display: none !important;
+  }
+
+  .preview-art {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

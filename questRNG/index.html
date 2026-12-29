@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUEST RNG — Every Adventure Begins With a Quest. | RNGHub</title>
+  <meta name="description" content="QUEST RNG by Starless Studio (CONTZ104). Procedural RPG quest generator with 16+ categories, 10 objective styles, quest givers, locations, storylines, scaled rewards, outcomes, connected quest chains, interactive Quest Board, AI pixel art, and PNG/PDF cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <img src="assets/icons/quest-icon.svg" alt="QUEST RNG scroll emblem" width="32" height="32" class="pixel-img" />
+        <div>
+          <h1 class="brand-title">QUEST <span class="gold">RNG</span></h1>
+          <p class="brand-sub">GENERATOR #12 // EVERY ADVENTURE BEGINS WITH A QUEST.</p>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="Section navigation">
+        <a href="#homeSection" class="nav-chip">HOME</a>
+        <a href="#generatorSection" class="nav-chip">GENERATOR</a>
+        <a href="#chainSection" class="nav-chip">CHAINS</a>
+        <a href="#boardSection" class="nav-chip">QUEST BOARD</a>
+        <a href="#aboutSection" class="nav-chip">ABOUT</a>
+        <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 1. QUEST RNG HOME -->
+    <section id="homeSection" class="pixel-panel hero-panel no-print" aria-label="QUEST RNG Home">
+      <div class="hero-content">
+        <span class="eyebrow">STARLESS STUDIO // PHASE 14 · PROCEDURAL RPG QUEST ENGINE</span>
+        <h2 class="hero-heading">EVERY ADVENTURE BEGINS <span class="gold">WITH A QUEST.</span></h2>
+        <p class="hero-desc">
+          Generate original fantasy RPG commissions across 16+ quest categories with coherent objectives, quest givers, locations, storylines, twists, scaled rewards, multiple endings, connected Quest Chains, a persistent interactive Quest Board, optional AI pixel-art scenes, and collectible PNG/PDF cards.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroGenerateBtn" class="btn btn-primary btn-lg">◆ GENERATE QUEST</button>
+          <button type="button" id="viewBoardBtn" class="btn btn-secondary btn-lg">VIEW QUEST BOARD</button>
+        </div>
+      </div>
+      <div class="hero-badge-box" aria-hidden="true">
+        <img src="assets/placeholders/quest-placeholder.svg" alt="" width="106" height="106" class="pixel-img" />
+        <span>16+ CATEGORIES · QUEST CHAINS · BOARD</span>
+      </div>
+    </section>
+
+    <!-- 2. QUEST GENERATOR CONTROLS -->
+    <section id="generatorSection" class="pixel-panel controls-panel no-print" aria-label="Quest Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">GUILD NOTICE FORGE // PARAMETERS</p>
+          <h3 class="panel-title">QUEST GENERATOR CONTROLS</h3>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">RESET GENERATOR</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="categorySelect" class="field-label">QUEST CATEGORY FILTER</label>
+          <select id="categorySelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="batchCountSelect" class="field-label">MULTI-QUEST BATCH SIZE</label>
+          <select id="batchCountSelect" class="pixel-input">
+            <option value="3">3 Quests</option>
+            <option value="5">5 Quests</option>
+            <option value="10">10 Quests</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Locks -->
+      <div class="locks-panel">
+        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+        <div class="locks-grid">
+          <label class="lock-chip"><input type="checkbox" id="lockCategory" /> <span>Category</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockDifficulty" /> <span>Difficulty Rank</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockGiver" /> <span>Quest Giver</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockLocation" /> <span>Location</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockObjective" /> <span>Objectives</span></label>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE QUEST</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
+        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="saveBoardTopBtn" class="btn btn-secondary">SAVE TO QUEST BOARD</button>
+        <button type="button" id="copyQuestTopBtn" class="btn btn-ghost">COPY FULL QUEST</button>
+      </div>
+
+      <div class="section-rand-bar">
+        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+        <div class="section-rand-btns">
+          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+          <button type="button" id="randObjBtn" class="btn btn-ghost btn-xs">OBJECTIVES</button>
+          <button type="button" id="randGiverBtn" class="btn btn-ghost btn-xs">QUEST GIVER</button>
+          <button type="button" id="randLocBtn" class="btn btn-ghost btn-xs">LOCATION</button>
+          <button type="button" id="randStoryBtn" class="btn btn-ghost btn-xs">STORY &amp; OBSTACLES</button>
+          <button type="button" id="randRewardsBtn" class="btn btn-ghost btn-xs">REWARDS</button>
+          <button type="button" id="randOutcomesBtn" class="btn btn-ghost btn-xs">OUTCOMES &amp; LINKS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Multi-Quest Drawer -->
+    <section id="batchSection" class="pixel-panel hidden no-print" aria-label="Generated Quest Batch">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">NOTICE BUNDLE // MULTIPLE COMMISSIONS</p>
+          <h3 class="panel-title">GENERATED QUEST BATCH</h3>
+        </div>
+        <button type="button" id="closeBatchBtn" class="btn btn-ghost btn-xs">CLOSE BATCH</button>
+      </div>
+      <div id="batchGrid" class="batch-grid"></div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="pixel-panel empty-state no-print" aria-live="polite">
+      <img src="assets/placeholders/quest-placeholder.svg" alt="Quest notice board placeholder" width="88" height="88" class="pixel-img" />
+      <h3>NO QUEST COMMISSIONED YET</h3>
+      <p>Press <strong>GENERATE QUEST</strong> above to pin your first RPG adventure notice.</p>
+    </section>
+
+    <!-- 3. GENERATED QUEST PROFILE (Identity + Quest Giver + Location) -->
+    <section id="profileSection" class="hidden" aria-label="Generated Quest Profile">
+      <article id="questProfileCard" class="pixel-panel quest-card rarity-common">
+        <div class="card-top-bar">
+          <div class="card-id-group">
+            <span class="quest-id" id="resId">QST-0000-00000</span>
+            <span class="diff-badge" id="resDiffBadge">RANK C · LV. 23–35</span>
+            <span class="status-pill is-available" id="resStatusBadge">AVAILABLE</span>
+          </div>
+          <span class="rarity-badge" id="resRarityBadge">COMMON (35%)</span>
+        </div>
+
+        <div class="profile-hero">
+          <h2 class="quest-name" id="resName">Quest Name</h2>
+          <p class="quest-title" id="resTitle">"Quest Title"</p>
+          <div class="pill-row">
+            <span class="info-pill is-gold" id="resCategory">Main Story Quest</span>
+            <span class="info-pill" id="resRecLevel">Rec. Lv. 1–5</span>
+            <span class="info-pill" id="resEstTime">Est. 30 min</span>
+          </div>
+        </div>
+
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">♛ QUEST GIVER (NPC)</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>NPC Name &amp; Title</dt><dd><strong id="resGiverName">—</strong> — <span id="resGiverTitle">—</span></dd>
+                <dt>Species &amp; Occupation</dt><dd id="resGiverSpeciesOcc">—</dd>
+                <dt>Personality</dt><dd id="resGiverPers">—</dd>
+                <dt>Location</dt><dd id="resGiverLoc">—</dd>
+                <dt>Reason for Request</dt><dd id="resGiverReason">—</dd>
+                <dt>Relationship to Quest</dt><dd id="resGiverRel">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">◈ QUEST LOCATION</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Region &amp; Location</dt><dd><strong id="resLocName">—</strong> (<span id="resLocRegion">—</span>)</dd>
+                <dt>Environment &amp; Climate</dt><dd><span id="resLocEnv">—</span> · <span id="resLocClimate">—</span></dd>
+                <dt>Geographic Features</dt><dd id="resLocFeatures">—</dd>
+                <dt>Nearby Settlement</dt><dd id="resLocSettle">—</dd>
+                <dt>Important Landmark</dt><dd id="resLocLandmark">—</dd>
+                <dt>Location Description</dt><dd id="resLocDesc">—</dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. QUEST OBJECTIVES -->
+    <section id="objectivesSection" class="pixel-panel hidden" aria-label="Quest Objectives">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">MISSION DIRECTIVES</p>
+          <h3 class="panel-title">QUEST OBJECTIVES</h3>
+        </div>
+        <span id="resObjStyle" class="quota-text">STYLE: —</span>
+      </div>
+
+      <div class="obj-grid">
+        <div class="obj-box is-primary"><span class="obj-tag">PRIMARY OBJECTIVE</span><p id="resObjPrimary">—</p></div>
+        <div class="obj-box"><span class="obj-tag">SECONDARY OBJECTIVE</span><p id="resObjSecondary">—</p></div>
+        <div class="obj-box"><span class="obj-tag">OPTIONAL OBJECTIVE</span><p id="resObjOptional">—</p></div>
+        <div class="obj-box is-hidden"><span class="obj-tag">HIDDEN OBJECTIVE</span><p id="resObjHidden">—</p></div>
+      </div>
+
+      <div class="conditions-grid">
+        <div class="cond-cell"><span class="cond-k">COMPLETION REQUIREMENTS</span><p id="resObjReq">—</p></div>
+        <div class="cond-cell"><span class="cond-k">SUCCESS CONDITIONS</span><p id="resObjSuccess">—</p></div>
+        <div class="cond-cell"><span class="cond-k">FAILURE CONDITIONS</span><p id="resObjFailure">—</p></div>
+      </div>
+    </section>
+
+    <!-- 5. QUEST STORYLINE (with Obstacles, Outcomes & Connections) -->
+    <section id="storylineSection" class="pixel-panel hidden" aria-label="Quest Storyline">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">NARRATIVE ARC, CHALLENGES &amp; ENDINGS</p>
+          <h3 class="panel-title">QUEST STORYLINE</h3>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary"><span class="summary-title">✦ STORYLINE &amp; PLOT TWIST</span></summary>
+          <div class="dossier-body">
+            <dl class="kv-list">
+              <dt>Introduction</dt><dd id="resStoryIntro">—</dd>
+              <dt>Background Story</dt><dd id="resStoryBg">—</dd>
+              <dt>Main Conflict</dt><dd id="resStoryConflict">—</dd>
+            </dl>
+            <h4 class="mini-head">IMPORTANT EVENTS</h4>
+            <ul id="resStoryEvents" class="lore-list"></ul>
+            <dl class="kv-list">
+              <dt>Unexpected Twist</dt><dd class="highlight-dd" id="resStoryTwist">—</dd>
+              <dt>Hidden Information</dt><dd id="resStoryHidden">—</dd>
+              <dt>Final Revelation</dt><dd id="resStoryRev">—</dd>
+              <dt>Quest Conclusion</dt><dd id="resStoryConcl">—</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary"><span class="summary-title">⚑ OBSTACLES &amp; CHALLENGES</span></summary>
+          <div class="dossier-body">
+            <dl class="kv-list">
+              <dt>Environmental Challenges</dt><dd id="resObsEnv">—</dd>
+              <dt>Creature Encounters</dt><dd id="resObsCreatures">—</dd>
+              <dt>Magical Obstacles</dt><dd id="resObsMag">—</dd>
+              <dt>Puzzles</dt><dd id="resObsPuz">—</dd>
+              <dt>Exploration Challenges</dt><dd id="resObsExp">—</dd>
+              <dt>Unexpected Events</dt><dd id="resObsUnexp">—</dd>
+              <dt>Optional Challenges</dt><dd id="resObsOpt">—</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary"><span class="summary-title">◆ POSSIBLE QUEST OUTCOMES</span></summary>
+          <div class="dossier-body">
+            <dl class="kv-list">
+              <dt>Complete Success</dt><dd id="resOutComp">—</dd>
+              <dt>Partial Success</dt><dd id="resOutPart">—</dd>
+              <dt>Unexpected Outcome</dt><dd id="resOutUnexp">—</dd>
+              <dt>Hidden Ending</dt><dd id="resOutHid">—</dd>
+              <dt>Secret Reward Outcome</dt><dd class="highlight-dd" id="resOutSec">—</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary"><span class="summary-title">❖ QUEST CONNECTIONS &amp; WORLD IMPACT</span></summary>
+          <div class="dossier-body">
+            <dl class="kv-list">
+              <dt>Quest Chain Name</dt><dd id="resConnChain">—</dd>
+              <dt>Story Arc</dt><dd id="resConnArc">—</dd>
+              <dt>Previous Quest</dt><dd id="resConnPrev">—</dd>
+              <dt>Follow-up Quest</dt><dd id="resConnFollow">—</dd>
+              <dt>Related Quest</dt><dd id="resConnRel">—</dd>
+              <dt>World Impact</dt><dd id="resConnImpact">—</dd>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. QUEST REWARDS -->
+    <section id="rewardsSection" class="pixel-panel hidden" aria-label="Quest Rewards">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">SCALED BY DIFFICULTY &amp; RARITY</p>
+          <h3 class="panel-title">QUEST REWARDS</h3>
+        </div>
+      </div>
+
+      <div class="rewards-top-stats">
+        <div class="rew-stat"><span class="rew-k">EXPERIENCE</span><strong id="resRewXp">0 XP</strong></div>
+        <div class="rew-stat"><span class="rew-k">GOLD BOUNTY</span><strong class="gold" id="resRewGold">0 Gold</strong></div>
+        <div class="rew-stat"><span class="rew-k">REPUTATION</span><strong id="resRewRep">+0 Rep</strong></div>
+      </div>
+
+      <div class="rewards-grid">
+        <div class="rew-card"><span class="rew-k">ITEM REWARD</span><p id="resRewItem">—</p></div>
+        <div class="rew-card"><span class="rew-k">EQUIPMENT REWARD</span><p id="resRewEquip">—</p></div>
+        <div class="rew-card"><span class="rew-k">SPECIAL UNLOCK</span><p id="resRewUnlock">—</p></div>
+        <div class="rew-card"><span class="rew-k">BONUS REWARD</span><p id="resRewBonus">—</p></div>
+        <div class="rew-card is-secret"><span class="rew-k">HIDDEN REWARD</span><p id="resRewHidden">—</p></div>
+      </div>
+    </section>
+
+    <!-- 7. QUEST CHAIN GENERATOR -->
+    <section id="chainSection" class="pixel-panel no-print" aria-label="Quest Chain Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">MULTI-CHAPTER STORY ARC ENGINE</p>
+          <h3 class="panel-title">QUEST CHAIN GENERATOR</h3>
+        </div>
+        <div class="chain-controls">
+          <select id="chainLengthSelect" class="pixel-input chain-select" aria-label="Quest chain length">
+            <option value="short">Short Chain (3 Quests)</option>
+            <option value="medium" selected>Medium Chain (5 Quests)</option>
+            <option value="long">Long Chain (7 Quests)</option>
+          </select>
+          <button type="button" id="generateChainBtn" class="btn btn-primary btn-sm">◆ GENERATE CHAIN</button>
+        </div>
+      </div>
+
+      <div id="chainOutputBox" class="chain-output hidden">
+        <div class="chain-summary">
+          <h4 id="chainName">Chain Name</h4>
+          <p class="chain-arc" id="chainArc">—</p>
+          <dl class="kv-list">
+            <dt>Main Antagonist</dt><dd id="chainAntagonist">—</dd>
+            <dt>Overall Objective</dt><dd id="chainOverallObj">—</dd>
+            <dt>Final Chain Reward</dt><dd class="gold" id="chainFinalReward">—</dd>
+            <dt>Story Conclusion</dt><dd id="chainConclusion">—</dd>
+          </dl>
+        </div>
+        <div id="chainStepsList" class="chain-steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. AI QUEST IMAGE GENERATOR -->
+    <section id="aiSection" class="pixel-panel hidden no-print" aria-label="AI Quest Image Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">OPTIONAL FREE PIXEL-ART SYNTHESIS</p>
+          <h3 class="panel-title">AI QUEST IMAGE GENERATOR</h3>
+        </div>
+        <span id="uploadQuotaText" class="quota-text">Uploaded image slots: 0/10</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="artwork-column">
+          <div class="artwork-frame">
+            <span class="img-mode-badge" id="resImgBadge">DEFAULT PLACEHOLDER</span>
+            <img id="resArtImg" src="assets/placeholders/quest-placeholder.svg" alt="Quest pixel-art illustration" class="pixel-art-display" />
+            <div id="resArtLoading" class="art-loading hidden" role="status" aria-live="polite">
+              <div class="pixel-spinner" aria-hidden="true"></div>
+              <span>RENDERING QUEST ART...</span>
+            </div>
+          </div>
+          <p class="img-caption" id="resImgCaption"></p>
+        </div>
+
+        <div class="ai-controls-column">
+          <div class="field-group">
+            <label for="imageTypeSelect" class="field-label">QUEST IMAGE TYPE</label>
+            <select id="imageTypeSelect" class="pixel-input">
+              <option value="scene">Quest Scene</option>
+              <option value="location">Quest Location</option>
+              <option value="npc">Quest NPC (Giver Portrait)</option>
+              <option value="objective">Quest Objective / Relic</option>
+              <option value="boss">Quest Boss / Creature</option>
+            </select>
+          </div>
+
+          <div class="img-actions-grid">
+            <button type="button" id="generateImgBtn" class="btn btn-primary btn-sm">GENERATE IMAGE</button>
+            <button type="button" id="regenerateImgBtn" class="btn btn-secondary btn-sm">REGENERATE IMAGE</button>
+            <button type="button" id="uploadImgBtn" class="btn btn-secondary btn-sm">UPLOAD IMAGE</button>
+            <button type="button" id="restoreDefaultImgBtn" class="btn btn-ghost btn-sm">RESTORE DEFAULT</button>
+          </div>
+          <input type="file" id="uploadImgInput" accept="image/*" class="hidden" aria-label="Upload custom quest illustration" />
+
+          <div>
+            <button type="button" id="removeUploadBtn" class="btn btn-danger btn-xs hidden">REMOVE UPLOADED IMAGE</button>
+          </div>
+
+          <p id="imgStatusText" class="img-status-msg" role="status" aria-live="polite"></p>
+
+          <div id="corsFallbackBox" class="cors-fallback-box hidden" role="alert">
+            <p id="corsFallbackMsg"></p>
+            <div class="cors-fallback-actions">
+              <button type="button" id="exportFallbackPngBtn" class="btn btn-primary btn-xs">EXPORT PNG WITH FALLBACK ART</button>
+              <button type="button" id="dismissCorsBtn" class="btn btn-ghost btn-xs">DISMISS</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="resPromptText" class="field-label">GENERATED PIXEL-ART PROMPT</label>
+              <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-xs">COPY PROMPT</button>
+            </div>
+            <textarea id="resPromptText" class="pixel-textarea" rows="4" readonly></textarea>
+            <p class="provider-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown/IP). Regenerating artwork never modifies quest objectives, storyline, or rewards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. QUEST CARD PREVIEW & EXPORT -->
+    <section id="cardPreviewSection" class="pixel-panel hidden" aria-label="Quest Card Preview">
+      <div class="panel-head no-print">
+        <div>
+          <p class="eyebrow">COLLECTIBLE EXPORT // PNG &amp; PRINT PDF</p>
+          <h3 class="panel-title">QUEST CARD PREVIEW</h3>
+        </div>
+      </div>
+
+      <div id="previewCardBox" class="preview-card rarity-common">
+        <div class="preview-top">
+          <span class="quest-id" id="prevId">QST-0000-00000</span>
+          <div class="preview-badges">
+            <span class="diff-badge" id="prevDiff">RANK C</span>
+            <span class="rarity-badge" id="prevRarity">COMMON</span>
+          </div>
+        </div>
+        <div class="preview-body">
+          <img id="prevArtImg" src="assets/placeholders/quest-placeholder.svg" alt="Quest card artwork preview" class="preview-art" />
+          <div class="preview-info">
+            <h4 class="preview-name" id="prevName">Quest Name</h4>
+            <p class="preview-sub"><span id="prevCat">Side Quest</span> · <span id="prevLoc">Location</span></p>
+            <p class="preview-line"><strong>QUEST GIVER:</strong> <span id="prevGiver">—</span></p>
+            <p class="preview-line"><strong>PRIMARY OBJECTIVE:</strong> <span id="prevObj">—</span></p>
+            <p class="preview-line"><strong>MAIN REWARD:</strong> <span id="prevReward">—</span></p>
+            <p class="preview-lore" id="prevStory">—</p>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <span>RNGHUB · QUEST RNG v1.0.0</span>
+          <span>STARLESS STUDIO // CONTZ104</span>
+        </div>
+      </div>
+
+      <div class="export-actions no-print">
+        <button type="button" id="exportPngBtn" class="btn btn-primary">DOWNLOAD PNG CARD</button>
+        <button type="button" id="printPdfBtn" class="btn btn-secondary">PRINT / SAVE PDF</button>
+        <button type="button" id="saveBoardBtn" class="btn btn-secondary">SAVE TO QUEST BOARD</button>
+        <button type="button" id="copyQuestBtn" class="btn btn-ghost">COPY FULL QUEST</button>
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE QUEST BOARD -->
+    <section id="boardSection" class="pixel-panel no-print" aria-label="Quest Board">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">PERSISTENT TAVERN NOTICE BOARD (questRNG_*)</p>
+          <h3 class="panel-title">QUEST BOARD (<span id="boardCount">0 / 0 posted</span>)</h3>
+        </div>
+        <button type="button" id="clearBoardBtn" class="btn btn-danger btn-xs">CLEAR QUEST BOARD</button>
+      </div>
+
+      <div class="board-filters">
+        <input type="search" id="boardSearch" class="pixel-input" placeholder="Search by quest name, NPC, location, or ID..." aria-label="Search Quest Board" />
+        <select id="boardCatFilter" class="pixel-input" aria-label="Filter by category"></select>
+        <select id="boardRarityFilter" class="pixel-input" aria-label="Filter by rarity"></select>
+        <select id="boardDiffFilter" class="pixel-input" aria-label="Filter by difficulty"></select>
+        <select id="boardStatusFilter" class="pixel-input" aria-label="Filter by status"></select>
+        <select id="boardSort" class="pixel-input" aria-label="Sort Quest Board">
+          <option value="newest">Sort: Newest Posted</option>
+          <option value="name_asc">Sort: Name (A–Z)</option>
+          <option value="name_desc">Sort: Name (Z–A)</option>
+          <option value="diff_desc">Sort: Difficulty (Highest)</option>
+          <option value="diff_asc">Sort: Difficulty (Lowest)</option>
+        </select>
+      </div>
+
+      <div id="boardList" class="board-list"></div>
+    </section>
+
+    <!-- 11. ABOUT QUEST RNG -->
+    <section id="aboutSection" class="pixel-panel no-print" aria-label="About QUEST RNG">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">ADVENTURER HANDBOOK</p>
+          <h3 class="panel-title">ABOUT QUEST RNG</h3>
+        </div>
+        <span class="version-pill">v1.0.0 · PHASE 14</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-block">
+          <h4>INDEPENDENT RARITY &amp; DIFFICULTY</h4>
+          <p>Rarity (Common 35% to Unknown 1%) governs storyline uniqueness and special rewards, while Difficulty Rank (Rank F through Rank EX) is rolled independently—allowing a Common quest to pose a deadly Rank S challenge or a Legendary quest to be a peaceful discovery.</p>
+        </div>
+        <div class="about-block">
+          <h4>STANDALONE &amp; PERSISTENT BOARD</h4>
+          <p>Built by <strong>CONTZ104 / STARLESS STUDIO</strong> with HTML5, CSS3, and Vanilla JavaScript. All Quest Board saves, status changes (Available / Accepted / Completed / Failed), quest chains, and up to 10 compressed uploads persist inside isolated <code>questRNG_*</code> LocalStorage keys.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>RNGHUB · QUEST RNG v1.0.0</span>
+    <span class="sep">◆</span>
+    <span>DEV: CONTZ104</span>
+    <span class="sep">◆</span>
+    <span>STARLESS STUDIO</span>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/questData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/questChain.js?v=1.0.0"></script>
+  <script src="js/questBoard.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

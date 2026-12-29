@@ -1,0 +1,113 @@
+/* ==========================================================================
+   WEAPON RNG — Print / Save-as-PDF Stylesheet
+   Produces a crisp, collectible Weapon Profile Card & full summary on paper.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-family: Inter, Arial, sans-serif !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  #homeSection,
+  #generatorSection,
+  #setSection,
+  #legendarySection,
+  #aiSection,
+  #comparisonSection,
+  #armorySection,
+  #aboutSection,
+  #statusMessage {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .panel {
+    background: #ffffff !important;
+    border: 1.5px solid #2e1a47 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    page-break-inside: avoid;
+  }
+
+  .collectible-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2.5px solid #2e1a47 !important;
+    padding: 16px !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  .pcard-title,
+  .weapon-name-heading,
+  .ability-name {
+    color: #111111 !important;
+  }
+
+  .pcard-sub,
+  .weapon-subtitle,
+  .panel-title,
+  .kv-label,
+  .pcard-id,
+  .pcard-footer {
+    color: #3e2a63 !important;
+  }
+
+  .pcard-meta-mini,
+  .pcard-lore,
+  .kv-val,
+  .ability-desc {
+    color: #222222 !important;
+  }
+
+  .dossier-card,
+  .ability-card,
+  .stat-track,
+  .pcard-bar {
+    background: #f6f4fa !important;
+    border-color: #c5bdd8 !important;
+  }
+
+  .dossier-summary {
+    background: #ebe6f5 !important;
+    color: #2e1a47 !important;
+  }
+
+  .toggle-chip {
+    display: none !important;
+  }
+
+  .pcard-art-img {
+    border: 1.5px solid #2e1a47 !important;
+    background: #120e1d !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .stat-fill,
+  .pcard-bar > div,
+  .rarity-badge,
+  .rank-badge,
+  .elem-badge,
+  .mini-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

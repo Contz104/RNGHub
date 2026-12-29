@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <title>WEAPON RNG Icon</title>
+  <rect width="64" height="64" fill="#0B0912" />
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#3E2A63" stroke-width="2" />
+  <!-- Gold pixel corner brackets -->
+  <rect x="4" y="4" width="8" height="2" fill="#D4AF37" />
+  <rect x="4" y="4" width="2" height="8" fill="#D4AF37" />
+  <rect x="52" y="4" width="8" height="2" fill="#D4AF37" />
+  <rect x="58" y="4" width="2" height="8" fill="#D4AF37" />
+  <rect x="4" y="58" width="8" height="2" fill="#D4AF37" />
+  <rect x="4" y="52" width="2" height="8" fill="#D4AF37" />
+  <rect x="52" y="58" width="8" height="2" fill="#D4AF37" />
+  <rect x="58" y="52" width="2" height="8" fill="#D4AF37" />
+  <!-- Curved crescent scimitar blade sweeping diagonally -->
+  <rect x="44" y="10" width="8" height="4" fill="#F5D76E" />
+  <rect x="40" y="14" width="12" height="4" fill="#E9D5FF" />
+  <rect x="34" y="18" width="14" height="4" fill="#E2E8F0" />
+  <rect x="28" y="22" width="14" height="4" fill="#CBD5E1" />
+  <rect x="24" y="26" width="12" height="4" fill="#C084FC" />
+  <rect x="20" y="30" width="12" height="4" fill="#A855F7" />
+  <rect x="16" y="34" width="10" height="4" fill="#D4AF37" />
+  <!-- Curved pommel & handle (no horizontal bar) -->
+  <rect x="14" y="38" width="6" height="4" fill="#8B5CF6" />
+  <rect x="12" y="42" width="6" height="6" fill="#6D28D9" />
+  <rect x="10" y="48" width="6" height="4" fill="#D4AF37" />
+  <!-- Glowing arcane forge gem & sparks -->
+  <rect x="38" y="38" width="10" height="10" fill="#2E1A47" />
+  <rect x="40" y="40" width="6" height="6" fill="#D4AF37" />
+  <rect x="42" y="42" width="2" height="2" fill="#FFF7D6" />
+  <rect x="16" y="16" width="4" height="4" fill="#C084FC" />
+  <rect x="24" y="12" width="2" height="2" fill="#F5D76E" />
+  <rect x="48" y="28" width="3" height="3" fill="#60A5FA" />
+</svg>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEAPON RNG — Every Weapon Has a Legend | RNGHub</title>
+  <meta name="description" content="WEAPON RNG is a fictional fantasy and sci-fi RPG weapon generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/weapon-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#homeSection" class="brand-link">
+        <img src="assets/icons/weapon-icon.svg" alt="WEAPON RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">WEAPON RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // GENERATOR #13</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="WEAPON RNG sections">
+        <a href="#generatorSection">Forge</a>
+        <a href="#profileSection">Profile</a>
+        <a href="#setSection">Sets</a>
+        <a href="#legendarySection">Legendary</a>
+        <a href="#aiSection">AI Art</a>
+        <a href="#comparisonSection">Compare</a>
+        <a href="#armorySection">Armory</a>
+        <a href="#aboutSection">About</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. WEAPON RNG HOME -->
+    <section id="homeSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB COLLECTION &middot; PHASE 15 &middot; FICTIONAL RPG EQUIPMENT</div>
+      <h1 class="hero-title">WEAPON RNG</h1>
+      <p class="hero-tagline">&ldquo;Every Weapon Has a Legend.&rdquo;</p>
+      <p class="hero-desc">
+        Forge original fantasy and sci-fi RPG armaments with weighted rarities, independent weapon ranks,
+        15 elemental affinities, balanced equipment statistics, matching 4-weapon sets, legendary relics,
+        side-by-side comparison, optional free AI pixel artwork, and collectible PNG / PDF profile cards.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="btnHeroGenerate" class="btn btn-gold">FORGE RANDOM WEAPON</button>
+        <button type="button" id="btnHeroLegendary" class="btn btn-primary">FORGE LEGENDARY WEAPON</button>
+        <button type="button" id="btnHeroSet" class="btn btn-secondary">GENERATE WEAPON SET</button>
+        <a href="#armorySection" id="btnHeroArmory" class="btn btn-ghost">OPEN ARMORY</a>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. WEAPON GENERATOR CONTROLS -->
+    <section id="generatorSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON GENERATOR</h2>
+          <p class="panel-sub">Filter preferences, lock specific attributes, generate single or multi-weapon batches, or reroll individual sections.</p>
+        </div>
+        <span class="pixel-tag">23+ CATEGORIES &middot; 9 RARITIES &middot; 9 RANKS</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="categoryFilter">Category Preference</label>
+          <select id="categoryFilter" class="input-ctrl"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="elementFilter">Elemental Affinity</label>
+          <select id="elementFilter" class="input-ctrl"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="batchCount">Multi-Weapon Batch</label>
+          <select id="batchCount" class="input-ctrl">
+            <option value="3">3 Weapons</option>
+            <option value="5">5 Weapons</option>
+            <option value="10">10 Weapons</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Lock Bar -->
+      <div class="lock-bar">
+        <span class="lock-bar-label">LOCK ATTRIBUTES:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockCategory" /> Category</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRarity" /> Rarity</label>
+        <label class="lock-chip"><input type="checkbox" id="lockRank" /> Rank</label>
+        <label class="lock-chip"><input type="checkbox" id="lockElement" /> Element</label>
+        <label class="lock-chip"><input type="checkbox" id="lockMaterial" /> Material</label>
+        <label class="lock-chip"><input type="checkbox" id="lockOrigin" /> Origin / Forge</label>
+      </div>
+
+      <!-- Primary Generator Buttons -->
+      <div class="btn-row">
+        <button type="button" id="btnGenerate" class="btn btn-gold">GENERATE WEAPON</button>
+        <button type="button" id="btnRegenerateAll" class="btn btn-primary">REGENERATE ALL</button>
+        <button type="button" id="btnGenerateBatch" class="btn btn-secondary">GENERATE MULTIPLE WEAPONS</button>
+        <button type="button" id="btnSaveArmory" class="btn btn-emerald">SAVE TO ARMORY</button>
+        <button type="button" id="btnCopyProfile" class="btn btn-ghost">COPY FULL PROFILE</button>
+        <button type="button" id="btnResetGenerator" class="btn btn-danger">RESET GENERATOR</button>
+      </div>
+
+      <!-- Individual Section Randomizers -->
+      <div class="sub-action-bar">
+        <span class="sub-action-label">RANDOMIZE SECTION:</span>
+        <button type="button" id="btnRandIdentity" class="btn btn-xs btn-ghost">Identity</button>
+        <button type="button" id="btnRandAppearance" class="btn btn-xs btn-ghost">Appearance</button>
+        <button type="button" id="btnRandAbilities" class="btn btn-xs btn-ghost">Abilities</button>
+        <button type="button" id="btnRandStats" class="btn btn-xs btn-ghost">Statistics</button>
+        <button type="button" id="btnRandLore" class="btn btn-xs btn-ghost">Origin &amp; Lore</button>
+        <button type="button" id="btnRandRequirements" class="btn btn-xs btn-ghost">Requirements</button>
+      </div>
+
+      <!-- Multi-Weapon Batch Results Tray -->
+      <div id="batchPanel" class="batch-panel hidden">
+        <div class="batch-head">
+          <h3>MULTI-WEAPON FORGE BATCH</h3>
+          <button type="button" id="btnClearBatch" class="btn btn-xs btn-ghost">DISMISS BATCH</button>
+        </div>
+        <div id="batchList" class="batch-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. GENERATED WEAPON PROFILE -->
+    <section id="profileSection" class="panel rarity-framed">
+      <div class="profile-banner">
+        <div>
+          <div class="badge-strip">
+            <span id="rarityBadge" class="rarity-badge">RARE</span>
+            <span id="rankBadge" class="rank-badge">RANK B</span>
+            <span id="elementBadge" class="elem-badge">ARCANE</span>
+            <span id="weaponIdBadge" class="id-badge">WPN-0000</span>
+            <span id="legendaryTagBadge" class="special-badge hidden">LEGENDARY FORGE</span>
+            <span id="setTagBadge" class="special-badge set-badge hidden">SET PIECE</span>
+          </div>
+          <h2 id="weaponTitleHeading" class="weapon-name-heading">Forging Weapon...</h2>
+          <p id="weaponSubtitle" class="weapon-subtitle">Select GENERATE WEAPON to forge a new fictional armament.</p>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>WEAPON IDENTITY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="identityBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>PHYSICAL APPEARANCE</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="appearanceBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>ORIGIN &amp; HISTORY</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="loreBody" class="dossier-body"></div>
+        </details>
+
+        <details class="dossier-card" open>
+          <summary class="dossier-summary">
+            <span>RPG REQUIREMENTS</span>
+            <span class="toggle-chip" aria-hidden="true"></span>
+          </summary>
+          <div id="requirementsBody" class="dossier-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. WEAPON STATISTICS -->
+    <section id="statsSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON STATISTICS</h2>
+          <p class="panel-sub">Balanced fictional RPG ratings shaped by category, elemental affinity, rarity, and independent weapon rank.</p>
+        </div>
+        <span id="statsSummaryBadge" class="pixel-tag">AVG 0</span>
+      </div>
+      <div id="statsGrid" class="stats-grid"></div>
+    </section>
+
+    <!-- 5. WEAPON ABILITIES -->
+    <section id="abilitiesSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON ABILITIES</h2>
+          <p class="panel-sub">Fictional RPG passive, active, ultimate, elemental effects, and tactical limitations.</p>
+        </div>
+      </div>
+      <div id="abilitiesGrid" class="abilities-grid"></div>
+    </section>
+
+    <!-- 6. WEAPON SET GENERATOR -->
+    <section id="setSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON SET GENERATOR</h2>
+          <p class="panel-sub">Forge a matching 4-weapon collection sharing civilization, creator, elemental affinity, and material theme.</p>
+        </div>
+        <button type="button" id="btnGenerateSet" class="btn btn-gold">GENERATE MATCHING SET</button>
+      </div>
+      <div id="setResultContainer" class="set-result-wrap">
+        <div class="empty-state">Click <strong>GENERATE MATCHING SET</strong> to forge a coordinated 4-weapon armory collection with 2-piece and 4-piece bonuses.</div>
+      </div>
+    </section>
+
+    <!-- 7. LEGENDARY WEAPON GENERATOR -->
+    <section id="legendarySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">LEGENDARY WEAPON GENERATOR</h2>
+          <p class="panel-sub">Dedicated mythic forge producing Legendary, Mythical, Ancient, or Divine armaments with rich lore and unlock conditions.</p>
+        </div>
+        <button type="button" id="btnGenerateLegendary" class="btn btn-primary">FORGE LEGENDARY WEAPON</button>
+      </div>
+      <div id="legendarySpotlight" class="legendary-spotlight">
+        <div class="empty-state">Press <strong>FORGE LEGENDARY WEAPON</strong> to awaken a rare high-tier relic and load it directly into your Weapon Profile.</div>
+      </div>
+    </section>
+
+    <!-- 8. AI WEAPON IMAGE GENERATOR -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI WEAPON IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic artwork (zero API key, ~45s cooldown) plus local upload &amp; prompt copy. Rerolls never alter weapon stats or lore.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div id="artFrame" class="art-frame">
+            <img id="weaponArtImg" src="assets/placeholders/weapon-placeholder.svg" alt="Generated weapon pixel artwork" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art weapon placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Canvas Export Blocked by Remote CORS</strong>
+            <p>Remote AI images can print cleanly to PDF, or you can export PNG with the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="imageStyleSelect">Artwork Style</label>
+            <select id="imageStyleSelect" class="input-ctrl">
+              <option value="icon">RPG Item Icon</option>
+              <option value="showcase" selected>Weapon Showcase</option>
+              <option value="legendary">Legendary Weapon Artwork</option>
+              <option value="relic">Ancient Relic Illustration</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE IMAGE</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-primary">REGENERATE IMAGE</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE SAVED UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/*" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Storage: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (oldest evicted automatically).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">GENERATED AI PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. WEAPON COMPARISON -->
+    <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON COMPARISON</h2>
+          <p class="panel-sub">Compare two weapons side by side across Rarity, Rank, Statistics, Abilities, Elemental Affinity, and Unique Traits.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer" class="comparison-wrap">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any weapon in your Armory.</div>
+      </div>
+    </section>
+
+    <!-- 10. WEAPON PROFILE CARD (PRINTABLE + EXPORTABLE) -->
+    <section id="cardPreviewSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">COLLECTIBLE WEAPON PROFILE CARD</h2>
+          <p class="panel-sub">Download a crisp 900&times;1280 PNG card or print/save a clean formatted PDF card.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnExportPng" class="btn btn-gold">DOWNLOAD PNG</button>
+          <button type="button" id="btnExportPdf" class="btn btn-primary">PRINT / SAVE PDF</button>
+          <button type="button" id="btnCardSaveArmory" class="btn btn-emerald">SAVE TO ARMORY</button>
+          <button type="button" id="btnCardCopyProfile" class="btn btn-ghost">COPY PROFILE</button>
+        </div>
+      </div>
+      <div id="profileCardPreview" class="collectible-card"></div>
+    </section>
+
+    <!-- 11. ARMORY COLLECTION -->
+    <section id="armorySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ARMORY COLLECTION</h2>
+          <p class="panel-sub">Search, filter, star favourites, inspect, compare, or remove saved fictional weapons stored locally in your browser.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="armoryCountBadge" class="pixel-tag">0 / 0 WEAPONS</span>
+          <button type="button" id="btnClearArmory" class="btn btn-xs btn-danger">CLEAR ARMORY</button>
+        </div>
+      </div>
+
+      <div class="armory-toolbar">
+        <input type="search" id="armorySearch" class="input-ctrl" placeholder="Search name, category, creator, ID..." />
+        <select id="armoryCategoryFilter" class="input-ctrl"></select>
+        <select id="armoryRarityFilter" class="input-ctrl"></select>
+        <select id="armoryElementFilter" class="input-ctrl"></select>
+        <select id="armoryRankFilter" class="input-ctrl"></select>
+        <select id="armorySort" class="input-ctrl">
+          <option value="newest">Sort: Newest</option>
+          <option value="name_asc">Name (A &rarr; Z)</option>
+          <option value="name_desc">Name (Z &rarr; A)</option>
+          <option value="rarity_desc">Rarity (Highest)</option>
+          <option value="rarity_asc">Rarity (Lowest)</option>
+        </select>
+        <label class="lock-chip fav-filter-chip"><input type="checkbox" id="armoryFavOnly" /> ★ Favourites Only</label>
+      </div>
+
+      <div id="armoryList" class="armory-grid"></div>
+    </section>
+
+    <!-- 12. ABOUT WEAPON RNG -->
+    <section id="aboutSection" class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT WEAPON RNG</h2>
+      <p>
+        <strong>WEAPON RNG</strong> is Generator #13 in the <strong>RNGHub</strong> platform, crafted by
+        <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. It runs 100% client-side with zero paid APIs,
+        zero mandatory backend, isolated browser <code>LocalStorage</code> (<code>weaponRNG_*</code>), and GitHub Pages compatibility.
+      </p>
+      <p class="about-note">
+        <strong>Fictional RPG Notice:</strong> All generated armaments, crafting legends, materials, and abilities are purely
+        fictional fantasy and sci-fi tabletop/RPG lore for creative inspiration and entertainment.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>WEAPON RNG v1.0.0 &middot; &ldquo;Every Weapon Has a Legend.&rdquo;</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered by dependency, cache-busted ?v=1.0.0) -->
+  <script src="js/weaponData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/weaponSet.js?v=1.0.0"></script>
+  <script src="js/comparison.js?v=1.0.0"></script>
+  <script src="js/armory.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

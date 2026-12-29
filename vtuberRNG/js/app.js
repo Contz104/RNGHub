@@ -850,12 +850,12 @@
       rollProfile(false);
       el("generatorSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroCollab").addEventListener("click", () => {
+    if (el("btnHeroCollab")) el("btnHeroCollab").addEventListener("click", () => {
       renderCollabSection(GEN.generateCollaboration(state.currentProfile, null, {}));
       el("collabSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a VTuber Collaboration concept!", "success");
     });
-    el("btnHeroIdeas").addEventListener("click", () => {
+    if (el("btnHeroIdeas")) el("btnHeroIdeas").addEventListener("click", () => {
       renderIdeasSection(GEN.generateContentIdeas(state.currentProfile, 5));
       el("ideasSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated 5 VTuber content ideas!", "success");

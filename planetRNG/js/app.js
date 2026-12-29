@@ -856,12 +856,12 @@
       chartPlanet(false);
       el("overviewSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroSolar").addEventListener("click", () => {
+    if (el("btnHeroSolar")) el("btnHeroSolar").addEventListener("click", () => {
       renderSolarSystem(SOLAR.generateSolarSystem());
       el("solarSystemSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Charted a complete Solar System!", "success");
     });
-    el("btnHeroAlien").addEventListener("click", () => {
+    if (el("btnHeroAlien")) el("btnHeroAlien").addEventListener("click", () => {
       renderAlienCiv(CIV.generateAlienCivilization(state.currentPlanet && state.currentPlanet.identity.name));
       el("alienCivSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated an original Alien Civilization!", "success");

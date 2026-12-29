@@ -632,10 +632,10 @@
       rollChar(false);
       el("characterSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroBackstory").addEventListener("click", () => {
+    if (el("btnHeroBackstory")) el("btnHeroBackstory").addEventListener("click", () => {
       el("backstorySection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroConnection").addEventListener("click", () => {
+    if (el("btnHeroConnection")) el("btnHeroConnection").addEventListener("click", () => {
       renderConnection(GEN.generateStoryConnection(el("lockConnA").checked, el("lockConnB").checked, state.currentConnection, state.currentChar));
       el("connectionsSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a two-character Story Connection!", "success");

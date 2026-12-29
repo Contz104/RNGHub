@@ -662,17 +662,17 @@
       rollMagic(false);
       el("magicGenSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroSpell").addEventListener("click", () => {
+    if (el("btnHeroSpell")) el("btnHeroSpell").addEventListener("click", () => {
       renderSpell(GEN.generateSpell({ spellType: el("spellTypeFilter").value, element: el("spellElementFilter").value }));
       el("spellGenSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Conjured a new fantasy RPG Spell!", "success");
     });
-    el("btnHeroCombo").addEventListener("click", () => {
+    if (el("btnHeroCombo")) el("btnHeroCombo").addEventListener("click", () => {
       renderCombination(GEN.generateCombination(el("lockParentA").checked, el("lockParentB").checked, state.currentCombo));
       el("comboSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Fused a new Hybrid Magic combination!", "success");
     });
-    el("btnHeroSystem").addEventListener("click", () => {
+    if (el("btnHeroSystem")) el("btnHeroSystem").addEventListener("click", () => {
       renderMagicSystem(GEN.generateMagicSystem());
       el("systemSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a complete worldbuilding Magic System!", "success");

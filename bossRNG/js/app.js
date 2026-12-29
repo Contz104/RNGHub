@@ -707,13 +707,13 @@
       rollBoss(false);
       el("bossGenSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroEncounter").addEventListener("click", () => {
+    if (el("btnHeroEncounter")) el("btnHeroEncounter").addEventListener("click", () => {
       const preset = el("difficultyPresetSelect").value;
       renderEncounter(GEN.generateEncounter(preset, state.currentBoss));
       el("encounterGenSection").scrollIntoView({ behavior: "smooth" });
       showStatus(`Assembled ${preset} Boss Encounter!`, "success");
     });
-    el("btnHeroArena").addEventListener("click", () => {
+    if (el("btnHeroArena")) el("btnHeroArena").addEventListener("click", () => {
       renderArena(GEN.generateArena(state.currentBoss && state.currentBoss._elemObj));
       el("arenaGenSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a new Boss Arena!", "success");

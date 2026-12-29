@@ -762,12 +762,12 @@
       rollEq(false);
       el("equipmentSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroSet").addEventListener("click", () => {
+    if (el("btnHeroSet")) el("btnHeroSet").addEventListener("click", () => {
       renderEquipmentSet(GEN.generateEquipmentSet(el("setSizeSelect").value));
       el("setsSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a themed Equipment Set!", "success");
     });
-    el("btnHeroLoadout").addEventListener("click", () => {
+    if (el("btnHeroLoadout")) el("btnHeroLoadout").addEventListener("click", () => {
       renderLoadout(GEN.generateLoadout({}, null));
       el("loadoutSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Rolled a themed 3-slot RPG Loadout!", "success");

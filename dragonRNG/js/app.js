@@ -844,12 +844,12 @@
       summon(false);
       el("profileSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroEgg").addEventListener("click", () => {
+    if (el("btnHeroEgg")) el("btnHeroEgg").addEventListener("click", () => {
       renderEgg(EGG.generateEgg());
       el("eggSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Discovered a mystical Dragon Egg!", "success");
     });
-    el("btnHeroPair").addEventListener("click", () => {
+    if (el("btnHeroPair")) el("btnHeroPair").addEventListener("click", () => {
       renderPair(PAIR.generatePair());
       el("pairSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Generated a Dragon Pair chronicle!", "success");

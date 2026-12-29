@@ -832,11 +832,11 @@
       forgeNormal(false);
       el("profileSection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroLegendary").addEventListener("click", () => {
+    if (el("btnHeroLegendary")) el("btnHeroLegendary").addEventListener("click", () => {
       forgeLeg();
       el("legendarySection").scrollIntoView({ behavior: "smooth" });
     });
-    el("btnHeroSet").addEventListener("click", () => {
+    if (el("btnHeroSet")) el("btnHeroSet").addEventListener("click", () => {
       renderWeaponSet(SET_GEN.generateWeaponSet());
       el("setSection").scrollIntoView({ behavior: "smooth" });
       showStatus("Forged a matching 4-weapon collection!", "success");

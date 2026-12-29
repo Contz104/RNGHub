@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="dragonRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#eggSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#compendiumSection">Compendium</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -254,79 +254,16 @@
     </details>
 
     <!-- 9. DRAGON EGG GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="eggSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: DRAGON EGG PROFILE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="eggSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">DRAGON EGG GENERATOR</h2>
-          <p class="panel-sub">Discover mystical dragon eggs matching their predicted species and element — and hatch them into live Hatchlings.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateEgg" class="btn btn-gold">GENERATE DRAGON EGG</button>
-          <button type="button" id="btnHatchEgg" class="btn btn-primary hidden">HATCH PREDICTION</button>
-        </div>
-      </div>
-      <div id="eggContainer">
-        <div class="empty-state">Click <strong>GENERATE DRAGON EGG</strong> to discover a mysterious clutch with matching elemental signature and species prediction.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 10. DRAGON LINEAGE GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="lineageSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: DRAGON LINEAGE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="lineageSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">DRAGON LINEAGE GENERATOR</h2>
-          <p class="panel-sub">Trace ancient dragon families, bloodline abilities, generational epochs, legendary ancestors, and bloodline secrets.</p>
-        </div>
-        <button type="button" id="btnGenerateLineage" class="btn btn-primary">GENERATE LINEAGE</button>
-      </div>
-      <div id="lineageContainer">
-        <div class="empty-state">Click <strong>GENERATE LINEAGE</strong> to unveil an ancestral draconic house tied to the skies.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 11. DRAGON PAIR GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="pairSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: DRAGON PAIRINGS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="pairSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">DRAGON PAIR GENERATOR</h2>
-          <p class="panel-sub">Worldbuilding generator pairing two dragons as allies, rivals, kin, or sanctuary co-guardians (not a romance simulator).</p>
-        </div>
-        <button type="button" id="btnGeneratePair" class="btn btn-secondary">GENERATE DRAGON PAIR</button>
-      </div>
-      <div id="pairContainer">
-        <div class="empty-state">Click <strong>GENERATE DRAGON PAIR</strong> to weave shared history, elemental synergy, and combined lore for two dragons.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 12. DRAGON COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: DRAGON COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">DRAGON COMPARISON</h2>
-          <p class="panel-sub">Compare two dragons across Species, Age, Size, Rarity, Element, Abilities, all 9 Statistics, and Power Rank.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
-          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
-          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
-        </div>
-      </div>
-      <div id="comparisonContainer">
-        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or press <strong>COMPARE B</strong> on any dragon in your Compendium.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 13. AI DRAGON IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -454,6 +391,86 @@
     </section>
   
     <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — EGGS, LINEAGE & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — EGGS, LINEAGE & COMPARISON</h2>
+        <span class="pixel-tag">4 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="eggSection">Dragon Egg</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="lineageSection">Lineage</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="pairSection">Dragon Pairs</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="eggSection" role="tabpanel">
+        <section id="eggSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON EGG GENERATOR</h2>
+          <p class="panel-sub">Discover mystical dragon eggs matching their predicted species and element — and hatch them into live Hatchlings.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateEgg" class="btn btn-gold">GENERATE DRAGON EGG</button>
+          <button type="button" id="btnHatchEgg" class="btn btn-primary hidden">HATCH PREDICTION</button>
+        </div>
+      </div>
+      <div id="eggContainer">
+        <div class="empty-state">Click <strong>GENERATE DRAGON EGG</strong> to discover a mysterious clutch with matching elemental signature and species prediction.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="lineageSection" role="tabpanel">
+        <section id="lineageSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON LINEAGE GENERATOR</h2>
+          <p class="panel-sub">Trace ancient dragon families, bloodline abilities, generational epochs, legendary ancestors, and bloodline secrets.</p>
+        </div>
+        <button type="button" id="btnGenerateLineage" class="btn btn-primary">GENERATE LINEAGE</button>
+      </div>
+      <div id="lineageContainer">
+        <div class="empty-state">Click <strong>GENERATE LINEAGE</strong> to unveil an ancestral draconic house tied to the skies.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="pairSection" role="tabpanel">
+        <section id="pairSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON PAIR GENERATOR</h2>
+          <p class="panel-sub">Worldbuilding generator pairing two dragons as allies, rivals, kin, or sanctuary co-guardians (not a romance simulator).</p>
+        </div>
+        <button type="button" id="btnGeneratePair" class="btn btn-secondary">GENERATE DRAGON PAIR</button>
+      </div>
+      <div id="pairContainer">
+        <div class="empty-state">Click <strong>GENERATE DRAGON PAIR</strong> to weave shared history, elemental synergy, and combined lore for two dragons.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">DRAGON COMPARISON</h2>
+          <p class="panel-sub">Compare two dragons across Species, Age, Size, Rarity, Element, Abilities, all 9 Statistics, and Power Rank.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or press <strong>COMPARE B</strong> on any dragon in your Compendium.</div>
+      </div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -509,6 +526,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body data-theme="castle-midnight">
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="hogwartsRNG navigation">
         <a href="#wizardSection">Generator</a>
-        <a href="#houseSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#archiveSection">Archive</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -176,147 +176,19 @@
     </details>
 
     <!-- 3. HOUSE SORTING SYSTEM -->
-    <details class="tool-drawer no-print" data-drawer-for="houseSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: HOUSE SORTING DETAILS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="houseSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">HOUSE SORTING SYSTEM</h2>
-          <p class="panel-sub">Discover your castle house with original fan-made portraits, traits, house history, and all four house descriptions.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnSortHouse" class="btn btn-xs btn-gold">RANDOM HOUSE SORTING</button>
-          <button type="button" id="btnSortHouseAgain" class="btn btn-xs btn-primary">GENERATE AGAIN</button>
-          <button type="button" id="btnSaveHouse" class="btn btn-xs btn-emerald">SAVE HOUSE RESULT</button>
-          <button type="button" id="btnToggleAllHouses" class="btn btn-xs btn-ghost">VIEW ALL 4 HOUSES</button>
-        </div>
-      </div>
-
-      <div id="houseResultCard"></div>
-
-      <div class="history-strip">
-        <span class="lock-bar-label">HOUSE HISTORY:</span>
-        <div id="houseHistoryList" class="badge-strip"></div>
-      </div>
-
-      <div id="allHousesWrap" class="hidden" style="margin-top:14px">
-        <h3 class="recent-heading">ALL FOUR CASTLE HOUSES (ORIGINAL FAN-MADE SUMMARIES)</h3>
-        <div id="allHousesGrid" class="cards-grid"></div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 4. WAND GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="wandSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: WAND DETAILS &amp; CUSTOMIZATION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="wandSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">WAND GENERATOR</h2>
-          <p class="panel-sub">Craft bespoke wands with partial Wood, Core, and Appearance rerolls that preserve every other attribute.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="wandWoodFilter" class="input-ctrl input-sm"></select>
-          <select id="wandCoreFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenWand" class="btn btn-xs btn-gold">GENERATE WAND</button>
-        </div>
-      </div>
-
-      <div class="btn-row-tight" style="margin-bottom:14px">
-        <button type="button" id="btnRerollWandWood" class="btn btn-xs btn-ghost">REROLL WOOD</button>
-        <button type="button" id="btnRerollWandCore" class="btn btn-xs btn-ghost">REROLL CORE</button>
-        <button type="button" id="btnRerollWandApp" class="btn btn-xs btn-ghost">REROLL APPEARANCE</button>
-        <button type="button" id="btnSaveWand" class="btn btn-xs btn-emerald">SAVE WAND</button>
-        <button type="button" id="btnCompareWands" class="btn btn-xs btn-secondary">COMPARE WANDS</button>
-      </div>
-
-      <div id="wandResultCard"></div>
-      <div id="wandCompareBox" style="margin-top:14px"></div>
-    </section>
-    </details>
+    
 
     <!-- 5. PATRONUS GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="patronusSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: PATRONUS DETAILS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="patronusSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">PATRONUS GENERATOR</h2>
-          <p class="panel-sub">Conjure a silver luminous guardian with elemental symbolism, Reroll Animal, and Patronus Collection.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="patronusAnimalFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenPatronus" class="btn btn-xs btn-gold">GENERATE PATRONUS</button>
-          <button type="button" id="btnRerollPatronusAnimal" class="btn btn-xs btn-ghost">REROLL ANIMAL</button>
-          <button type="button" id="btnSavePatronus" class="btn btn-xs btn-emerald">SAVE PATRONUS</button>
-        </div>
-      </div>
-      <div id="patronusResultCard"></div>
-      <h3 class="recent-heading" style="margin-top:16px">PATRONUS COLLECTION</h3>
-      <div id="patronusCollectionList" class="cards-grid"></div>
-    </section>
-    </details>
+    
 
     <!-- 6. SPELL GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="spellSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: ORIGINAL SPELL COLLECTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="spellSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">ORIGINAL SPELL GENERATOR</h2>
-          <p class="panel-sub">Create 100% original wizarding spells across 9 categories with multi-spell batches, search/filter, and spell comparison.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="spellCategoryFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenSpell" class="btn btn-xs btn-gold">GENERATE SPELL</button>
-          <button type="button" id="btnGenMultiSpells" class="btn btn-xs btn-primary">GENERATE 5 SPELLS</button>
-          <button type="button" id="btnRerollSpellCat" class="btn btn-xs btn-ghost">REROLL CATEGORY</button>
-          <button type="button" id="btnSaveSpell" class="btn btn-xs btn-emerald">SAVE SPELL</button>
-          <button type="button" id="btnCompareSpells" class="btn btn-xs btn-secondary">COMPARE SPELLS</button>
-        </div>
-      </div>
-
-      <div id="spellResultCard"></div>
-      <div id="spellBatchList" class="cards-grid" style="margin-top:12px"></div>
-      <div id="spellCompareBox" style="margin-top:14px"></div>
-
-      <h3 class="recent-heading" style="margin-top:16px">SPELL COLLECTION</h3>
-      <div class="toolbar-row">
-        <input type="search" id="spellColSearch" class="input-ctrl" placeholder="Search saved spells..." />
-        <select id="spellColFilter" class="input-ctrl"></select>
-      </div>
-      <div id="spellCollectionList" class="cards-grid"></div>
-    </section>
-    </details>
+    
 
     <!-- 7. MAGICAL CREATURE GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="creatureSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: MAGICAL CREATURE COMPANIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="creatureSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">MAGICAL CREATURE GENERATOR</h2>
-          <p class="panel-sub">Discover original enchanted creatures across 6 fantasy categories with collection filtering and comparison.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="creatureCategoryFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenCreature" class="btn btn-xs btn-gold">GENERATE CREATURE</button>
-          <button type="button" id="btnSaveCreature" class="btn btn-xs btn-emerald">SAVE CREATURE</button>
-          <button type="button" id="btnCompareCreatures" class="btn btn-xs btn-secondary">COMPARE CREATURES</button>
-        </div>
-      </div>
-
-      <div id="creatureResultCard"></div>
-      <div id="creatureCompareBox" style="margin-top:14px"></div>
-
-      <h3 class="recent-heading" style="margin-top:16px">CREATURE COLLECTION</h3>
-      <div class="toolbar-row">
-        <input type="search" id="creatureColSearch" class="input-ctrl" placeholder="Search saved creatures..." />
-        <select id="creatureColFilter" class="input-ctrl"></select>
-      </div>
-      <div id="creatureCollectionList" class="cards-grid"></div>
-    </section>
-    </details>
+    
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -439,6 +311,152 @@
     </section>
 
     <!-- 9. SETTINGS -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING DETAILS — HOUSE, WAND, PATRONUS, SPELLS & CREATURES">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING DETAILS — HOUSE, WAND, PATRONUS, SPELLS & CREATURES</h2>
+        <span class="pixel-tag">5 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="houseSection">House</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="wandSection">Wand</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="patronusSection">Patronus</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="spellSection">Spells</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="creatureSection">Creatures</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="houseSection" role="tabpanel">
+        <section id="houseSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">HOUSE SORTING SYSTEM</h2>
+          <p class="panel-sub">Discover your castle house with original fan-made portraits, traits, house history, and all four house descriptions.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnSortHouse" class="btn btn-xs btn-gold">RANDOM HOUSE SORTING</button>
+          <button type="button" id="btnSortHouseAgain" class="btn btn-xs btn-primary">GENERATE AGAIN</button>
+          <button type="button" id="btnSaveHouse" class="btn btn-xs btn-emerald">SAVE HOUSE RESULT</button>
+          <button type="button" id="btnToggleAllHouses" class="btn btn-xs btn-ghost">VIEW ALL 4 HOUSES</button>
+        </div>
+      </div>
+
+      <div id="houseResultCard"></div>
+
+      <div class="history-strip">
+        <span class="lock-bar-label">HOUSE HISTORY:</span>
+        <div id="houseHistoryList" class="badge-strip"></div>
+      </div>
+
+      <div id="allHousesWrap" class="hidden" style="margin-top:14px">
+        <h3 class="recent-heading">ALL FOUR CASTLE HOUSES (ORIGINAL FAN-MADE SUMMARIES)</h3>
+        <div id="allHousesGrid" class="cards-grid"></div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="wandSection" role="tabpanel">
+        <section id="wandSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WAND GENERATOR</h2>
+          <p class="panel-sub">Craft bespoke wands with partial Wood, Core, and Appearance rerolls that preserve every other attribute.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="wandWoodFilter" class="input-ctrl input-sm"></select>
+          <select id="wandCoreFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenWand" class="btn btn-xs btn-gold">GENERATE WAND</button>
+        </div>
+      </div>
+
+      <div class="btn-row-tight" style="margin-bottom:14px">
+        <button type="button" id="btnRerollWandWood" class="btn btn-xs btn-ghost">REROLL WOOD</button>
+        <button type="button" id="btnRerollWandCore" class="btn btn-xs btn-ghost">REROLL CORE</button>
+        <button type="button" id="btnRerollWandApp" class="btn btn-xs btn-ghost">REROLL APPEARANCE</button>
+        <button type="button" id="btnSaveWand" class="btn btn-xs btn-emerald">SAVE WAND</button>
+        <button type="button" id="btnCompareWands" class="btn btn-xs btn-secondary">COMPARE WANDS</button>
+      </div>
+
+      <div id="wandResultCard"></div>
+      <div id="wandCompareBox" style="margin-top:14px"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="patronusSection" role="tabpanel">
+        <section id="patronusSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PATRONUS GENERATOR</h2>
+          <p class="panel-sub">Conjure a silver luminous guardian with elemental symbolism, Reroll Animal, and Patronus Collection.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="patronusAnimalFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenPatronus" class="btn btn-xs btn-gold">GENERATE PATRONUS</button>
+          <button type="button" id="btnRerollPatronusAnimal" class="btn btn-xs btn-ghost">REROLL ANIMAL</button>
+          <button type="button" id="btnSavePatronus" class="btn btn-xs btn-emerald">SAVE PATRONUS</button>
+        </div>
+      </div>
+      <div id="patronusResultCard"></div>
+      <h3 class="recent-heading" style="margin-top:16px">PATRONUS COLLECTION</h3>
+      <div id="patronusCollectionList" class="cards-grid"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="spellSection" role="tabpanel">
+        <section id="spellSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ORIGINAL SPELL GENERATOR</h2>
+          <p class="panel-sub">Create 100% original wizarding spells across 9 categories with multi-spell batches, search/filter, and spell comparison.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="spellCategoryFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenSpell" class="btn btn-xs btn-gold">GENERATE SPELL</button>
+          <button type="button" id="btnGenMultiSpells" class="btn btn-xs btn-primary">GENERATE 5 SPELLS</button>
+          <button type="button" id="btnRerollSpellCat" class="btn btn-xs btn-ghost">REROLL CATEGORY</button>
+          <button type="button" id="btnSaveSpell" class="btn btn-xs btn-emerald">SAVE SPELL</button>
+          <button type="button" id="btnCompareSpells" class="btn btn-xs btn-secondary">COMPARE SPELLS</button>
+        </div>
+      </div>
+
+      <div id="spellResultCard"></div>
+      <div id="spellBatchList" class="cards-grid" style="margin-top:12px"></div>
+      <div id="spellCompareBox" style="margin-top:14px"></div>
+
+      <h3 class="recent-heading" style="margin-top:16px">SPELL COLLECTION</h3>
+      <div class="toolbar-row">
+        <input type="search" id="spellColSearch" class="input-ctrl" placeholder="Search saved spells..." />
+        <select id="spellColFilter" class="input-ctrl"></select>
+      </div>
+      <div id="spellCollectionList" class="cards-grid"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="creatureSection" role="tabpanel">
+        <section id="creatureSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGICAL CREATURE GENERATOR</h2>
+          <p class="panel-sub">Discover original enchanted creatures across 6 fantasy categories with collection filtering and comparison.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="creatureCategoryFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenCreature" class="btn btn-xs btn-gold">GENERATE CREATURE</button>
+          <button type="button" id="btnSaveCreature" class="btn btn-xs btn-emerald">SAVE CREATURE</button>
+          <button type="button" id="btnCompareCreatures" class="btn btn-xs btn-secondary">COMPARE CREATURES</button>
+        </div>
+      </div>
+
+      <div id="creatureResultCard"></div>
+      <div id="creatureCompareBox" style="margin-top:14px"></div>
+
+      <h3 class="recent-heading" style="margin-top:16px">CREATURE COLLECTION</h3>
+      <div class="toolbar-row">
+        <input type="search" id="creatureColSearch" class="input-ctrl" placeholder="Search saved creatures..." />
+        <select id="creatureColFilter" class="input-ctrl"></select>
+      </div>
+      <div id="creatureCollectionList" class="cards-grid"></div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details class="tool-drawer no-print" data-drawer-for="settingsSection">
       <summary class="tool-summary"><span>SETTINGS &amp; THEME OPTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
       <section id="settingsSection" class="panel no-print">
@@ -494,6 +512,6 @@
   <script src="js/archive.js?v=1.0.0"></script>
   <script src="js/image-generator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=2.1.0"></script>
+  <script src="js/app.js?v=3.0.0"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="gunRNG navigation">
         <a href="#equipmentSection">Generator</a>
-        <a href="#energySection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#armorySection">Armory</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -179,164 +179,25 @@
     </section>
 
     <!-- 3. ENERGY & ELEMENT GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="energySection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: FICTIONAL ENERGY CORE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="energySection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">ENERGY &amp; ELEMENT GENERATOR</h2>
-          <p class="panel-sub">Generates fictional power cores across 14 energy types with visual effects, sources, and stability ratings.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="standaloneEnergyFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenerateEnergy" class="btn btn-xs btn-gold">GENERATE ENERGY CORE</button>
-        </div>
-      </div>
-      <div id="energyContainer">
-        <div class="empty-state">Click <strong>GENERATE ENERGY CORE</strong> to forge an imaginary crystal, plasma, quantum, or void energy cell.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 4. FICTIONAL ABILITY GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="abilitySection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: FICTIONAL ABILITY DETAILS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="abilitySection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">FICTIONAL ABILITY GENERATOR</h2>
-          <p class="panel-sub">Generates abstract RPG abilities across 10 categories with cooldowns, visual effects, and upgrade paths.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="abilityCategoryFilter" class="input-ctrl input-sm"></select>
-          <button type="button" id="btnGenerateAbility" class="btn btn-xs btn-primary">GENERATE ABILITY</button>
-        </div>
-      </div>
-      <div id="abilityContainer">
-        <div class="empty-state">Click <strong>GENERATE ABILITY</strong> to conjure a standalone abstract RPG skill for your equipment.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 5. EQUIPMENT EVOLUTION -->
-    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: EQUIPMENT EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="evolutionSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">EQUIPMENT EVOLUTION GENERATOR</h2>
-          <p class="panel-sub">Awakens an evolved form of your active equipment while preserving the original profile untouched.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT EQUIPMENT</button>
-          <button type="button" id="btnSaveEvolution" class="btn btn-emerald">SAVE EVOLUTION</button>
-        </div>
-      </div>
-      <div id="evolutionContainer">
-        <div class="empty-state">Click <strong>EVOLVE CURRENT EQUIPMENT</strong> to forge an Ascendant dual-energy version.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 6. COSMETIC CUSTOMIZATION -->
-    <details class="tool-drawer no-print" data-drawer-for="customSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: COSMETIC CUSTOMIZATION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="customSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">COSMETIC CUSTOMIZATION GENERATOR</h2>
-          <p class="panel-sub">Generates purely cosmetic visual skins (body, core, pattern, aura, emblem) without altering original identity or abilities.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateCustom" class="btn btn-gold">GENERATE COSMETIC SKIN</button>
-          <button type="button" id="btnSaveCustom" class="btn btn-emerald">SAVE CUSTOM DESIGN</button>
-          <button type="button" id="btnArtForCustom" class="btn btn-secondary">USE SKIN FOR AI ART</button>
-        </div>
-      </div>
-      <div id="customContainer">
-        <div class="empty-state">Click <strong>GENERATE COSMETIC SKIN</strong> to explore alternate sci-fi / fantasy visual finishes.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 7. EQUIPMENT SET GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="setsSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: EQUIPMENT SET MANAGEMENT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="setsSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">EQUIPMENT SET GENERATOR</h2>
-          <p class="panel-sub">Generates themed Small (3), Medium (4), or Large (6) equipment collections sharing energy, theme, and RPG set bonuses.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="setSizeSelect" class="input-ctrl input-sm">
-            <option value="small">Small (3 Items)</option>
-            <option value="medium" selected>Medium (4 Items)</option>
-            <option value="large">Large (6 Items)</option>
-          </select>
-          <button type="button" id="btnGenerateSet" class="btn btn-xs btn-gold">GENERATE SET</button>
-          <button type="button" id="btnSaveSet" class="btn btn-xs btn-emerald">SAVE SET</button>
-          <button type="button" id="btnExportSetPng" class="btn btn-xs btn-primary">DOWNLOAD SET CARD PNG</button>
-          <button type="button" id="btnArtForSet" class="btn btn-xs btn-secondary">USE SET FOR AI ART</button>
-        </div>
-      </div>
-      <div id="setContainer">
-        <div class="empty-state">Choose a collection size and click <strong>GENERATE SET</strong> to build a themed equipment archive.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 8. EQUIPMENT COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: EQUIPMENT COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">EQUIPMENT COMPARISON</h2>
-          <p class="panel-sub">Compare two saved (or generated) equipment profiles side by side with clear similarities and differences—no universal winner.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnCompareSaved" class="btn btn-xs btn-gold">COMPARE TWO SAVED</button>
-          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-primary">CURRENT VS RANDOM</button>
-          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
-        </div>
-      </div>
-      <div id="comparisonContainer">
-        <div class="empty-state">Save items in Galactic Armory and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 9. RANDOM LOADOUT GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="loadoutSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: 3-SLOT RPG LOADOUT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="loadoutSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">RANDOM RPG LOADOUT GENERATOR</h2>
-          <p class="panel-sub">Abstract 3-slot fantasy/sci-fi RPG inventory loadout (Primary, Secondary, Special). Lock any slot and reroll the rest.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateLoadout" class="btn btn-gold">GENERATE LOADOUT</button>
-          <button type="button" id="btnSaveLoadout" class="btn btn-emerald">SAVE LOADOUT</button>
-        </div>
-      </div>
-
-      <div class="lock-bar">
-        <span class="lock-bar-label">SLOT LOCKS &amp; REROLLS:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockSlotPrimary" /> Lock Primary</label>
-        <label class="lock-chip"><input type="checkbox" id="lockSlotSecondary" /> Lock Secondary</label>
-        <label class="lock-chip"><input type="checkbox" id="lockSlotSpecial" /> Lock Special</label>
-        <button type="button" id="btnRerollPrimary" class="btn btn-xs btn-ghost">Reroll Primary</button>
-        <button type="button" id="btnRerollSecondary" class="btn btn-xs btn-ghost">Reroll Secondary</button>
-        <button type="button" id="btnRerollSpecial" class="btn btn-xs btn-ghost">Reroll Special</button>
-      </div>
-
-      <div id="loadoutContainer">
-        <div class="empty-state">Click <strong>GENERATE LOADOUT</strong> to assemble a themed 3-slot RPG inventory loadout with shared energy bonus.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- AI PIXEL-ART GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -483,6 +344,165 @@
     </section>
   
     <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — COSMETICS, SETS, LOADOUT & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — COSMETICS, SETS, LOADOUT & COMPARISON</h2>
+        <span class="pixel-tag">7 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="customSection">Cosmetics</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="setsSection">Sets</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="loadoutSection">Loadout</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="evolutionSection">Evolution</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="energySection">Energy Core</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="abilitySection">Abilities</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="customSection" role="tabpanel">
+        <section id="customSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">COSMETIC CUSTOMIZATION GENERATOR</h2>
+          <p class="panel-sub">Generates purely cosmetic visual skins (body, core, pattern, aura, emblem) without altering original identity or abilities.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateCustom" class="btn btn-gold">GENERATE COSMETIC SKIN</button>
+          <button type="button" id="btnSaveCustom" class="btn btn-emerald">SAVE CUSTOM DESIGN</button>
+          <button type="button" id="btnArtForCustom" class="btn btn-secondary">USE SKIN FOR AI ART</button>
+        </div>
+      </div>
+      <div id="customContainer">
+        <div class="empty-state">Click <strong>GENERATE COSMETIC SKIN</strong> to explore alternate sci-fi / fantasy visual finishes.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="setsSection" role="tabpanel">
+        <section id="setsSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">EQUIPMENT SET GENERATOR</h2>
+          <p class="panel-sub">Generates themed Small (3), Medium (4), or Large (6) equipment collections sharing energy, theme, and RPG set bonuses.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="setSizeSelect" class="input-ctrl input-sm">
+            <option value="small">Small (3 Items)</option>
+            <option value="medium" selected>Medium (4 Items)</option>
+            <option value="large">Large (6 Items)</option>
+          </select>
+          <button type="button" id="btnGenerateSet" class="btn btn-xs btn-gold">GENERATE SET</button>
+          <button type="button" id="btnSaveSet" class="btn btn-xs btn-emerald">SAVE SET</button>
+          <button type="button" id="btnExportSetPng" class="btn btn-xs btn-primary">DOWNLOAD SET CARD PNG</button>
+          <button type="button" id="btnArtForSet" class="btn btn-xs btn-secondary">USE SET FOR AI ART</button>
+        </div>
+      </div>
+      <div id="setContainer">
+        <div class="empty-state">Choose a collection size and click <strong>GENERATE SET</strong> to build a themed equipment archive.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="loadoutSection" role="tabpanel">
+        <section id="loadoutSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">RANDOM RPG LOADOUT GENERATOR</h2>
+          <p class="panel-sub">Abstract 3-slot fantasy/sci-fi RPG inventory loadout (Primary, Secondary, Special). Lock any slot and reroll the rest.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateLoadout" class="btn btn-gold">GENERATE LOADOUT</button>
+          <button type="button" id="btnSaveLoadout" class="btn btn-emerald">SAVE LOADOUT</button>
+        </div>
+      </div>
+
+      <div class="lock-bar">
+        <span class="lock-bar-label">SLOT LOCKS &amp; REROLLS:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockSlotPrimary" /> Lock Primary</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSlotSecondary" /> Lock Secondary</label>
+        <label class="lock-chip"><input type="checkbox" id="lockSlotSpecial" /> Lock Special</label>
+        <button type="button" id="btnRerollPrimary" class="btn btn-xs btn-ghost">Reroll Primary</button>
+        <button type="button" id="btnRerollSecondary" class="btn btn-xs btn-ghost">Reroll Secondary</button>
+        <button type="button" id="btnRerollSpecial" class="btn btn-xs btn-ghost">Reroll Special</button>
+      </div>
+
+      <div id="loadoutContainer">
+        <div class="empty-state">Click <strong>GENERATE LOADOUT</strong> to assemble a themed 3-slot RPG inventory loadout with shared energy bonus.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="evolutionSection" role="tabpanel">
+        <section id="evolutionSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">EQUIPMENT EVOLUTION GENERATOR</h2>
+          <p class="panel-sub">Awakens an evolved form of your active equipment while preserving the original profile untouched.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT EQUIPMENT</button>
+          <button type="button" id="btnSaveEvolution" class="btn btn-emerald">SAVE EVOLUTION</button>
+        </div>
+      </div>
+      <div id="evolutionContainer">
+        <div class="empty-state">Click <strong>EVOLVE CURRENT EQUIPMENT</strong> to forge an Ascendant dual-energy version.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="energySection" role="tabpanel">
+        <section id="energySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ENERGY &amp; ELEMENT GENERATOR</h2>
+          <p class="panel-sub">Generates fictional power cores across 14 energy types with visual effects, sources, and stability ratings.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="standaloneEnergyFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenerateEnergy" class="btn btn-xs btn-gold">GENERATE ENERGY CORE</button>
+        </div>
+      </div>
+      <div id="energyContainer">
+        <div class="empty-state">Click <strong>GENERATE ENERGY CORE</strong> to forge an imaginary crystal, plasma, quantum, or void energy cell.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="abilitySection" role="tabpanel">
+        <section id="abilitySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">FICTIONAL ABILITY GENERATOR</h2>
+          <p class="panel-sub">Generates abstract RPG abilities across 10 categories with cooldowns, visual effects, and upgrade paths.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="abilityCategoryFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenerateAbility" class="btn btn-xs btn-primary">GENERATE ABILITY</button>
+        </div>
+      </div>
+      <div id="abilityContainer">
+        <div class="empty-state">Click <strong>GENERATE ABILITY</strong> to conjure a standalone abstract RPG skill for your equipment.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">EQUIPMENT COMPARISON</h2>
+          <p class="panel-sub">Compare two saved (or generated) equipment profiles side by side with clear similarities and differences—no universal winner.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareSaved" class="btn btn-xs btn-gold">COMPARE TWO SAVED</button>
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-primary">CURRENT VS RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Save items in Galactic Armory and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
+      </div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -532,6 +552,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

@@ -1370,3 +1370,67 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
 @media (max-width: 820px) {
   .hub-settings-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ==========================================================================
+   Unified Single-Panel Tabbed Supporting Tools (v3.0.0)
+   Replaces stacked mini-generator drawers with ONE clean focused panel.
+   ========================================================================== */
+.unified-tools-panel {
+  background: var(--bg-panel, #120d1d);
+  border: 2px solid var(--border-pixel, var(--border-subtle, #38275c));
+  padding: 18px 20px;
+}
+.unified-tools-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.unified-tools-title {
+  margin: 0;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 0.72rem;
+  color: var(--gold-bright, #f5d76e);
+  letter-spacing: 0.05em;
+}
+.unified-tools-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-pixel, var(--border-subtle, #38275c));
+}
+.utool-tab {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 0.56rem;
+  padding: 8px 11px;
+  background: var(--bg-deep, #09070f);
+  color: var(--text-muted, #b8afcf);
+  border: 2px solid var(--border-pixel, var(--border-subtle, #38275c));
+  cursor: pointer;
+}
+.utool-tab:hover {
+  border-color: var(--gold, #d4af37);
+  color: var(--gold-bright, #f5d76e);
+}
+.utool-tab.is-active {
+  background: var(--bg-elevated, #231838);
+  border-color: var(--gold, #d4af37);
+  color: var(--gold-bright, #f5d76e);
+}
+.utool-pane {
+  display: none;
+}
+.utool-pane.is-active {
+  display: block;
+}
+.utool-pane > .panel {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}

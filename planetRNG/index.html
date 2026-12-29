@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="planetRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#solarSystemSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#galaxySection">Galaxy DB</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -294,41 +294,10 @@
     </details>
 
     <!-- 10. SOLAR SYSTEM GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="solarSystemSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: SOLAR SYSTEM OVERVIEW</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="solarSystemSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">SOLAR SYSTEM GENERATOR</h2>
-          <p class="panel-sub">Generate a complete multi-planet star system with ordered orbits, asteroid belts, comets, and shared history.</p>
-        </div>
-        <button type="button" id="btnGenerateSolarSystem" class="btn btn-cyan">GENERATE SOLAR SYSTEM</button>
-      </div>
-      <div id="solarSystemContainer">
-        <div class="empty-state">Click <strong>GENERATE SOLAR SYSTEM</strong> to chart a host star and 4–6 connected orbiting worlds you can inspect or save directly.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 11. ALIEN CIVILIZATION GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="alienCivSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: ALIEN CIVILIZATION PROFILE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="alienCivSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">ALIEN CIVILIZATION GENERATOR</h2>
-          <p class="panel-sub">Standalone species &amp; society generator with physiology, architecture, language concepts, and chronicles.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateAlienCiv" class="btn btn-primary">GENERATE CIVILIZATION</button>
-          <button type="button" id="btnCopyAlienCiv" class="btn btn-xs btn-ghost">COPY CIVILIZATION</button>
-        </div>
-      </div>
-      <div id="alienCivContainer">
-        <div class="empty-state">Click <strong>GENERATE CIVILIZATION</strong> to create an original sapient species, language concept, and galactic history.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 12. AI PLANET IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -393,25 +362,7 @@
     </section>
 
     <!-- 13. PLANET COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: PLANET COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">PLANET COMPARISON</h2>
-          <p class="panel-sub">Compare two saved or generated planets side by side across Type, Gravity, Climate, Environment, Resources, Lifeforms, Civilization &amp; Rank.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
-          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-cyan">TWO RANDOM</button>
-          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
-        </div>
-      </div>
-      <div id="comparisonContainer">
-        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any world in your Galaxy Database.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 14. GALAXY DATABASE -->
     <section id="galaxySection" class="panel no-print">
@@ -478,6 +429,71 @@
     </section>
   
     <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — SYSTEM, ALIENS & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — SYSTEM, ALIENS & COMPARISON</h2>
+        <span class="pixel-tag">3 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="solarSystemSection">Solar System</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="alienCivSection">Alien Civ</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="solarSystemSection" role="tabpanel">
+        <section id="solarSystemSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">SOLAR SYSTEM GENERATOR</h2>
+          <p class="panel-sub">Generate a complete multi-planet star system with ordered orbits, asteroid belts, comets, and shared history.</p>
+        </div>
+        <button type="button" id="btnGenerateSolarSystem" class="btn btn-cyan">GENERATE SOLAR SYSTEM</button>
+      </div>
+      <div id="solarSystemContainer">
+        <div class="empty-state">Click <strong>GENERATE SOLAR SYSTEM</strong> to chart a host star and 4–6 connected orbiting worlds you can inspect or save directly.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="alienCivSection" role="tabpanel">
+        <section id="alienCivSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ALIEN CIVILIZATION GENERATOR</h2>
+          <p class="panel-sub">Standalone species &amp; society generator with physiology, architecture, language concepts, and chronicles.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateAlienCiv" class="btn btn-primary">GENERATE CIVILIZATION</button>
+          <button type="button" id="btnCopyAlienCiv" class="btn btn-xs btn-ghost">COPY CIVILIZATION</button>
+        </div>
+      </div>
+      <div id="alienCivContainer">
+        <div class="empty-state">Click <strong>GENERATE CIVILIZATION</strong> to create an original sapient species, language concept, and galactic history.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PLANET COMPARISON</h2>
+          <p class="panel-sub">Compare two saved or generated planets side by side across Type, Gravity, Climate, Environment, Resources, Lifeforms, Civilization &amp; Rank.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-cyan">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any world in your Galaxy Database.</div>
+      </div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -532,6 +548,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

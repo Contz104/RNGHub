@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="bossRNG navigation">
         <a href="#bossGenSection">Generator</a>
-        <a href="#arenaGenSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#hallSection">Boss Hall</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -221,96 +221,16 @@
     </details>
 
     <!-- 5. ARENA GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="arenaGenSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: BOSS ARENA</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="arenaGenSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">BOSS ARENA GENERATOR</h2>
-          <p class="panel-sub">Generates a fictional RPG battle arena with hazards, interactive objects, mechanics, and a conceptual pixel-art preview.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateArena" class="btn btn-gold">GENERATE ARENA</button>
-          <button type="button" id="btnArtForArena" class="btn btn-secondary">USE ARENA FOR AI ART</button>
-        </div>
-      </div>
-
-      <div class="arena-canvas-wrap">
-        <canvas id="arenaPreviewCanvas" width="640" height="320" aria-label="Conceptual 2D pixel-art RPG boss arena preview"></canvas>
-        <p class="arena-disclaimer">Conceptual fantasy game-environment preview only — not a real-world tactical layout.</p>
-      </div>
-      <div id="arenaDetailsGrid" class="telemetry-grid"></div>
-    </section>
-    </details>
+    
 
     <!-- 6. ENCOUNTER GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="encounterGenSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: ENCOUNTER PROFILE</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="encounterGenSection" class="panel">
-      <div class="panel-head no-print">
-        <div>
-          <h2 class="panel-title">BOSS ENCOUNTER GENERATOR</h2>
-          <p class="panel-sub">Combines Boss, Abilities, Phases, Arena, Victory/Defeat conditions, Rewards &amp; Post-Battle story scaled by difficulty preset.</p>
-        </div>
-        <div class="btn-row-tight">
-          <select id="difficultyPresetSelect" class="input-ctrl input-sm">
-            <option value="Easy">Preset: Easy</option>
-            <option value="Normal" selected>Preset: Normal</option>
-            <option value="Hard">Preset: Hard</option>
-            <option value="Nightmare">Preset: Nightmare</option>
-            <option value="Legendary">Preset: Legendary</option>
-          </select>
-          <button type="button" id="btnGenerateEncounter" class="btn btn-gold">GENERATE ENCOUNTER</button>
-          <button type="button" id="btnSaveEncounter" class="btn btn-emerald">SAVE ENCOUNTER</button>
-          <button type="button" id="btnExportEncounterPng" class="btn btn-primary">EXPORT REPORT PNG</button>
-          <button type="button" id="btnCopyEncounter" class="btn btn-ghost">COPY REPORT</button>
-        </div>
-      </div>
-      <div id="encounterContainer">
-        <div class="empty-state">Choose a difficulty preset and press <strong>GENERATE ENCOUNTER</strong> to assemble a complete Boss Encounter Report.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 7. BOSS EVOLUTION -->
-    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: BOSS EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="evolutionSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">BOSS EVOLUTION GENERATOR</h2>
-          <p class="panel-sub">Awakens an evolved mythic form of your current boss while preserving the original boss profile untouched.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT BOSS</button>
-          <button type="button" id="btnSaveEvolution" class="btn btn-emerald">SAVE EVOLUTION</button>
-        </div>
-      </div>
-      <div id="evolutionContainer">
-        <div class="empty-state">Click <strong>EVOLVE CURRENT BOSS</strong> to forge a higher-tier Ascended Form without modifying the original boss.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 8. BOSS RELATIONSHIPS -->
-    <details class="tool-drawer no-print" data-drawer-for="relationshipSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: BOSS RELATIONSHIPS & FACTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="relationshipSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">BOSS RELATIONSHIP GENERATOR</h2>
-          <p class="panel-sub">Fictional worldbuilding connections across 8 archetypes (Ancient Rivals, Master &amp; Creation, Sealed Enemies, Fallen Kings &amp; more).</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateRelationship" class="btn btn-secondary">GENERATE RELATIONSHIP</button>
-          <button type="button" id="btnSaveRelationship" class="btn btn-emerald">SAVE RELATIONSHIP</button>
-        </div>
-      </div>
-      <div id="relationshipContainer">
-        <div class="empty-state">Click <strong>GENERATE RELATIONSHIP</strong> to connect your active boss to a legendary counterpart with shared lore.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -425,9 +345,116 @@
     </section>
 
     <!-- 10. BOSS COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: BOSS COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
+    
+
+    <!-- ABOUT PANEL -->
+    <section class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT BOSS RNG</h2>
+      <p>
+        <strong>BOSS RNG</strong> is Generator #17 in <strong>RNGHub</strong>, built by <strong>CONTZ104</strong> at
+        <strong>STARLESS STUDIO</strong>. Runs 100% client-side with zero paid APIs, isolated <code>bossRNG_*</code>
+        <code>LocalStorage</code> keys, and GitHub Pages compatibility. All encounters, stats, arenas, and abilities are purely fictional RPG design tools.
+      </p>
+    </section>
+  
+    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — ARENA, ENCOUNTER, EVOLUTION & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — ARENA, ENCOUNTER, EVOLUTION & COMPARISON</h2>
+        <span class="pixel-tag">5 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="arenaGenSection">Arena</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="encounterGenSection">Encounter</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="evolutionSection">Evolution</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="relationshipSection">Relationships</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="arenaGenSection" role="tabpanel">
+        <section id="arenaGenSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">BOSS ARENA GENERATOR</h2>
+          <p class="panel-sub">Generates a fictional RPG battle arena with hazards, interactive objects, mechanics, and a conceptual pixel-art preview.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateArena" class="btn btn-gold">GENERATE ARENA</button>
+          <button type="button" id="btnArtForArena" class="btn btn-secondary">USE ARENA FOR AI ART</button>
+        </div>
+      </div>
+
+      <div class="arena-canvas-wrap">
+        <canvas id="arenaPreviewCanvas" width="640" height="320" aria-label="Conceptual 2D pixel-art RPG boss arena preview"></canvas>
+        <p class="arena-disclaimer">Conceptual fantasy game-environment preview only — not a real-world tactical layout.</p>
+      </div>
+      <div id="arenaDetailsGrid" class="telemetry-grid"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="encounterGenSection" role="tabpanel">
+        <section id="encounterGenSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">BOSS ENCOUNTER GENERATOR</h2>
+          <p class="panel-sub">Combines Boss, Abilities, Phases, Arena, Victory/Defeat conditions, Rewards &amp; Post-Battle story scaled by difficulty preset.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="difficultyPresetSelect" class="input-ctrl input-sm">
+            <option value="Easy">Preset: Easy</option>
+            <option value="Normal" selected>Preset: Normal</option>
+            <option value="Hard">Preset: Hard</option>
+            <option value="Nightmare">Preset: Nightmare</option>
+            <option value="Legendary">Preset: Legendary</option>
+          </select>
+          <button type="button" id="btnGenerateEncounter" class="btn btn-gold">GENERATE ENCOUNTER</button>
+          <button type="button" id="btnSaveEncounter" class="btn btn-emerald">SAVE ENCOUNTER</button>
+          <button type="button" id="btnExportEncounterPng" class="btn btn-primary">EXPORT REPORT PNG</button>
+          <button type="button" id="btnCopyEncounter" class="btn btn-ghost">COPY REPORT</button>
+        </div>
+      </div>
+      <div id="encounterContainer">
+        <div class="empty-state">Choose a difficulty preset and press <strong>GENERATE ENCOUNTER</strong> to assemble a complete Boss Encounter Report.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="evolutionSection" role="tabpanel">
+        <section id="evolutionSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">BOSS EVOLUTION GENERATOR</h2>
+          <p class="panel-sub">Awakens an evolved mythic form of your current boss while preserving the original boss profile untouched.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT BOSS</button>
+          <button type="button" id="btnSaveEvolution" class="btn btn-emerald">SAVE EVOLUTION</button>
+        </div>
+      </div>
+      <div id="evolutionContainer">
+        <div class="empty-state">Click <strong>EVOLVE CURRENT BOSS</strong> to forge a higher-tier Ascended Form without modifying the original boss.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="relationshipSection" role="tabpanel">
+        <section id="relationshipSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">BOSS RELATIONSHIP GENERATOR</h2>
+          <p class="panel-sub">Fictional worldbuilding connections across 8 archetypes (Ancient Rivals, Master &amp; Creation, Sealed Enemies, Fallen Kings &amp; more).</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateRelationship" class="btn btn-secondary">GENERATE RELATIONSHIP</button>
+          <button type="button" id="btnSaveRelationship" class="btn btn-emerald">SAVE RELATIONSHIP</button>
+        </div>
+      </div>
+      <div id="relationshipContainer">
+        <div class="empty-state">Click <strong>GENERATE RELATIONSHIP</strong> to connect your active boss to a legendary counterpart with shared lore.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">BOSS COMPARISON</h2>
@@ -443,19 +470,10 @@
         <div class="empty-state">Save Bosses and click <strong>COMPARE TWO SAVED</strong>, press <strong>CURRENT VS RANDOM</strong>, or click <strong>COMPARE B</strong> inside Hall of Legends.</div>
       </div>
     </section>
-    </details>
-
-    <!-- ABOUT PANEL -->
-    <section class="panel about-panel no-print">
-      <h2 class="panel-title">ABOUT BOSS RNG</h2>
-      <p>
-        <strong>BOSS RNG</strong> is Generator #17 in <strong>RNGHub</strong>, built by <strong>CONTZ104</strong> at
-        <strong>STARLESS STUDIO</strong>. Runs 100% client-side with zero paid APIs, isolated <code>bossRNG_*</code>
-        <code>LocalStorage</code> keys, and GitHub Pages compatibility. All encounters, stats, arenas, and abilities are purely fictional RPG design tools.
-      </p>
+      </div>
+      </div>
     </section>
-  
-    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -506,6 +524,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

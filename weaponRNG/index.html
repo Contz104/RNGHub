@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="weaponRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#setSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#armorySection">Armory</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -215,38 +215,10 @@
     </section>
 
     <!-- 6. WEAPON SET GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="setSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: EQUIPMENT SET MANAGEMENT (4 MATCHING WEAPONS)</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="setSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">WEAPON SET GENERATOR</h2>
-          <p class="panel-sub">Forge a matching 4-weapon collection sharing civilization, creator, elemental affinity, and material theme.</p>
-        </div>
-        <button type="button" id="btnGenerateSet" class="btn btn-gold">GENERATE MATCHING SET</button>
-      </div>
-      <div id="setResultContainer" class="set-result-wrap">
-        <div class="empty-state">Click <strong>GENERATE MATCHING SET</strong> to forge a coordinated 4-weapon armory collection with 2-piece and 4-piece bonuses.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 7. LEGENDARY WEAPON GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="legendarySection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: LEGENDARY WEAPON SPOTLIGHT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="legendarySection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">LEGENDARY WEAPON GENERATOR</h2>
-          <p class="panel-sub">Dedicated mythic forge producing Legendary, Mythical, Ancient, or Divine armaments with rich lore and unlock conditions.</p>
-        </div>
-        <button type="button" id="btnGenerateLegendary" class="btn btn-primary">FORGE LEGENDARY WEAPON</button>
-      </div>
-      <div id="legendarySpotlight" class="legendary-spotlight">
-        <div class="empty-state">Press <strong>FORGE LEGENDARY WEAPON</strong> to awaken a rare high-tier relic and load it directly into your Weapon Profile.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 8. AI WEAPON IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -309,25 +281,7 @@
     </section>
 
     <!-- 9. WEAPON COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: WEAPON COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">WEAPON COMPARISON</h2>
-          <p class="panel-sub">Compare two weapons side by side across Rarity, Rank, Statistics, Abilities, Elemental Affinity, and Unique Traits.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
-          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
-          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
-        </div>
-      </div>
-      <div id="comparisonContainer" class="comparison-wrap">
-        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any weapon in your Armory.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 10. WEAPON PROFILE CARD (PRINTABLE + EXPORTABLE) -->
     <section id="cardPreviewSection" class="panel requires-result hidden">
@@ -393,6 +347,68 @@
     </section>
   
     <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — SETS & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — SETS & COMPARISON</h2>
+        <span class="pixel-tag">3 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="setSection">Equipment Set</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="legendarySection">Legendary Spotlight</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="setSection" role="tabpanel">
+        <section id="setSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON SET GENERATOR</h2>
+          <p class="panel-sub">Forge a matching 4-weapon collection sharing civilization, creator, elemental affinity, and material theme.</p>
+        </div>
+        <button type="button" id="btnGenerateSet" class="btn btn-gold">GENERATE MATCHING SET</button>
+      </div>
+      <div id="setResultContainer" class="set-result-wrap">
+        <div class="empty-state">Click <strong>GENERATE MATCHING SET</strong> to forge a coordinated 4-weapon armory collection with 2-piece and 4-piece bonuses.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="legendarySection" role="tabpanel">
+        <section id="legendarySection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">LEGENDARY WEAPON GENERATOR</h2>
+          <p class="panel-sub">Dedicated mythic forge producing Legendary, Mythical, Ancient, or Divine armaments with rich lore and unlock conditions.</p>
+        </div>
+        <button type="button" id="btnGenerateLegendary" class="btn btn-primary">FORGE LEGENDARY WEAPON</button>
+      </div>
+      <div id="legendarySpotlight" class="legendary-spotlight">
+        <div class="empty-state">Press <strong>FORGE LEGENDARY WEAPON</strong> to awaken a rare high-tier relic and load it directly into your Weapon Profile.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WEAPON COMPARISON</h2>
+          <p class="panel-sub">Compare two weapons side by side across Rarity, Rank, Statistics, Abilities, Elemental Affinity, and Unique Traits.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnCompareCurrentRandom" class="btn btn-xs btn-gold">CURRENT VS RANDOM</button>
+          <button type="button" id="btnCompareTwoRandom" class="btn btn-xs btn-primary">TWO RANDOM</button>
+          <button type="button" id="btnSwapCompare" class="btn btn-xs btn-ghost">SWAP A &harr; B</button>
+        </div>
+      </div>
+      <div id="comparisonContainer" class="comparison-wrap">
+        <div class="empty-state">Click <strong>CURRENT VS RANDOM</strong>, <strong>TWO RANDOM</strong>, or choose <strong>COMPARE B</strong> on any weapon in your Armory.</div>
+      </div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -443,6 +459,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

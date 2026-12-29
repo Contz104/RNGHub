@@ -1097,3 +1097,46 @@
     init();
   }
 })(window, document);
+
+
+/* Unified Tabbed Supporting Tools Controller (v3.0.0) */
+(function (document) {
+  "use strict";
+  function activatePane(panel, targetId) {
+    if (!panel || !targetId) return;
+    panel.querySelectorAll(".utool-tab").forEach((b) => {
+      const on = b.getAttribute("data-target") === targetId;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panel.querySelectorAll(".utool-pane").forEach((p) => {
+      p.classList.toggle("is-active", p.getAttribute("data-pane-id") === targetId);
+    });
+  }
+  function initUnifiedTabs() {
+    document.querySelectorAll(".unified-tools-panel").forEach((panel) => {
+      panel.querySelectorAll(".utool-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activatePane(panel, btn.getAttribute("data-target"));
+        });
+      });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        const pane = target.closest ? target.closest(".utool-pane") : null;
+        if (pane) {
+          const panel = pane.closest(".unified-tools-panel");
+          activatePane(panel, pane.getAttribute("data-pane-id"));
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUnifiedTabs);
+  } else {
+    initUnifiedTabs();
+  }
+})(document);

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="backstoryRNG navigation">
         <a href="#characterSection">Generator</a>
-        <a href="#connectionsSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#archiveSection">Archive</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -379,31 +379,7 @@
     </section>
 
     <!-- 11. STORY CONNECTIONS -->
-    <details class="tool-drawer no-print" data-drawer-for="connectionsSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: CHARACTER COMPARISON &amp; CONNECTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="connectionsSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">STORY CONNECTION GENERATOR</h2>
-          <p class="panel-sub">Weave shared history, conflict, and future story hooks between two characters. Lock either character while rerolling.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateConnection" class="btn btn-gold">GENERATE CONNECTION</button>
-          <button type="button" id="btnSaveConnection" class="btn btn-emerald">SAVE CONNECTION</button>
-        </div>
-      </div>
-
-      <div class="lock-bar">
-        <span class="lock-bar-label">CHARACTER LOCKS:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockConnA" /> Lock Character A (<span id="connALabel">Current</span>)</label>
-        <label class="lock-chip"><input type="checkbox" id="lockConnB" /> Lock Character B (<span id="connBLabel">Random</span>)</label>
-      </div>
-
-      <div id="connectionContainer">
-        <div class="empty-state">Click <strong>GENERATE CONNECTION</strong> to link two characters with shared history and future story hooks.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 12. CHRONICLE ARCHIVE (5 SEPARATE TABS + INLINE EDIT) -->
     <section id="archiveSection" class="panel no-print">
@@ -474,6 +450,44 @@
     </section>
   
     <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — CHARACTER CONNECTIONS">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — CHARACTER CONNECTIONS</h2>
+        <span class="pixel-tag">1 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="connectionsSection">Connections</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="connectionsSection" role="tabpanel">
+        <section id="connectionsSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">STORY CONNECTION GENERATOR</h2>
+          <p class="panel-sub">Weave shared history, conflict, and future story hooks between two characters. Lock either character while rerolling.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateConnection" class="btn btn-gold">GENERATE CONNECTION</button>
+          <button type="button" id="btnSaveConnection" class="btn btn-emerald">SAVE CONNECTION</button>
+        </div>
+      </div>
+
+      <div class="lock-bar">
+        <span class="lock-bar-label">CHARACTER LOCKS:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockConnA" /> Lock Character A (<span id="connALabel">Current</span>)</label>
+        <label class="lock-chip"><input type="checkbox" id="lockConnB" /> Lock Character B (<span id="connBLabel">Random</span>)</label>
+      </div>
+
+      <div id="connectionContainer">
+        <div class="empty-state">Click <strong>GENERATE CONNECTION</strong> to link two characters with shared history and future story hooks.</div>
+      </div>
+    </section>
+      </div>
+      </div>
+    </section>
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -522,6 +536,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

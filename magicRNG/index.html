@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="magicRNG navigation">
         <a href="#magicGenSection">Generator</a>
-        <a href="#spellGenSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#grimoireSection">Grimoire</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -242,110 +242,16 @@
     </section>
 
     <!-- 3. SPELL GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="spellGenSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: RELATED SPELL DETAILS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="spellGenSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">SPELL GENERATOR</h2>
-          <p class="panel-sub">Generate standalone fictional RPG spells with target, range, duration, casting concept, and mastery requirements.</p>
-        </div>
-      </div>
-
-      <div class="controls-grid controls-grid-2">
-        <div class="control-group">
-          <label for="spellTypeFilter">Spell Type (9 Types)</label>
-          <select id="spellTypeFilter" class="input-ctrl"></select>
-        </div>
-        <div class="control-group">
-          <label for="spellElementFilter">Spell Element</label>
-          <select id="spellElementFilter" class="input-ctrl"></select>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" id="btnGenerateSpell" class="btn btn-gold">GENERATE SPELL</button>
-        <button type="button" id="btnSaveSpell" class="btn btn-emerald">SAVE SPELL TO GRIMOIRE</button>
-        <button type="button" id="btnCopySpell" class="btn btn-ghost">COPY SPELL</button>
-        <button type="button" id="btnArtForSpell" class="btn btn-secondary">USE SPELL FOR AI ART</button>
-      </div>
-
-      <div id="spellResultContainer" class="sub-result-wrap">
-        <div class="empty-state">Click <strong>GENERATE SPELL</strong> to conjure a complete fantasy RPG spell formula.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 4. MAGIC COMBINATION GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="comboSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: MAGIC COMBINATION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comboSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">MAGIC COMBINATION GENERATOR</h2>
-          <p class="panel-sub">Fuse two magic elements into a hybrid discipline (e.g., Fire + Wind = Solar Tempest). Lock either parent to experiment.</p>
-        </div>
-      </div>
-
-      <div class="lock-bar">
-        <span class="lock-bar-label">PARENT LOCKS:</span>
-        <label class="lock-chip"><input type="checkbox" id="lockParentA" /> Lock Parent Magic A (<span id="parentALabel">Any</span>)</label>
-        <label class="lock-chip"><input type="checkbox" id="lockParentB" /> Lock Parent Magic B (<span id="parentBLabel">Any</span>)</label>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" id="btnGenerateCombo" class="btn btn-gold">COMBINE MAGIC</button>
-        <button type="button" id="btnSaveCombo" class="btn btn-emerald">SAVE HYBRID TO GRIMOIRE</button>
-        <button type="button" id="btnCopyCombo" class="btn btn-ghost">COPY HYBRID</button>
-        <button type="button" id="btnArtForCombo" class="btn btn-secondary">USE HYBRID FOR AI ART</button>
-      </div>
-
-      <div id="comboResultContainer" class="sub-result-wrap">
-        <div class="empty-state">Click <strong>COMBINE MAGIC</strong> to weave two elements into a hybrid arcane art.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 5. MAGIC SYSTEM GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="systemSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: MAGIC SYSTEM CONTEXT</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="systemSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">MAGIC SYSTEM GENERATOR</h2>
-          <p class="panel-sub">Generate a complete worldbuilding magic system with sources, rules, schools, mastery ladder, cultural role &amp; forbidden branches.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateSystem" class="btn btn-gold">GENERATE MAGIC SYSTEM</button>
-          <button type="button" id="btnSaveSystem" class="btn btn-emerald">SAVE SYSTEM</button>
-          <button type="button" id="btnCopySystem" class="btn btn-ghost">COPY SYSTEM</button>
-        </div>
-      </div>
-      <div id="systemResultContainer">
-        <div class="empty-state">Click <strong>GENERATE MAGIC SYSTEM</strong> to forge a full fantasy RPG magic architecture.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 6. MAGIC MASTERY & EVOLUTION -->
-    <details class="tool-drawer no-print" data-drawer-for="evolutionSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: MAGIC EVOLUTION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="evolutionSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">MAGIC MASTERY &amp; EVOLUTION</h2>
-          <p class="panel-sub">Evolve your currently active Magic result into higher mastery tiers—from Beginner through Legendary Mastery.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT MAGIC</button>
-          <button type="button" id="btnNextEvolutionStep" class="btn btn-gold">ASCEND FURTHER +1</button>
-        </div>
-      </div>
-      <div id="evolutionResultContainer">
-        <div class="empty-state">Click <strong>EVOLVE CURRENT MAGIC</strong> to discover the next advanced evolutionary form of your active Magic discipline.</div>
-      </div>
-    </section>
-    </details>
+    
 
     <!-- 7. GRIMOIRE COLLECTION (4 SEPARATE TABS) -->
     <section id="grimoireSection" class="panel no-print">
@@ -386,9 +292,130 @@
     </section>
 
     <!-- 8. MAGIC COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: MAGIC COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
+    
+
+    <!-- ABOUT FOOTER PANEL -->
+    <section class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT MAGIC RNG</h2>
+      <p>
+        <strong>MAGIC RNG</strong> is Generator #16 in the <strong>RNGHub</strong> platform, built by <strong>CONTZ104</strong>
+        at <strong>STARLESS STUDIO</strong>. Runs 100% client-side with zero paid APIs, isolated <code>magicRNG_*</code>
+        <code>LocalStorage</code> keys, and GitHub Pages compatibility.
+      </p>
+    </section>
+  
+    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — SPELL, COMBO, SYSTEM & EVOLUTION">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — SPELL, COMBO, SYSTEM & EVOLUTION</h2>
+        <span class="pixel-tag">5 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="spellGenSection">Spells</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comboSection">Combinations</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="systemSection">Magic System</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="evolutionSection">Evolution</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="spellGenSection" role="tabpanel">
+        <section id="spellGenSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">SPELL GENERATOR</h2>
+          <p class="panel-sub">Generate standalone fictional RPG spells with target, range, duration, casting concept, and mastery requirements.</p>
+        </div>
+      </div>
+
+      <div class="controls-grid controls-grid-2">
+        <div class="control-group">
+          <label for="spellTypeFilter">Spell Type (9 Types)</label>
+          <select id="spellTypeFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="spellElementFilter">Spell Element</label>
+          <select id="spellElementFilter" class="input-ctrl"></select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btnGenerateSpell" class="btn btn-gold">GENERATE SPELL</button>
+        <button type="button" id="btnSaveSpell" class="btn btn-emerald">SAVE SPELL TO GRIMOIRE</button>
+        <button type="button" id="btnCopySpell" class="btn btn-ghost">COPY SPELL</button>
+        <button type="button" id="btnArtForSpell" class="btn btn-secondary">USE SPELL FOR AI ART</button>
+      </div>
+
+      <div id="spellResultContainer" class="sub-result-wrap">
+        <div class="empty-state">Click <strong>GENERATE SPELL</strong> to conjure a complete fantasy RPG spell formula.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comboSection" role="tabpanel">
+        <section id="comboSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGIC COMBINATION GENERATOR</h2>
+          <p class="panel-sub">Fuse two magic elements into a hybrid discipline (e.g., Fire + Wind = Solar Tempest). Lock either parent to experiment.</p>
+        </div>
+      </div>
+
+      <div class="lock-bar">
+        <span class="lock-bar-label">PARENT LOCKS:</span>
+        <label class="lock-chip"><input type="checkbox" id="lockParentA" /> Lock Parent Magic A (<span id="parentALabel">Any</span>)</label>
+        <label class="lock-chip"><input type="checkbox" id="lockParentB" /> Lock Parent Magic B (<span id="parentBLabel">Any</span>)</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btnGenerateCombo" class="btn btn-gold">COMBINE MAGIC</button>
+        <button type="button" id="btnSaveCombo" class="btn btn-emerald">SAVE HYBRID TO GRIMOIRE</button>
+        <button type="button" id="btnCopyCombo" class="btn btn-ghost">COPY HYBRID</button>
+        <button type="button" id="btnArtForCombo" class="btn btn-secondary">USE HYBRID FOR AI ART</button>
+      </div>
+
+      <div id="comboResultContainer" class="sub-result-wrap">
+        <div class="empty-state">Click <strong>COMBINE MAGIC</strong> to weave two elements into a hybrid arcane art.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="systemSection" role="tabpanel">
+        <section id="systemSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGIC SYSTEM GENERATOR</h2>
+          <p class="panel-sub">Generate a complete worldbuilding magic system with sources, rules, schools, mastery ladder, cultural role &amp; forbidden branches.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateSystem" class="btn btn-gold">GENERATE MAGIC SYSTEM</button>
+          <button type="button" id="btnSaveSystem" class="btn btn-emerald">SAVE SYSTEM</button>
+          <button type="button" id="btnCopySystem" class="btn btn-ghost">COPY SYSTEM</button>
+        </div>
+      </div>
+      <div id="systemResultContainer">
+        <div class="empty-state">Click <strong>GENERATE MAGIC SYSTEM</strong> to forge a full fantasy RPG magic architecture.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="evolutionSection" role="tabpanel">
+        <section id="evolutionSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGIC MASTERY &amp; EVOLUTION</h2>
+          <p class="panel-sub">Evolve your currently active Magic result into higher mastery tiers—from Beginner through Legendary Mastery.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenerateEvolution" class="btn btn-primary">EVOLVE CURRENT MAGIC</button>
+          <button type="button" id="btnNextEvolutionStep" class="btn btn-gold">ASCEND FURTHER +1</button>
+        </div>
+      </div>
+      <div id="evolutionResultContainer">
+        <div class="empty-state">Click <strong>EVOLVE CURRENT MAGIC</strong> to discover the next advanced evolutionary form of your active Magic discipline.</div>
+      </div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">MAGIC COMPARISON</h2>
@@ -404,19 +431,10 @@
         <div class="empty-state">Save Magic profiles and click <strong>COMPARE TWO SAVED</strong>, press <strong>CURRENT VS RANDOM</strong>, or choose <strong>COMPARE B</strong> inside the Grimoire.</div>
       </div>
     </section>
-    </details>
-
-    <!-- ABOUT FOOTER PANEL -->
-    <section class="panel about-panel no-print">
-      <h2 class="panel-title">ABOUT MAGIC RNG</h2>
-      <p>
-        <strong>MAGIC RNG</strong> is Generator #16 in the <strong>RNGHub</strong> platform, built by <strong>CONTZ104</strong>
-        at <strong>STARLESS STUDIO</strong>. Runs 100% client-side with zero paid APIs, isolated <code>magicRNG_*</code>
-        <code>LocalStorage</code> keys, and GitHub Pages compatibility.
-      </p>
+      </div>
+      </div>
     </section>
-  
-    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -466,6 +484,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -26,7 +26,7 @@
 
       <nav class="top-nav" aria-label="vtuberRNG navigation">
         <a href="#generatorSection">Generator</a>
-        <a href="#ideasSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#archiveSection">Archive</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -314,43 +314,10 @@
     </details>
 
     <!-- 10. CONTENT IDEA GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="ideasSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: CONTENT IDEAS (1 / 5 / 10)</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="ideasSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">CONTENT IDEA GENERATOR</h2>
-          <p class="panel-sub">Generate 1, 5, or 10 tailored stream ideas, reroll individual cards, and save favourites.</p>
-        </div>
-        <div class="btn-row-tight">
-          <button type="button" id="btnIdeas1" class="btn btn-xs btn-ghost">1 IDEA</button>
-          <button type="button" id="btnIdeas5" class="btn btn-xs btn-gold">5 IDEAS</button>
-          <button type="button" id="btnIdeas10" class="btn btn-xs btn-primary">10 IDEAS</button>
-        </div>
-      </div>
-      <div id="ideasContainer"></div>
-    </section>
-    </details>
+    
 
     <!-- 11. VTUBER COLLABORATION GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="collabSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: VTUBER COLLABORATION</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="collabSection" class="panel no-print">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">VTUBER COLLABORATION GENERATOR</h2>
-          <p class="panel-sub">Pair two virtual creators for co-op gaming, music, storytelling, or art events—lock either partner while rerolling.</p>
-        </div>
-        <div class="btn-row-tight">
-          <label class="lock-chip"><input type="checkbox" id="lockCollabA" checked /> Lock VTuber A</label>
-          <label class="lock-chip"><input type="checkbox" id="lockCollabB" /> Lock VTuber B</label>
-          <button type="button" id="btnGenCollab" class="btn btn-xs btn-gold">GENERATE COLLAB</button>
-          <button type="button" id="btnSaveCollab" class="btn btn-xs btn-emerald">SAVE COLLAB</button>
-        </div>
-      </div>
-      <div id="collabContainer"></div>
-    </section>
-    </details>
+    
 
     <!-- AI PIXEL-ART IMAGE GENERATOR -->
     <section id="aiSection" class="panel no-print requires-result hidden">
@@ -492,9 +459,68 @@
     </section>
 
     <!-- 13. VTUBER COMPARISON -->
-    <details class="tool-drawer no-print" data-drawer-for="comparisonSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: VTUBER COMPARISON</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="comparisonSection" class="panel no-print">
+    
+
+    <!-- ABOUT -->
+    <section class="panel about-panel no-print">
+      <h2 class="panel-title">ABOUT VTUBER RNG</h2>
+      <p>
+        <strong>VTUBER RNG</strong> (Generator #19 / Phase 21) is a standalone fictional virtual creator concept generator inside
+        <strong>RNGHub</strong>, created by <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. All generated identities,
+        avatars, lore, schedules, branding, and milestones are purely fictional creative concepts stored locally under
+        isolated <code>vtuberRNG_*</code> <code>LocalStorage</code> keys.
+      </p>
+    </section>
+  
+    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — IDEAS, COLLABS & COMPARISON">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — IDEAS, COLLABS & COMPARISON</h2>
+        <span class="pixel-tag">3 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="ideasSection">Content Ideas</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="collabSection">Collaborations</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="comparisonSection">Compare</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="ideasSection" role="tabpanel">
+        <section id="ideasSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">CONTENT IDEA GENERATOR</h2>
+          <p class="panel-sub">Generate 1, 5, or 10 tailored stream ideas, reroll individual cards, and save favourites.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnIdeas1" class="btn btn-xs btn-ghost">1 IDEA</button>
+          <button type="button" id="btnIdeas5" class="btn btn-xs btn-gold">5 IDEAS</button>
+          <button type="button" id="btnIdeas10" class="btn btn-xs btn-primary">10 IDEAS</button>
+        </div>
+      </div>
+      <div id="ideasContainer"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="collabSection" role="tabpanel">
+        <section id="collabSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">VTUBER COLLABORATION GENERATOR</h2>
+          <p class="panel-sub">Pair two virtual creators for co-op gaming, music, storytelling, or art events—lock either partner while rerolling.</p>
+        </div>
+        <div class="btn-row-tight">
+          <label class="lock-chip"><input type="checkbox" id="lockCollabA" checked /> Lock VTuber A</label>
+          <label class="lock-chip"><input type="checkbox" id="lockCollabB" /> Lock VTuber B</label>
+          <button type="button" id="btnGenCollab" class="btn btn-xs btn-gold">GENERATE COLLAB</button>
+          <button type="button" id="btnSaveCollab" class="btn btn-xs btn-emerald">SAVE COLLAB</button>
+        </div>
+      </div>
+      <div id="collabContainer"></div>
+    </section>
+      </div>
+      <div class="utool-pane" data-pane-id="comparisonSection" role="tabpanel">
+        <section id="comparisonSection" class="panel no-print">
       <div class="panel-head">
         <div>
           <h2 class="panel-title">VTUBER COMPARISON</h2>
@@ -510,20 +536,10 @@
         <div class="empty-state">Save profiles in Virtual Talent Archive and click <strong>COMPARE TWO SAVED</strong> or <strong>CURRENT VS RANDOM</strong>.</div>
       </div>
     </section>
-    </details>
-
-    <!-- ABOUT -->
-    <section class="panel about-panel no-print">
-      <h2 class="panel-title">ABOUT VTUBER RNG</h2>
-      <p>
-        <strong>VTUBER RNG</strong> (Generator #19 / Phase 21) is a standalone fictional virtual creator concept generator inside
-        <strong>RNGHub</strong>, created by <strong>CONTZ104</strong> at <strong>STARLESS STUDIO</strong>. All generated identities,
-        avatars, lore, schedules, branding, and milestones are purely fictional creative concepts stored locally under
-        isolated <code>vtuberRNG_*</code> <code>LocalStorage</code> keys.
-      </p>
+      </div>
+      </div>
     </section>
-  
-    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+
     <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
       <summary class="hub-tools-summary">
         <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
@@ -573,6 +589,6 @@
   <script src="js/imageGenerator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.1.0"></script>
-  <script src="js/hubTools.js?v=2.0.0"></script>
+  <script src="js/hubTools.js?v=3.0.0"></script>
 </body>
 </html>

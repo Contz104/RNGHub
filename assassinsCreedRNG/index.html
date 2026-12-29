@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body data-theme="animus-obsidian">
@@ -27,7 +27,7 @@
       <nav class="top-nav" aria-label="ASSASSIN'S CREED RNG navigation">
         <a href="#assassinSection">Generator</a>
         <a href="#hiddenBladeSection">Hidden Blade</a>
-        <a href="#brotherhoodSection">More Tools</a>
+        <a href="#supportingToolsSection">More Tools</a>
         <a href="#archiveSection">Archive</a>
         <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
       </nav>
@@ -179,183 +179,22 @@
     </section>
 
     <!-- 3. MANDATORY HIGHLIGHT: HIDDEN BLADE SYSTEM (Cosmetic & Lore Only) -->
-    <details class="tool-drawer" data-drawer-for="hiddenBladeSection">
-      <summary class="tool-summary">
-        <span>SUPPORTING FEATURE: HIDDEN BLADE SYSTEM (10 TYPES &middot; COSMETIC CUSTOMIZER)</span>
-        <span class="drawer-chip" aria-hidden="true"></span>
-      </summary>
-      <section id="hiddenBladeSection" class="panel">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">HIDDEN BLADE SYSTEM (COSMETIC &amp; LORE ONLY)</h2>
-            <p class="panel-sub">Strictly fictional equipment identity, decorative aesthetics, rarity frames, customization, comparison &amp; isolated collection.</p>
-          </div>
-          <span class="pixel-tag">10 TYPES &middot; 7 RARITIES</span>
-        </div>
-
-        <div class="controls-grid controls-grid-4">
-          <div class="control-group">
-            <label for="hbTypeFilter">Blade Type</label>
-            <select id="hbTypeFilter" class="input-ctrl"></select>
-          </div>
-          <div class="control-group">
-            <label for="hbRarityFilter">Rarity Tier</label>
-            <select id="hbRarityFilter" class="input-ctrl"></select>
-          </div>
-          <div class="control-group">
-            <label for="hbMaterialFilter">Material Theme (Aesthetic)</label>
-            <select id="hbMaterialFilter" class="input-ctrl"></select>
-          </div>
-          <div class="control-group">
-            <label for="hbEraFilter">Era Theme</label>
-            <select id="hbEraFilter" class="input-ctrl"></select>
-          </div>
-        </div>
-
-        <div class="btn-row" style="margin-bottom:14px">
-          <button type="button" id="btnGenBlade" class="btn btn-gold">GENERATE HIDDEN BLADE</button>
-          <button type="button" id="btnSaveBlade" class="btn btn-emerald">SAVE TO COLLECTION</button>
-          <button type="button" id="btnCompareBlades" class="btn btn-secondary">COMPARE DESIGNS</button>
-          <button type="button" id="btnCopyBlade" class="btn btn-ghost">COPY PROFILE</button>
-          <button type="button" id="btnHbExportPng" class="btn btn-crimson">EXPORT CARD PNG</button>
-          <button type="button" id="btnHbPrintPdf" class="btn btn-ghost">PRINT PDF REPORT</button>
-        </div>
-
-        <div id="hiddenBladeResult">
-          <div class="empty-state">Click <strong>GENERATE HIDDEN BLADE</strong> to craft a fictional heirloom design (cosmetic &amp; lore only).</div>
-        </div>
-
-        <!-- Cosmetic Customizer Sub-Panel -->
-        <details class="advanced-drawer" style="margin-top:14px">
-          <summary class="advanced-summary">
-            <span>COSMETIC CUSTOMIZATION STUDIO (VISUAL ONLY)</span>
-            <span class="drawer-chip" aria-hidden="true"></span>
-          </summary>
-          <div class="advanced-body">
-            <div class="controls-grid controls-grid-4">
-              <div class="control-group"><label for="hbCosMainColour">Main Colour</label><select id="hbCosMainColour" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosAccentColour">Accent Colour</label><select id="hbCosAccentColour" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosPattern">Decorative Pattern</label><select id="hbCosPattern" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosEngraving">Engraving Style</label><select id="hbCosEngraving" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosEmblem">Brotherhood Emblem</label><select id="hbCosEmblem" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosRarityFrame">Rarity Frame</label><select id="hbCosRarityFrame" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosEraTheme">Historical Theme</label><select id="hbCosEraTheme" class="input-ctrl"></select></div>
-              <div class="control-group"><label for="hbCosOrnament">Ornament Style</label><select id="hbCosOrnament" class="input-ctrl"></select></div>
-            </div>
-            <button type="button" id="btnApplyBladeCosmetics" class="btn btn-gold" style="align-self:flex-start">APPLY COSMETIC DESIGN</button>
-          </div>
-        </details>
-
-        <div id="hbCompareBox" style="margin-top:14px"></div>
-
-        <!-- Isolated Hidden Blade Collection -->
-        <div class="collection-block">
-          <div class="panel-head" style="margin-bottom:10px">
-            <h3 class="recent-heading" style="margin:0">HIDDEN BLADE COLLECTION (<code>assassinsCreedRNG_hidden_blades</code>)</h3>
-            <div class="btn-row-tight">
-              <span id="hbColCount" class="pixel-tag">0 / 0 DESIGNS</span>
-              <button type="button" id="btnHbExportJson" class="btn btn-xs btn-gold">EXPORT JSON</button>
-              <button type="button" id="btnHbImportJson" class="btn btn-xs btn-secondary">IMPORT JSON</button>
-              <input type="file" id="hbImportJsonInput" accept="application/json,.json" class="sr-only" />
-            </div>
-          </div>
-          <div class="toolbar-row toolbar-4">
-            <input type="search" id="hbColSearch" class="input-ctrl" placeholder="Search blade name/ID..." />
-            <select id="hbColTypeFilter" class="input-ctrl"></select>
-            <select id="hbColRarityFilter" class="input-ctrl"></select>
-            <select id="hbColSort" class="input-ctrl">
-              <option value="newest">Sort: Newest</option>
-              <option value="oldest">Sort: Oldest</option>
-              <option value="name_asc">Name (A &rarr; Z)</option>
-            </select>
-          </div>
-          <div id="hbCollectionList" class="cards-grid"></div>
-        </div>
-      </section>
-    </details>
+    
 
     <!-- 4. BROTHERHOOD & RIVAL FACTION -->
-    <details class="tool-drawer no-print" data-drawer-for="brotherhoodSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: BROTHERHOOD &amp; FACTION DETAILS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="brotherhoodSection" class="panel">
-        <div class="panel-head">
-          <div><h2 class="panel-title">BROTHERHOOD &amp; RIVAL ORDER GENERATOR</h2><p class="panel-sub">Generates fictional secret-order organizations, traditions, emblems &amp; rival factions.</p></div>
-          <div class="btn-row-tight">
-            <button type="button" id="btnGenBrotherhood" class="btn btn-xs btn-gold">GENERATE BROTHERHOOD</button>
-            <button type="button" id="btnSaveBrotherhood" class="btn btn-xs btn-emerald">SAVE</button>
-          </div>
-        </div>
-        <div id="brotherhoodResult"><div class="empty-state">Click <strong>GENERATE BROTHERHOOD</strong> to create a fictional organization.</div></div>
-      </section>
-    </details>
+    
 
     <!-- 5. HISTORICAL-INSPIRED ERA -->
-    <details class="tool-drawer no-print" data-drawer-for="eraSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: HISTORICAL-INSPIRED ERA</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="eraSection" class="panel">
-        <div class="panel-head">
-          <div><h2 class="panel-title">HISTORICAL-INSPIRED ERA GENERATOR</h2><p class="panel-sub">Fictionalized creative backdrops inspired by 9 eras (clearly distinguished from real history).</p></div>
-          <div class="btn-row-tight">
-            <select id="eraStandaloneFilter" class="input-ctrl input-sm"></select>
-            <button type="button" id="btnGenEra" class="btn btn-xs btn-gold">GENERATE ERA</button>
-            <button type="button" id="btnSaveEra" class="btn btn-xs btn-emerald">SAVE</button>
-          </div>
-        </div>
-        <div id="eraResult"><div class="empty-state">Click <strong>GENERATE ERA</strong> to explore a fictionalized historical setting.</div></div>
-      </section>
-    </details>
+    
 
     <!-- 6. CREED & PHILOSOPHY -->
-    <details class="tool-drawer no-print" data-drawer-for="creedSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: CREED &amp; PHILOSOPHY</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="creedSection" class="panel">
-        <div class="panel-head">
-          <div><h2 class="panel-title">CREED &amp; PHILOSOPHY GENERATOR</h2><p class="panel-sub">100% original fictional philosophies, principles, moral conflicts &amp; quotes.</p></div>
-          <div class="btn-row-tight">
-            <button type="button" id="btnGenCreed" class="btn btn-xs btn-gold">GENERATE CREED</button>
-            <button type="button" id="btnSaveCreed" class="btn btn-xs btn-emerald">SAVE</button>
-            <button type="button" id="btnCopyCreed" class="btn btn-xs btn-ghost">COPY</button>
-          </div>
-        </div>
-        <div id="creedResult"><div class="empty-state">Click <strong>GENERATE CREED</strong> to compose an original fictional motto.</div></div>
-      </section>
-    </details>
+    
 
     <!-- 7. NARRATIVE MISSION GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="missionSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: NARRATIVE MISSION &amp; CHAIN</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="missionSection" class="panel">
-        <div class="panel-head">
-          <div><h2 class="panel-title">NARRATIVE MISSION GENERATOR</h2><p class="panel-sub">Storytelling, investigation, rescue, diplomacy, puzzle &amp; exploration quests.</p></div>
-          <div class="btn-row-tight">
-            <select id="missionCatFilter" class="input-ctrl input-sm"></select>
-            <button type="button" id="btnGenMission" class="btn btn-xs btn-gold">GENERATE MISSION</button>
-            <button type="button" id="btnGenMissionChain" class="btn btn-xs btn-crimson">3-CHAPTER CHAIN</button>
-            <button type="button" id="btnSaveMission" class="btn btn-xs btn-emerald">SAVE</button>
-          </div>
-        </div>
-        <div id="missionResult"><div class="empty-state">Click <strong>GENERATE MISSION</strong> to draft a fictional story assignment.</div></div>
-        <div id="missionChainResult" style="margin-top:14px"></div>
-      </section>
-    </details>
+    
 
     <!-- 8. LEGENDARY ARTIFACT GENERATOR -->
-    <details class="tool-drawer no-print" data-drawer-for="artifactSection">
-      <summary class="tool-summary"><span>SUPPORTING FEATURE: LEGENDARY ARTIFACTS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
-      <section id="artifactSection" class="panel">
-        <div class="panel-head">
-          <div><h2 class="panel-title">LEGENDARY ARTIFACT GENERATOR</h2><p class="panel-sub">Mysterious relics, lost manuscripts, memory fragments &amp; comparison.</p></div>
-          <div class="btn-row-tight">
-            <select id="artifactCatFilter" class="input-ctrl input-sm"></select>
-            <button type="button" id="btnGenArtifact" class="btn btn-xs btn-gold">GENERATE ARTIFACT</button>
-            <button type="button" id="btnSaveArtifact" class="btn btn-xs btn-emerald">SAVE</button>
-            <button type="button" id="btnCompareArtifacts" class="btn btn-xs btn-secondary">COMPARE</button>
-          </div>
-        </div>
-        <div id="artifactResult"><div class="empty-state">Click <strong>GENERATE ARTIFACT</strong> to unearth a fictional relic.</div></div>
-        <div id="artifactCompareBox" style="margin-top:14px"></div>
-      </section>
-    </details>
+    
 
     <!-- AI PIXEL-ART IMAGE GENERATOR (Revealed after generating Complete Assassin) -->
     <section id="aiSection" class="panel requires-result hidden no-print">
@@ -469,6 +308,183 @@
     </section>
 
     <!-- 10. SETTINGS -->
+    
+    <!-- CONSOLIDATED SUPPORTING TOOLS (ONE CLEAN TABBED PANEL) -->
+    <section id="supportingToolsSection" class="unified-tools-panel no-print" aria-label="SUPPORTING TOOLS — HIDDEN BLADE, BROTHERHOOD, ERA, CREED & MORE">
+      <div class="unified-tools-head">
+        <h2 class="unified-tools-title">SUPPORTING TOOLS — HIDDEN BLADE, BROTHERHOOD, ERA, CREED & MORE</h2>
+        <span class="pixel-tag">6 TABS</span>
+      </div>
+      <div class="unified-tools-tabs" role="tablist">
+        <button type="button" class="utool-tab is-active" role="tab" aria-selected="true" data-target="hiddenBladeSection">Hidden Blade</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="brotherhoodSection">Brotherhood</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="eraSection">Era</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="creedSection">Creed</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="missionSection">Missions</button>
+        <button type="button" class="utool-tab" role="tab" aria-selected="false" data-target="artifactSection">Artifacts</button>
+      </div>
+      <div class="unified-tools-panes">
+        <div class="utool-pane is-active" data-pane-id="hiddenBladeSection" role="tabpanel">
+        <section id="hiddenBladeSection" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">HIDDEN BLADE SYSTEM (COSMETIC &amp; LORE ONLY)</h2>
+            <p class="panel-sub">Strictly fictional equipment identity, decorative aesthetics, rarity frames, customization, comparison &amp; isolated collection.</p>
+          </div>
+          <span class="pixel-tag">10 TYPES &middot; 7 RARITIES</span>
+        </div>
+
+        <div class="controls-grid controls-grid-4">
+          <div class="control-group">
+            <label for="hbTypeFilter">Blade Type</label>
+            <select id="hbTypeFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbRarityFilter">Rarity Tier</label>
+            <select id="hbRarityFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbMaterialFilter">Material Theme (Aesthetic)</label>
+            <select id="hbMaterialFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbEraFilter">Era Theme</label>
+            <select id="hbEraFilter" class="input-ctrl"></select>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:14px">
+          <button type="button" id="btnGenBlade" class="btn btn-gold">GENERATE HIDDEN BLADE</button>
+          <button type="button" id="btnSaveBlade" class="btn btn-emerald">SAVE TO COLLECTION</button>
+          <button type="button" id="btnCompareBlades" class="btn btn-secondary">COMPARE DESIGNS</button>
+          <button type="button" id="btnCopyBlade" class="btn btn-ghost">COPY PROFILE</button>
+          <button type="button" id="btnHbExportPng" class="btn btn-crimson">EXPORT CARD PNG</button>
+          <button type="button" id="btnHbPrintPdf" class="btn btn-ghost">PRINT PDF REPORT</button>
+        </div>
+
+        <div id="hiddenBladeResult">
+          <div class="empty-state">Click <strong>GENERATE HIDDEN BLADE</strong> to craft a fictional heirloom design (cosmetic &amp; lore only).</div>
+        </div>
+
+        <!-- Cosmetic Customizer Sub-Panel -->
+        <details class="advanced-drawer" style="margin-top:14px">
+          <summary class="advanced-summary">
+            <span>COSMETIC CUSTOMIZATION STUDIO (VISUAL ONLY)</span>
+            <span class="drawer-chip" aria-hidden="true"></span>
+          </summary>
+          <div class="advanced-body">
+            <div class="controls-grid controls-grid-4">
+              <div class="control-group"><label for="hbCosMainColour">Main Colour</label><select id="hbCosMainColour" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosAccentColour">Accent Colour</label><select id="hbCosAccentColour" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosPattern">Decorative Pattern</label><select id="hbCosPattern" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEngraving">Engraving Style</label><select id="hbCosEngraving" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEmblem">Brotherhood Emblem</label><select id="hbCosEmblem" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosRarityFrame">Rarity Frame</label><select id="hbCosRarityFrame" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEraTheme">Historical Theme</label><select id="hbCosEraTheme" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosOrnament">Ornament Style</label><select id="hbCosOrnament" class="input-ctrl"></select></div>
+            </div>
+            <button type="button" id="btnApplyBladeCosmetics" class="btn btn-gold" style="align-self:flex-start">APPLY COSMETIC DESIGN</button>
+          </div>
+        </details>
+
+        <div id="hbCompareBox" style="margin-top:14px"></div>
+
+        <!-- Isolated Hidden Blade Collection -->
+        <div class="collection-block">
+          <div class="panel-head" style="margin-bottom:10px">
+            <h3 class="recent-heading" style="margin:0">HIDDEN BLADE COLLECTION (<code>assassinsCreedRNG_hidden_blades</code>)</h3>
+            <div class="btn-row-tight">
+              <span id="hbColCount" class="pixel-tag">0 / 0 DESIGNS</span>
+              <button type="button" id="btnHbExportJson" class="btn btn-xs btn-gold">EXPORT JSON</button>
+              <button type="button" id="btnHbImportJson" class="btn btn-xs btn-secondary">IMPORT JSON</button>
+              <input type="file" id="hbImportJsonInput" accept="application/json,.json" class="sr-only" />
+            </div>
+          </div>
+          <div class="toolbar-row toolbar-4">
+            <input type="search" id="hbColSearch" class="input-ctrl" placeholder="Search blade name/ID..." />
+            <select id="hbColTypeFilter" class="input-ctrl"></select>
+            <select id="hbColRarityFilter" class="input-ctrl"></select>
+            <select id="hbColSort" class="input-ctrl">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="name_asc">Name (A &rarr; Z)</option>
+            </select>
+          </div>
+          <div id="hbCollectionList" class="cards-grid"></div>
+        </div>
+      </section>
+      </div>
+      <div class="utool-pane" data-pane-id="brotherhoodSection" role="tabpanel">
+        <section id="brotherhoodSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">BROTHERHOOD &amp; RIVAL ORDER GENERATOR</h2><p class="panel-sub">Generates fictional secret-order organizations, traditions, emblems &amp; rival factions.</p></div>
+          <div class="btn-row-tight">
+            <button type="button" id="btnGenBrotherhood" class="btn btn-xs btn-gold">GENERATE BROTHERHOOD</button>
+            <button type="button" id="btnSaveBrotherhood" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="brotherhoodResult"><div class="empty-state">Click <strong>GENERATE BROTHERHOOD</strong> to create a fictional organization.</div></div>
+      </section>
+      </div>
+      <div class="utool-pane" data-pane-id="eraSection" role="tabpanel">
+        <section id="eraSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">HISTORICAL-INSPIRED ERA GENERATOR</h2><p class="panel-sub">Fictionalized creative backdrops inspired by 9 eras (clearly distinguished from real history).</p></div>
+          <div class="btn-row-tight">
+            <select id="eraStandaloneFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenEra" class="btn btn-xs btn-gold">GENERATE ERA</button>
+            <button type="button" id="btnSaveEra" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="eraResult"><div class="empty-state">Click <strong>GENERATE ERA</strong> to explore a fictionalized historical setting.</div></div>
+      </section>
+      </div>
+      <div class="utool-pane" data-pane-id="creedSection" role="tabpanel">
+        <section id="creedSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">CREED &amp; PHILOSOPHY GENERATOR</h2><p class="panel-sub">100% original fictional philosophies, principles, moral conflicts &amp; quotes.</p></div>
+          <div class="btn-row-tight">
+            <button type="button" id="btnGenCreed" class="btn btn-xs btn-gold">GENERATE CREED</button>
+            <button type="button" id="btnSaveCreed" class="btn btn-xs btn-emerald">SAVE</button>
+            <button type="button" id="btnCopyCreed" class="btn btn-xs btn-ghost">COPY</button>
+          </div>
+        </div>
+        <div id="creedResult"><div class="empty-state">Click <strong>GENERATE CREED</strong> to compose an original fictional motto.</div></div>
+      </section>
+      </div>
+      <div class="utool-pane" data-pane-id="missionSection" role="tabpanel">
+        <section id="missionSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">NARRATIVE MISSION GENERATOR</h2><p class="panel-sub">Storytelling, investigation, rescue, diplomacy, puzzle &amp; exploration quests.</p></div>
+          <div class="btn-row-tight">
+            <select id="missionCatFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenMission" class="btn btn-xs btn-gold">GENERATE MISSION</button>
+            <button type="button" id="btnGenMissionChain" class="btn btn-xs btn-crimson">3-CHAPTER CHAIN</button>
+            <button type="button" id="btnSaveMission" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="missionResult"><div class="empty-state">Click <strong>GENERATE MISSION</strong> to draft a fictional story assignment.</div></div>
+        <div id="missionChainResult" style="margin-top:14px"></div>
+      </section>
+      </div>
+      <div class="utool-pane" data-pane-id="artifactSection" role="tabpanel">
+        <section id="artifactSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">LEGENDARY ARTIFACT GENERATOR</h2><p class="panel-sub">Mysterious relics, lost manuscripts, memory fragments &amp; comparison.</p></div>
+          <div class="btn-row-tight">
+            <select id="artifactCatFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenArtifact" class="btn btn-xs btn-gold">GENERATE ARTIFACT</button>
+            <button type="button" id="btnSaveArtifact" class="btn btn-xs btn-emerald">SAVE</button>
+            <button type="button" id="btnCompareArtifacts" class="btn btn-xs btn-secondary">COMPARE</button>
+          </div>
+        </div>
+        <div id="artifactResult"><div class="empty-state">Click <strong>GENERATE ARTIFACT</strong> to unearth a fictional relic.</div></div>
+        <div id="artifactCompareBox" style="margin-top:14px"></div>
+      </section>
+      </div>
+      </div>
+    </section>
+
     <details class="tool-drawer no-print" data-drawer-for="settingsSection">
       <summary class="tool-summary"><span>SETTINGS &amp; ANIMUS THEME OPTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
       <section id="settingsSection" class="panel">
@@ -508,6 +524,6 @@
   <script src="js/archive.js?v=1.0.0"></script>
   <script src="js/image-generator.js?v=1.0.0"></script>
   <script src="js/export.js?v=1.0.0"></script>
-  <script src="js/app.js?v=2.1.0"></script>
+  <script src="js/app.js?v=3.0.0"></script>
 </body>
 </html>

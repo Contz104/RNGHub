@@ -1,0 +1,50 @@
+{
+  "paths": [
+    { "id": "University", "label": "University Degree", "uniStatus": "Graduated with Honours", "gradAge": 22 },
+    { "id": "Postgraduate", "label": "Postgraduate / Masters", "uniStatus": "Completed Master's Degree", "gradAge": 24 },
+    { "id": "Polytechnic", "label": "Polytechnic / Diploma", "uniStatus": "Completed Technical Diploma", "gradAge": 20 },
+    { "id": "Apprenticeship", "label": "Master Apprenticeship", "uniStatus": "Certified Guild Apprentice (Alternative Path)", "gradAge": 20 },
+    { "id": "Self-Taught", "label": "Self-Taught & Portfolio", "uniStatus": "Independent Self-Taught Specialist", "gradAge": 19 }
+  ],
+  "fields": [
+    { "name": "Computer Science", "industryBias": ["Technology", "Entrepreneurship", "Research"], "subjects": ["Algorithms", "Mathematics", "Logic"] },
+    { "name": "Engineering", "industryBias": ["Engineering", "Technology", "Exploration"], "subjects": ["Physics", "Design Tech", "Calculus"] },
+    { "name": "Medicine", "industryBias": ["Healthcare", "Research", "Public Service"], "subjects": ["Biology", "Chemistry", "Anatomy"] },
+    { "name": "Business", "industryBias": ["Business", "Entrepreneurship", "Independent Work"], "subjects": ["Economics", "Accounting", "Communication"] },
+    { "name": "Arts", "industryBias": ["Creative Arts", "Entertainment", "Independent Work"], "subjects": ["Visual Art", "Music", "Art History"] },
+    { "name": "Literature", "industryBias": ["Creative Arts", "Education", "Entertainment"], "subjects": ["Creative Writing", "World Literature", "Debate"] },
+    { "name": "Science", "industryBias": ["Research", "Exploration", "Education"], "subjects": ["Chemistry", "Earth Science", "Astronomy"] },
+    { "name": "Architecture", "industryBias": ["Engineering", "Creative Arts", "Business"], "subjects": ["Geometry", "Drafting", "Urban History"] },
+    { "name": "Education", "industryBias": ["Education", "Public Service", "Government"], "subjects": ["Psychology", "History", "Pedagogy"] },
+    { "name": "Law", "industryBias": ["Government", "Public Service", "Business"], "subjects": ["Civics", "Debate", "Ethics"] },
+    { "name": "Agriculture", "industryBias": ["Agriculture", "Research", "Entrepreneurship"], "subjects": ["Botany", "Ecology", "Soil Science"] },
+    { "name": "Design", "industryBias": ["Creative Arts", "Technology", "Entrepreneurship"], "subjects": ["Graphic Design", "Typography", "Visual Media"] },
+    { "name": "Mathematics", "industryBias": ["Research", "Technology", "Business"], "subjects": ["Calculus", "Statistics", "Logic"] },
+    { "name": "History", "industryBias": ["Education", "Government", "Exploration"], "subjects": ["World History", "Archaeology", "Geography"] },
+    { "name": "Information Technology", "industryBias": ["Technology", "Business", "Independent Work"], "subjects": ["Networking", "Systems Design", "Web Craft"] }
+  ],
+  "primarySchools": ["Riverbend Primary School", "Starlight Academy Prep", "Maple Grove Elementary", "Harborview Public Primary", "Suncrest Community School"],
+  "secondarySchools": ["Highland Science Secondary", "Crescent Bay High School", "Oakridge Arts & Tech High", "Metro Central Secondary", "Northwind Collegiate"],
+  "universities": ["Peninsula Institute of Technology", "Aurelia National University", "Harborfront College of Arts", "Northern Star University", "Pacific Polytechnic Academy"],
+  "performances": ["Top of the Class", "Consistent Honour Roll", "Strong in Practical Labs", "Steady & Well-Rounded", "Late Bloomer Who Surprised Everyone"],
+  "extracurriculars": ["Robotics & Coding Club", "School Newspaper & Zine", "Debate & Model Assembly", "Varsity Badminton Team", "Photography & Film Society", "Community Eco-Volunteers", "Choir & Acoustic Ensemble"],
+  "schoolAchievements": [
+    "Led the student team to a regional innovation award",
+    "Published a beloved student anthology for the school library",
+    "Mentored younger students through tough exam seasons",
+    "Designed the winning banner and exhibition showcase"
+  ],
+  "qualifications": [
+    "Bilingual Communication Certificate",
+    "First-Aid & Community Safety Badge",
+    "Open-Source Portfolio Commendation",
+    "Master Craftsmanship Endorsement",
+    "Project Leadership Micro-Credential"
+  ],
+  "eduEvents": [
+    "Presented a capstone project that caught an industry mentor's attention",
+    "Spent a transformative exchange semester in a coastal partner city",
+    "Switched tracks halfway through after discovering a true calling",
+    "Earned a merit bursary that eased family expenses significantly"
+  ]
+}

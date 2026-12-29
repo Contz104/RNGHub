@@ -1,0 +1,16 @@
+{
+  "origins": [
+    { "birthplace": "George Town, Penang", "nationality": "Malaysian", "culture": "Heritage coastal town blending warm food culture, art murals, and sea breezes." },
+    { "birthplace": "Kuala Lumpur", "nationality": "Malaysian", "culture": "Fast-paced metropolitan skyline paired with lively night markets and cafés." },
+    { "birthplace": "Kuching, Sarawak", "nationality": "Malaysian", "culture": "Riverside community known for rainforest heritage, music, and neighborly warmth." },
+    { "birthplace": "Kyoto", "nationality": "Japanese", "culture": "Quiet lantern-lit alleys balancing timeless craft traditions with modern studios." },
+    { "birthplace": "Busan", "nationality": "South Korean", "culture": "Energetic harbor city shaped by ocean views, cinema, and creative startups." },
+    { "birthplace": "Singapore", "nationality": "Singaporean", "culture": "Garden-city crossroads celebrating multicultural food, architecture, and innovation." },
+    { "birthplace": "Edinburgh", "nationality": "Scottish", "culture": "Historic cobblestone hills steeped in bookshops, universities, and mist." },
+    { "birthplace": "Vancouver", "nationality": "Canadian", "culture": "Pacific coastal hub framed by evergreen mountains and indie design studios." },
+    { "birthplace": "Melbourne", "nationality": "Australian", "culture": "Vibrant coffee-lane culture rich in street art, music, and coastal parks." },
+    { "birthplace": "Lisbon", "nationality": "Portuguese", "culture": "Sunlit tiled hills overlooking Atlantic harbors and tram-lined plazas." },
+    { "birthplace": "Chiang Mai", "nationality": "Thai", "culture": "Misty northern valley prized by artisans, writers, and tranquil craft workshops." },
+    { "birthplace": "Reykjavik", "nationality": "Icelandic", "culture": "Crisp northern coastal town warmed by geothermal pools and community storytelling." }
+  ]
+}

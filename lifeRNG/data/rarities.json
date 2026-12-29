@@ -1,0 +1,11 @@
+{
+  "rarities": [
+    { "id": "common", "name": "Common", "chance": 40, "color": "#B8B8B8", "note": "A grounded, relatable journey full of everyday warmth." },
+    { "id": "uncommon", "name": "Uncommon", "chance": 25, "color": "#79B88C", "note": "Marked by a few memorable turns that set this path apart." },
+    { "id": "rare", "name": "Rare", "chance": 16, "color": "#5CA4D9", "note": "Unusual coincidences and standout talents shaped this story." },
+    { "id": "epic", "name": "Epic", "chance": 10, "color": "#9B6FD4", "note": "A sweeping biography filled with bold pivots and discoveries." },
+    { "id": "legendary", "name": "Legendary", "chance": 5, "color": "#E2C46D", "note": "A remarkable tale retold warmly in hometown chronicles." },
+    { "id": "mythic", "name": "Mythic", "chance": 3, "color": "#E06A4B", "note": "Extraordinary timing and once-in-a-generation breakthroughs." },
+    { "id": "divine", "name": "Divine", "chance": 1, "color": "#F5E4A8", "note": "A truly singular, starlit biography remembered across eras." }
+  ]
+}

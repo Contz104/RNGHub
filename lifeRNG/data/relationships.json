@@ -1,0 +1,10 @@
+{
+  "templates": [
+    { "type": "Family Relationship", "howMet": "Grew up under the same roof", "background": "Shared quiet kitchen talks and holiday traditions.", "importance": "Steady emotional anchor through every chapter.", "sharedEvent": "Rebuilt the family veranda together during a rainy holiday week." },
+    { "type": "Childhood Friendship", "howMet": "Sat beside each other in primary school", "background": "Bonded over trading comic books and after-school walks.", "importance": "Always tells the honest truth with warm humor.", "sharedEvent": "Reunited years later for an unforgettable road trip along the coast." },
+    { "type": "Mentor", "howMet": "Assigned during an early workshop or internship", "background": "Veteran craftsperson who spotted quiet determination early.", "importance": "Shaped core ethics, patience, and career courage.", "sharedEvent": "Stayed late helping rescue a crucial presentation before deadline." },
+    { "type": "Professional Connection", "howMet": "Collaborated on an ambitious cross-team project", "background": "Mutual respect forged through late-night problem solving.", "importance": "Trusted sounding board for major career pivots.", "sharedEvent": "Co-launched an acclaimed community initiative together." },
+    { "type": "Community Relationship", "howMet": "Met volunteering at the neighborhood library & park", "background": "Warm civic organizer who knows every shopkeeper's story.", "importance": "Keeps life grounded in neighborly kindness.", "sharedEvent": "Organized a charity lantern market after a heavy monsoon week." },
+    { "type": "Important Acquaintance", "howMet": "Crossed paths on an overnight train during a storm", "background": "Traveling storyteller who left behind an inspiring book recommendation.", "importance": "Sparked a memorable turning point in perspective.", "sharedEvent": "Exchanged postcards from opposite ends of the map for a decade." }
+  ]
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFE RNG — Alternative Life Story Simulator | RNGHub</title>
+  <meta name="description" content="LIFE RNG by Starless Studio (CONTZ104). Generate coherent fictional alternative-life biographies with chronological timelines, careers, relationships, AI pixel-art scenes, and collectible Life Story Cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.8" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.8" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="assets/icons/life-icon.svg" alt="Life RNG hourglass icon" width="40" height="40" class="pixel-img brand-emblem" />
+        <div>
+          <div class="brand-title">LIFE <span class="gold">RNG</span></div>
+          <div class="brand-sub">Alternative-Life Biography &amp; Timeline Simulator</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../RNGHub/index.html" class="btn-chip back-hub-link">← RNGHUB</a>
+        <span class="ver-pill">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Hero -->
+    <section class="pixel-card hero-card">
+      <p class="eyebrow">STARLESS STUDIO // LIFE CHRONICLE</p>
+      <h1 class="hero-title">LIVE ANOTHER <span class="gold">STORY</span></h1>
+      <p class="hero-desc">
+        Generate complete, coherent fictional life journeys—from family background and childhood sparks to education, careers, friendships, chronological timelines, achievements, AI pixel-art scenes, and collectible Life Story Cards.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" id="heroGenerateBtn">GENERATE LIFE STORY</button>
+    </section>
+
+    <!-- Generation Panel -->
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CHRONICLE SETTINGS</p>
+          <h2 class="section-title">GENERATION PANEL</h2>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect">Generation Mode</label>
+          <select id="modeSelect">
+            <option value="random">Full Random</option>
+            <option value="career">Career Focused</option>
+            <option value="background">Background Focused</option>
+            <option value="alternative">Alternative Path</option>
+            <option value="custom">Custom Life</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Custom Life Controls -->
+      <div class="custom-grid hidden" id="customControls">
+        <div class="field-group">
+          <label for="startAgeInput">Starting Age (0–60)</label>
+          <input type="number" id="startAgeInput" min="0" max="60" value="0" />
+        </div>
+        <div class="field-group">
+          <label for="currentAgeInput">Current Age (18–90)</label>
+          <input type="number" id="currentAgeInput" min="18" max="90" placeholder="Random (24–72)" />
+        </div>
+        <div class="field-group">
+          <label for="careerSelect">Career Category</label>
+          <select id="careerSelect"></select>
+        </div>
+        <div class="field-group">
+          <label for="eduPathSelect">Education Path</label>
+          <select id="eduPathSelect"></select>
+        </div>
+        <div class="field-group">
+          <label for="familySelect">Family Background</label>
+          <select id="familySelect"></select>
+        </div>
+        <div class="field-group">
+          <label for="outcomeSelect">Life Outcome Preference</label>
+          <select id="outcomeSelect"></select>
+        </div>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">GENERATE LIFE</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">RESET OPTIONS</button>
+      </div>
+    </section>
+
+    <section class="pixel-card empty-card" id="emptyState">
+      <p>No life story generated yet. Press <strong>GENERATE LIFE STORY</strong> to open your first chronicle.</p>
+    </section>
+
+    <!-- Result Card -->
+    <section class="pixel-card result-card hidden" id="resultSection" aria-label="Generated Life Story Profile">
+      <div class="result-header">
+        <div>
+          <div class="result-id" id="resId">LIFE-0000</div>
+          <h2 class="life-name" id="resName">Full Name</h2>
+          <div class="life-nick gold" id="resNickArch">"Nickname" ◆ Archetype</div>
+          <div class="life-meta" id="resMetaLine">Age -- · Birthplace · Occupation</div>
+        </div>
+        <div class="badge-stack">
+          <span class="outcome-badge" id="resOutcomeBadge">OUTCOME</span>
+          <span class="rarity-badge" id="resRarity">COMMON</span>
+        </div>
+      </div>
+
+      <div class="top-result-grid">
+        <!-- Artwork & AI Controls -->
+        <div class="art-col">
+          <div class="art-frame">
+            <span class="img-mode-badge" id="resImgBadge">PLACEHOLDER</span>
+            <img src="assets/placeholders/life-placeholder.svg" alt="Generated life story pixel artwork" id="resArtImg" class="art-img" />
+            <div class="art-loading hidden" id="resArtLoading" aria-live="polite">
+              <span class="loading-orb">☀</span>
+              <span>ILLUSTRATING LIFE SCENE...</span>
+            </div>
+            <span class="art-cap" id="resImgCaption">DEFAULT LIFE STORY PLACEHOLDER</span>
+          </div>
+
+          <div class="img-controls-grid">
+            <button type="button" class="btn btn-primary btn-xs" id="generateImgBtn">GENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="regenerateImgBtn">REGENERATE IMAGE</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="uploadImgBtn">UPLOAD IMAGE</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restoreDefaultImgBtn">RESTORE DEFAULT</button>
+            <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+          </div>
+          <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
+          <p class="quota-note" id="uploadQuotaText">Stored images: 0 / 10 max</p>
+        </div>
+
+        <!-- Outcome, Personality Bars & Prompt -->
+        <div class="right-col">
+          <div class="detail-box highlight-box">
+            <h3 class="box-title">LIFE OUTCOME &amp; LEGACY</h3>
+            <div class="outcome-title gold" id="resOutcomeName">--</div>
+            <p class="box-text" id="resOutcomeSummary"></p>
+            <p class="ach-line"><strong>Lifetime Achievement:</strong> <span id="resLifetimeAch">--</span></p>
+            <p class="philo-line" id="resPhilosophy"></p>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="box-title">PERSONALITY PROFILE &amp; DEFINING TRAITS</h3>
+            <div class="tag-list" id="resTraitsTags"></div>
+            <div class="stats-grid" id="resPersonalityBars"></div>
+          </div>
+
+          <div class="detail-box prompt-box">
+            <div class="prompt-head">
+              <h3 class="box-title">PIXEL ART IMAGE PROMPT</h3>
+              <span class="subject-tag" id="resSubjectTag">SUBJECT</span>
+              <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
+            </div>
+            <p class="prompt-text" id="resPromptText"></p>
+            <p class="prompt-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown per IP). Subject automatically adapts to the generated life.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chronological Life Timeline -->
+      <div class="detail-box timeline-box">
+        <div class="prompt-head">
+          <h3 class="box-title">CHRONOLOGICAL LIFE TIMELINE</h3>
+          <span class="subject-tag" id="resTimelineCount">0 MILESTONES</span>
+        </div>
+        <div class="timeline-list" id="resTimeline"></div>
+      </div>
+
+      <!-- Collapsible Dossiers (align-items: start + clear + OPEN / - HIDE badges) -->
+      <div class="dossier-grid">
+        <details class="dossier" open>
+          <summary>IDENTITY &amp; PERSONAL TRAITS</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">GENDER</span><span class="v" id="resGender">--</span></div>
+            <div class="kv"><span class="k">AGE &amp; BIRTH</span><span class="v" id="resAgeBirth">--</span></div>
+            <div class="kv"><span class="k">BIRTHPLACE</span><span class="v" id="resBirthplace">--</span></div>
+            <div class="kv"><span class="k">NATIONALITY</span><span class="v" id="resNationality">--</span></div>
+            <div class="kv kv-span"><span class="k">CULTURAL BACKGROUND</span><span class="v" id="resCulture">--</span></div>
+            <div class="kv"><span class="k">INTELLIGENCE PROFILE</span><span class="v gold" id="resIntelProfile">--</span></div>
+            <div class="kv"><span class="k">CORE VALUE</span><span class="v" id="resCoreValue">--</span></div>
+            <div class="kv kv-span"><span class="k">NATURAL TALENT</span><span class="v" id="resTalent">--</span></div>
+            <div class="kv kv-span"><span class="k">GREATEST STRENGTH</span><span class="v" id="resStrength">--</span></div>
+            <div class="kv kv-span"><span class="k">PERSONAL WEAKNESS</span><span class="v" id="resWeakness">--</span></div>
+            <div class="kv"><span class="k">HIDDEN TALENT</span><span class="v" id="resHiddenTalent">--</span></div>
+            <div class="kv"><span class="k">QUIRK / HABIT</span><span class="v" id="resNegHabit">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier" open>
+          <summary>FAMILY &amp; CHILDHOOD</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">FAMILY BACKGROUND</span><span class="v gold" id="resFamBg">--</span></div>
+            <div class="kv"><span class="k">SIBLINGS</span><span class="v" id="resFamSiblings">--</span></div>
+            <div class="kv kv-span"><span class="k">HOUSEHOLD</span><span class="v" id="resFamStruct">--</span></div>
+            <div class="kv kv-span"><span class="k">PARENTS' WORK</span><span class="v" id="resFamParents">--</span></div>
+            <div class="kv"><span class="k">FINANCIAL ROOTS</span><span class="v" id="resFamFin">--</span></div>
+            <div class="kv"><span class="k">KEY FAMILY MEMBER</span><span class="v" id="resFamMember">--</span></div>
+            <div class="kv kv-span"><span class="k">FAMILY REPUTATION</span><span class="v" id="resFamRep">--</span></div>
+            <div class="kv kv-span"><span class="k">CHILDHOOD SETTING</span><span class="v" id="resChildEnv">--</span></div>
+            <div class="kv"><span class="k">YOUNG PERSONALITY</span><span class="v" id="resChildPers">--</span></div>
+            <div class="kv"><span class="k">FAVOURITE ACTIVITY</span><span class="v" id="resChildAct">--</span></div>
+            <div class="kv"><span class="k">EARLY TALENT</span><span class="v" id="resChildTalent">--</span></div>
+            <div class="kv"><span class="k">CHILDHOOD DREAM</span><span class="v gold" id="resChildDream">--</span></div>
+            <div class="kv kv-span"><span class="k">MEMORABLE MOMENT</span><span class="v" id="resChildEvent">--</span></div>
+            <div class="kv kv-span"><span class="k">EARLY CHALLENGE</span><span class="v" id="resChildChal">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>EDUCATION</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">PRIMARY</span><span class="v" id="resEduPrim">--</span></div>
+            <div class="kv"><span class="k">SECONDARY</span><span class="v" id="resEduSec">--</span></div>
+            <div class="kv"><span class="k">PERFORMANCE</span><span class="v" id="resEduPerf">--</span></div>
+            <div class="kv"><span class="k">FAVOURITE SUBJECTS</span><span class="v" id="resEduSubj">--</span></div>
+            <div class="kv kv-span"><span class="k">EXTRACURRICULAR</span><span class="v" id="resEduExtra">--</span></div>
+            <div class="kv"><span class="k">PATH</span><span class="v gold" id="resEduPath">--</span></div>
+            <div class="kv"><span class="k">FIELD OF STUDY</span><span class="v" id="resEduField">--</span></div>
+            <div class="kv kv-span"><span class="k">INSTITUTION / TRACK</span><span class="v" id="resEduInst">--</span></div>
+            <div class="kv"><span class="k">STATUS</span><span class="v" id="resEduGrad">--</span></div>
+            <div class="kv"><span class="k">QUALIFICATION</span><span class="v" id="resEduQual">--</span></div>
+            <div class="kv kv-span"><span class="k">KEY EDU EVENT</span><span class="v" id="resEduEvent">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>CAREER JOURNEY</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">FIRST JOB</span><span class="v" id="resCarFirst">--</span></div>
+            <div class="kv"><span class="k">CURRENT ROLE</span><span class="v gold" id="resCarCurr">--</span></div>
+            <div class="kv"><span class="k">INDUSTRY</span><span class="v" id="resCarInd">--</span></div>
+            <div class="kv"><span class="k">EMPLOYER TYPE</span><span class="v" id="resCarEmp">--</span></div>
+            <div class="kv"><span class="k">PROGRESSION</span><span class="v" id="resCarProg">--</span></div>
+            <div class="kv"><span class="k">RETIREMENT</span><span class="v" id="resCarRetire">--</span></div>
+            <div class="kv kv-span"><span class="k">SKILLS</span><span class="v" id="resCarSkills">--</span></div>
+            <div class="kv kv-span"><span class="k">CAREER ACHIEVEMENT</span><span class="v" id="resCarAch">--</span></div>
+            <div class="kv kv-span"><span class="k">CHALLENGE</span><span class="v" id="resCarChal">--</span></div>
+            <div class="kv kv-span"><span class="k">MAJOR PIVOT</span><span class="v" id="resCarChange">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>FINANCIAL &amp; ACHIEVEMENTS</summary>
+          <div class="dossier-body kv-grid">
+            <div class="kv"><span class="k">STARTING ROOTS</span><span class="v" id="resFinStart">--</span></div>
+            <div class="kv"><span class="k">INCOME CATEGORY</span><span class="v" id="resFinCat">--</span></div>
+            <div class="kv kv-span"><span class="k">FIRST INCOME</span><span class="v" id="resFinFirst">--</span></div>
+            <div class="kv kv-span"><span class="k">CURRENT STATUS (FICTIONAL)</span><span class="v gold" id="resFinStatus">--</span></div>
+            <div class="kv kv-span"><span class="k">MILESTONE</span><span class="v" id="resFinMile">--</span></div>
+            <div class="kv kv-span"><span class="k">MAJOR PURCHASE</span><span class="v" id="resFinBuy">--</span></div>
+            <div class="kv kv-span"><span class="k">FINANCIAL CHALLENGE</span><span class="v" id="resFinChal">--</span></div>
+            <div class="kv kv-span"><span class="k">ACADEMIC ACHIEVEMENT</span><span class="v" id="resAchAcad">--</span></div>
+            <div class="kv kv-span"><span class="k">CAREER ACHIEVEMENT</span><span class="v" id="resAchCar">--</span></div>
+            <div class="kv kv-span"><span class="k">PERSONAL ACHIEVEMENT</span><span class="v" id="resAchPers">--</span></div>
+            <div class="kv kv-span"><span class="k">COMMUNITY CONTRIBUTION</span><span class="v" id="resAchComm">--</span></div>
+            <div class="kv kv-span"><span class="k">SPECIAL RECOGNITION</span><span class="v gold" id="resAchRec">--</span></div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>SOCIAL RELATIONSHIPS</summary>
+          <div class="dossier-body rel-list" id="resRelationships"></div>
+        </details>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="generateAgainBtn">GENERATE AGAIN</button>
+        <button type="button" class="btn btn-secondary" id="saveLifeBtn">SAVE LIFE STORY</button>
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">DOWNLOAD CARD (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="printPdfBtn">SAVE / PRINT PDF</button>
+        <button type="button" class="btn btn-secondary" id="copyProfileBtn">COPY PROFILE</button>
+        <a href="../RNGHub/index.html" class="btn btn-ghost">BACK TO RNGHUB</a>
+      </div>
+    </section>
+
+    <!-- Saved & History -->
+    <section class="pixel-card">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">LIFE ARCHIVE</p>
+          <h2 class="section-title">SAVED STORIES &amp; HISTORY</h2>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn is-active" id="tabSavedBtn">SAVED (<span id="savedCount">0</span>)</button>
+          <button type="button" class="tab-btn" id="tabHistoryBtn">HISTORY (<span id="historyCount">0</span>)</button>
+          <button type="button" class="btn-chip hidden" id="clearHistoryBtn">CLEAR HISTORY</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>LIFE RNG v1.0.0</span>
+      <span class="sep">◆</span>
+      <span>PART OF RNGHUB</span>
+      <span class="sep">◆</span>
+      <span>CONTZ104 · STARLESS STUDIO</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.8"></script>
+  <script src="js/storage.js?v=1.0.8"></script>
+  <script src="js/timeline.js?v=1.0.8"></script>
+  <script src="js/generator.js?v=1.0.8"></script>
+  <script src="js/image-generator.js?v=1.0.8"></script>
+  <script src="js/export.js?v=1.0.8"></script>
+  <script src="js/app.js?v=1.0.8"></script>
+</body>
+</html>

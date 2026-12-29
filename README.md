@@ -4,7 +4,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** 1.0.0 (Phase 7 — 6 Generators Available)
+- **Version:** 1.0.0 (Phase 8 — 7 Generators Available)
 - **Hosting:** GitHub Pages ([https://contz104.github.io/RNGHub/](https://contz104.github.io/RNGHub/))
 - **Target Cost:** RM0 (Free-First)
 
@@ -20,7 +20,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 | 4 | **CYBER RNG** | Cyberpunk | **Available** | [Open CYBER RNG](https://contz104.github.io/RNGHub/cyberRNG/) (`cyberRNG/index.html`) | [cyberRNG/README.md](cyberRNG/README.md) |
 | 5 | **CREATURE RNG** | Fantasy Creature | **Available** | [Open CREATURE RNG](https://contz104.github.io/RNGHub/creatureRNG/) (`creatureRNG/index.html`) | [creatureRNG/README.md](creatureRNG/README.md) |
 | 6 | **ADVENTURER RNG** | Character Generator | **Available** | [Open ADVENTURER RNG](https://contz104.github.io/RNGHub/adventurerRNG/) (`adventurerRNG/index.html`) | [adventurerRNG/README.md](adventurerRNG/README.md) |
-| 7 | **LIFE RNG** | Life Scenario | Coming Soon | Planned (`lifeRNG/`) | — |
+| 7 | **LIFE RNG** | Life Scenario | **Available** | [Open LIFE RNG](https://contz104.github.io/RNGHub/lifeRNG/) (`lifeRNG/index.html`) | [lifeRNG/README.md](lifeRNG/README.md) |
 | 8 | **RELIC RNG** | Artifact Generator | Coming Soon | Planned (`relicRNG/`) | — |
 | 9 | **GUILD RNG** | Organization Generator | Coming Soon | Planned (`guildRNG/`) | — |
 
@@ -31,6 +31,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 - **CYBER RNG** ([README](cyberRNG/README.md)): Cyberpunk identity database terminal with 10 faction types, 10 specializations, cybernetic tech, narrative abilities, 7 stats, weighted rarities, AI pixel-art portraits, and PNG/PDF card export.
 - **CREATURE RNG** ([README](creatureRNG/README.md)): Fantasy bestiary generator with 16 creature families, 15 elements (dual-element support), 7 rarity tiers + Rarity Hunt mode, 8 stats, relationships, lore, AI pixel-art creature sprites, and collectible PNG/PDF card export.
 - **ADVENTURER RNG** ([README](adventurerRNG/README.md)): Fantasy adventurer generator with 16 races, 20 classes, compatible equipment, 3–5 abilities, 9 stats, independent F–SSS ranks, adventure history, guilds, AI pixel-art portraits, and collectible PNG/PDF card export.
+- **LIFE RNG** ([README](lifeRNG/README.md)): Alternative-life story generator with 10 family backgrounds, 15 study fields + self-taught/apprenticeship paths, 15 career industries, chronological 8–15 event timelines, social relationships, 8 personality stats, 12 life outcomes, 5 generation modes (including Custom Life), AI pixel-art life scenes, and collectible PNG/PDF chronicle card export.
 
 ---
 
@@ -72,11 +73,15 @@ projectRNG/
 │   ├── index.html
 │   ├── README.md
 │   └── css/, js/, data/, assets/
-└── creatureRNG/                # Standalone CREATURE RNG v1.0.0
-    ├── index.html
-    ├── README.md
-    └── css/, js/, data/, assets/
-└── adventurerRNG/              # Standalone ADVENTURER RNG v1.0.0
+├── creatureRNG/                # Standalone CREATURE RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+├── adventurerRNG/              # Standalone ADVENTURER RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+└── lifeRNG/                    # Standalone LIFE RNG v1.0.0
     ├── index.html
     ├── README.md
     └── css/, js/, data/, assets/
@@ -107,3 +112,4 @@ python -m http.server 8000
 - **CYBER RNG:** `http://localhost:8000/cyberRNG/`
 - **CREATURE RNG:** `http://localhost:8000/creatureRNG/`
 - **ADVENTURER RNG:** `http://localhost:8000/adventurerRNG/`
+- **LIFE RNG:** `http://localhost:8000/lifeRNG/`

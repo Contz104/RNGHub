@@ -1,0 +1,32 @@
+{
+  "archetypes": [
+    "The Quiet Architect", "The Restless Explorer", "The Warm Community Builder",
+    "The Curious Polymath", "The Self-Made Craftsperson", "The Calm Visionary",
+    "The Storyteller", "The Steadfast Mentor"
+  ],
+  "intelligenceProfiles": [
+    "Analytical & Methodical", "Creative & Associative", "Emotionally Perceptive",
+    "Practical & Hands-On", "Linguistic & Expressive", "Spatial & Visual"
+  ],
+  "naturalTalents": [
+    "Turning complex ideas into simple explanations",
+    "Building trust quickly in quiet rooms",
+    "Spotting tiny details others walk right past",
+    "Staying remarkably calm during sudden surprises",
+    "Blending art and practical engineering naturally",
+    "Remembering stories, names, and dates effortlessly"
+  ],
+  "positiveTraits": ["Patient", "Resourceful", "Empathetic", "Curious", "Dependable", "Creative", "Honest", "Resilient", "Observant", "Generous"],
+  "negativeHabits": ["Overthinks small decisions at midnight", "Forgets to take breaks when absorbed in projects", "Collects too many half-read books", "Hesitates before asking others for help", "Tends to over-schedule weekends"],
+  "hiddenTalents": ["Makes unforgettable homemade soup from pantry leftovers", "Sketches accurate portraits in three minutes", "Plays classic video game melodies by ear on piano", "Fixes vintage mechanical watches cleanly", "Writes surprisingly sharp short poems"],
+  "strengths": ["Calm consistency under deadline pressure", "Genuine kindness that builds lasting alliances", "Relentless curiosity that keeps skills fresh", "Willingness to learn from mistakes without ego"],
+  "weaknesses": ["Perfectionism that delays hitting publish", "Difficulty saying no to friends in need", "Restlessness when routines grow too predictable", "Occasional self-doubt after big leaps"],
+  "coreValues": ["Curiosity & Integrity", "Kindness & Craftsmanship", "Freedom & Lifelong Learning", "Community & Quiet Gratitude", "Honesty & Creative Courage"],
+  "philosophies": [
+    "Small steady steps beat sudden bursts of haste.",
+    "Leave every place a little warmer than you found it.",
+    "Stay curious enough to remain a beginner forever.",
+    "Real wealth is measured in time, craft, and good company.",
+    "Every detour adds a chapter worth telling later."
+  ]
+}

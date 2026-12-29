@@ -1,0 +1,32 @@
+{
+  "industries": [
+    { "name": "Technology", "firstJobs": ["Junior QA Tester", "Helpdesk Technician", "Frontend Intern"], "roles": ["Software Architect", "Indie Game Developer", "UX Systems Lead"], "skills": ["Systems Thinking", "Clean Code", "Rapid Prototyping"] },
+    { "name": "Business", "firstJobs": ["Retail Coordinator", "Operations Assistant", "Junior Analyst"], "roles": ["Strategy Director", "Regional Operations Lead", "Product Manager"], "skills": ["Negotiation", "Financial Planning", "Team Alignment"] },
+    { "name": "Healthcare", "firstJobs": ["Clinic Assistant", "Pharmacy Aide", "Community Health Trainee"], "roles": ["Family Physician", "Clinical Researcher", "Rehabilitation Specialist"], "skills": ["Calm Triage", "Patient Empathy", "Diagnostic Rigor"] },
+    { "name": "Education", "firstJobs": ["Peer Tutor", "Library Assistant", "Teaching Fellow"], "roles": ["Curriculum Designer", "Beloved Senior Lecturer", "School Principal"], "skills": ["Clear Explaining", "Mentorship", "Workshop Facilitation"] },
+    { "name": "Engineering", "firstJobs": ["CAD Drafter", "Workshop Apprentice", "Field Technician"], "roles": ["Renewable Grid Engineer", "Structural Lead", "Robotics Designer"], "skills": ["Precision Modeling", "Safety Audits", "Hardware Diagnostics"] },
+    { "name": "Entertainment", "firstJobs": ["Stagehand", "Junior Sound Editor", "Indie Streamer"], "roles": ["Narrative Director", "Music Composer", "Festival Producer"], "skills": ["Audience Pacing", "Audio Design", "Live Production"] },
+    { "name": "Creative Arts", "firstJobs": ["Print Shop Assistant", "Freelance Illustrator", "Gallery Intern"], "roles": ["Art Director", "Published Novelist", "Pixel-Art Studio Lead"], "skills": ["Visual Storytelling", "Color Composition", "Creative Direction"] },
+    { "name": "Government", "firstJobs": ["Archive Clerk", "Civic Records Intern", "Policy Aide"], "roles": ["Urban Mobility Planner", "Heritage Commissioner", "Public Policy Advisor"], "skills": ["Civic Mediation", "Policy Writing", "Public Consultation"] },
+    { "name": "Research", "firstJobs": ["Lab Assistant", "Field Survey Aide", "Data Archivist"], "roles": ["Marine Ecologist", "Climate Data Scientist", "Historical Archivist"], "skills": ["Experimental Design", "Statistical Analysis", "Grant Writing"] },
+    { "name": "Agriculture", "firstJobs": ["Orchard Hand", "Greenhouse Assistant", "Co-op Delivery Driver"], "roles": ["Sustainable Farm Director", "Urban Hydroponics Founder", "Botanical Specialist"], "skills": ["Soil Stewardship", "Crop Planning", "Cooperative Trade"] },
+    { "name": "Entrepreneurship", "firstJobs": ["Weekend Stall Seller", "Freelance Designer", "Coffee Barista"], "roles": ["Boutique Café Founder", "Indie Software Studio Owner", "Craft Brand Co-Founder"], "skills": ["Customer Instinct", "Bootstrapping", "Brand Building"] },
+    { "name": "Public Service", "firstJobs": ["Youth Center Volunteer", "Disaster Relief Aide", "Community Organizer"], "roles": ["Non-Profit Director", "Emergency Coordinator", "Civic Literacy Lead"], "skills": ["Crisis Coordination", "Fundraising", "Grassroots Outreach"] },
+    { "name": "Exploration", "firstJobs": ["Trail Guide", "Deckhand Trainee", "Cartography Aide"], "roles": ["Expedition Cartographer", "Wildlife Documentary Scout", "Deep-Cave Surveyor"], "skills": ["Navigation", "Wilderness Survival", "Field Photography"] },
+    { "name": "Military Fiction", "firstJobs": ["Sky-Fleet Cadet (Fictional)", "Starbase Logistics Ensign", "Frontier Watch Recruit"], "roles": ["Peacekeeper Fleet Commander", "Orbital Search-and-Rescue Lead", "Tactical Cartographer"], "skills": ["Strategic Calm", "Convoy Logistics", "Team Discipline"] },
+    { "name": "Independent Work", "firstJobs": ["Part-Time Bookbinder", "Neighborhood Handyman", "Digital Nomad Writer"], "roles": ["Independent Craftsman", "Solo App Creator", "Travel Essayist"], "skills": ["Self-Discipline", "Multi-Disciplinary Craft", "Client Trust"] }
+  ],
+  "employerTypes": ["Small Indie Studio", "Established Cooperative", "Public Institution", "Self-Employed Venture", "International Research Team", "Family-Run Enterprise"],
+  "challenges": [
+    "Weathered a sudden industry downturn by pivoting skills quickly",
+    "Balanced long project deadlines while protecting personal wellbeing",
+    "Overcame imposter syndrome after stepping into a leadership seat",
+    "Rebuilt a stalled flagship project from scratch with a tiny team"
+  ],
+  "careerChanges": [
+    "Pivoted mid-career from desk work into hands-on mentoring",
+    "Turned a midnight weekend hobby into a thriving primary vocation",
+    "Took a one-year sabbatical abroad that reshaped their entire direction",
+    "Stayed devoted to one craft and refined it to rare mastery"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "outcomes": [
+    { "name": "Successful Life", "summary": "Balanced meaningful work, loyal friendships, and quiet pride across every chapter.", "industries": ["Business", "Technology", "Engineering", "Healthcare"], "imageSubject": "portrait" },
+    { "name": "Ordinary Life", "summary": "Found deep beauty in daily routines, warm coffee, honest work, and unhurried evenings.", "industries": ["Education", "Public Service", "Agriculture", "Independent Work"], "imageSubject": "childhood" },
+    { "name": "Adventurous Life", "summary": "Collected stamped journals, mountain trails, and stories from every corner of the map.", "industries": ["Exploration", "Military Fiction", "Entertainment"], "imageSubject": "milestone" },
+    { "name": "Academic Legacy", "summary": "Left behind influential papers, notebooks, and generations of inspired students.", "industries": ["Research", "Education"], "imageSubject": "career" },
+    { "name": "Entrepreneurial Legacy", "summary": "Turned a scrappy notebook sketch into a thriving venture supporting dozens of families.", "industries": ["Entrepreneurship", "Business", "Technology"], "imageSubject": "career" },
+    { "name": "Artistic Legacy", "summary": "Created soulful works of art, music, or storytelling that lingered in people's hearts.", "industries": ["Creative Arts", "Entertainment", "Independent Work"], "imageSubject": "achievement" },
+    { "name": "Community Hero", "summary": "Remembered most for showing up when neighbors needed warmth, organization, and care.", "industries": ["Public Service", "Healthcare", "Government", "Education"], "imageSubject": "achievement" },
+    { "name": "Quiet and Peaceful Life", "summary": "Chose serenity over noise—gardens, good books, long walks, and peaceful mornings.", "industries": ["Agriculture", "Independent Work", "Creative Arts"], "imageSubject": "scene" },
+    { "name": "Unexpected Legacy", "summary": "A small side project or spontaneous kindness unexpectedly blossomed into lasting fame.", "industries": ["Technology", "Creative Arts", "Research"], "imageSubject": "milestone" },
+    { "name": "Unfinished Ambition", "summary": "Always chasing one more horizon—their notebooks remain open for the next generation to finish.", "industries": ["Exploration", "Research", "Entrepreneurship"], "imageSubject": "scene" },
+    { "name": "Remarkable Discovery", "summary": "Uncovered a breakthrough idea or hidden truth that quietly changed their field forever.", "industries": ["Research", "Engineering", "Exploration", "Healthcare"], "imageSubject": "achievement" },
+    { "name": "Legendary Career", "summary": "Mastered their craft so thoroughly that peers still cite their work decades later.", "industries": ["Technology", "Healthcare", "Engineering", "Military Fiction", "Government"], "imageSubject": "portrait" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "firstNames": [
+    "Daniel", "Alya", "Hana", "Adam", "Nadia", "Kenji", "Clara", "Faris",
+    "Maya", "Liam", "Amira", "Lucas", "Sora", "Elena", "Imran", "Zara",
+    "Owen", "Mei", "Iskandar", "Chloe", "Rina", "Noah", "Sofea", "Mateo",
+    "Priya", "Ethan", "Yuna", "Hakim", "Tessa", "Julian", "Nurin", "Adrian"
+  ],
+  "lastNames": [
+    "Rahman", "Tan", "Sato", "Mercer", "Lim", "Vance", "Aziz", "Chen",
+    "Hayes", "Takahashi", "Ismail", "Park", "Keller", "Wong", "Rosli", "Bennett",
+    "Nair", "Santos", "Hidayat", "Kim", "Moreau", "Salleh", "Lin", "Novak",
+    "Zainal", "Sterling", "Cruz", "Kato", "Yusof", "Rivers"
+  ],
+  "nicknames": [
+    "Ace", "Sunny", "Pip", "Mack", "Kai", "Lulu", "Jules", "Ren",
+    "Bree", "Sam", "Dot", "Neo", "Mimi", "Ash", "Zee", "Kit"
+  ],
+  "genders": ["Male", "Female", "Non-Binary", "Androgynous"],
+  "contactNames": [
+    "Dr. Haris Mansor", "Prof. Mei-Ling Goh", "Coach Amirul", "Elena Cruz",
+    "Uncle Razak", "Sora Watanabe", "Rina Pillai", "Marcus Vance",
+    "Cikgu Nadia", "Kenji Kobayashi", "Hana Rosli", "David Lim",
+    "Aina Aziz", "Mateo Reyes", "Chef Farhan", "Clara Bennett"
+  ]
+}

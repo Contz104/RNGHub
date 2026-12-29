@@ -1,0 +1,104 @@
+{
+  "backgrounds": [
+    {
+      "name": "Working Class",
+      "structure": "Close-knit two-parent household",
+      "parentsOcc": "Transit mechanic & bakery shift supervisor",
+      "financial": "Modest but steady",
+      "reputation": "Respected across the neighborhood for hard work and generosity.",
+      "importantMember": "Older sister who stayed up late helping with homework",
+      "startFinance": "Humble Beginnings",
+      "earlyChallenge": "Learning to stretch tight budgets and share resources thoughtfully."
+    },
+    {
+      "name": "Middle Class",
+      "structure": "Supportive suburban family",
+      "parentsOcc": "Secondary school teacher & municipal accountant",
+      "financial": "Comfortable & stable",
+      "reputation": "Known as friendly, dependable community regulars.",
+      "importantMember": "Grandfather who repaired old radios on Sunday afternoons",
+      "startFinance": "Stable Household",
+      "earlyChallenge": "Balancing high parental expectations with personal curiosity."
+    },
+    {
+      "name": "Wealthy Family",
+      "structure": "Extended multi-generational household",
+      "parentsOcc": "Logistics director & architectural consultant",
+      "financial": "Affluent",
+      "reputation": "Well-known local patrons supporting libraries and youth sports.",
+      "importantMember": "Aunt who encouraged chasing authentic passion over status",
+      "startFinance": "Financially Privileged",
+      "earlyChallenge": "Proving personal merit beyond the family's well-known surname."
+    },
+    {
+      "name": "Royal Family",
+      "structure": "Ceremonial heritage house (fictional minor branch)",
+      "parentsOcc": "Cultural envoy & heritage foundation patron",
+      "financial": "Endowed estate",
+      "reputation": "Admired for civic diplomacy and preserving historical archives.",
+      "importantMember": "Quiet palace archivist who taught curiosity about everyday life",
+      "startFinance": "Heritage Endowment",
+      "earlyChallenge": "Living under polite public scrutiny while craving an ordinary life."
+    },
+    {
+      "name": "Academic Family",
+      "structure": "Book-lined scholarly household",
+      "parentsOcc": "University botanist & history lecturer",
+      "financial": "Comfortable & scholarly",
+      "reputation": "Frequently consulted by local schools and museums.",
+      "importantMember": "Mother who turned every road trip into a trivia adventure",
+      "startFinance": "Stable Household",
+      "earlyChallenge": "Breaking free from perfectionism and fear of making mistakes."
+    },
+    {
+      "name": "Merchant Family",
+      "structure": "Lively family-run shopfront home",
+      "parentsOcc": "Spice & specialty goods importers",
+      "financial": "Fluctuating but resourceful",
+      "reputation": "Trusted across market stalls for honest weights and warm banter.",
+      "importantMember": "Father who taught mental arithmetic behind the counter",
+      "startFinance": "Small Business Household",
+      "earlyChallenge": "Helping keep the family shop afloat during slow economic seasons."
+    },
+    {
+      "name": "Farming Family",
+      "structure": "Sprawling rural homestead",
+      "parentsOcc": "Orchard growers & cooperative coordinators",
+      "financial": "Seasonal & self-reliant",
+      "reputation": "Loved for sharing fresh seasonal harvests with neighbors.",
+      "importantMember": "Grandmother who knew every rain cloud and herb by sight",
+      "startFinance": "Modest Rural Roots",
+      "earlyChallenge": "Waking before dawn and enduring unpredictable harvest weather."
+    },
+    {
+      "name": "Military Family",
+      "structure": "Disciplined frequently-relocating household",
+      "parentsOcc": "Logistics officer & field nurse",
+      "financial": "Steady service stipend",
+      "reputation": "Regarded as composed, punctual, and community-minded.",
+      "importantMember": "Father who taught calm planning during sudden changes",
+      "startFinance": "Steady Service Income",
+      "earlyChallenge": "Starting over at three different schools before turning fourteen."
+    },
+    {
+      "name": "Artist Family",
+      "structure": "Bohemian studio apartment",
+      "parentsOcc": "Ceramicist & independent illustrator",
+      "financial": "Unpredictable creative income",
+      "reputation": "Celebrated at weekend craft fairs and neighborhood galleries.",
+      "importantMember": "Older cousin who gifted their first sketchbook and camera",
+      "startFinance": "Creative Shoestring",
+      "earlyChallenge": "Navigating lean months between exhibitions with creative grit."
+    },
+    {
+      "name": "Unknown Background",
+      "structure": "Warm foster community home",
+      "parentsOcc": "Community caretakers & youth mentors",
+      "financial": "Modest civic support",
+      "reputation": "Quietly resilient newcomer building their own story from scratch.",
+      "importantMember": "Foster mentor who believed fiercely in their hidden potential",
+      "startFinance": "Self-Made Starting Point",
+      "earlyChallenge": "Finding a sense of roots and identity without a family chronicle."
+    }
+  ]
+}

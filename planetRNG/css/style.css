@@ -1210,3 +1210,87 @@ canvas {
   flex-direction: column;
   gap: 10px;
 }
+
+/* ==========================================================================
+   RNGHub Standard Correction — Settings & JSON Backup Drawer (v2.0.0)
+   ========================================================================== */
+.hub-tools-drawer {
+  background: var(--bg-panel, #120d1d);
+  border: 2px solid var(--border-pixel, var(--border-subtle, #38275c));
+  margin-top: 16px;
+}
+.hub-tools-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: var(--bg-elevated, #1d1530);
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 0.63rem;
+  color: var(--gold-bright, #f5d76e);
+  user-select: none;
+}
+.hub-tools-summary::-webkit-details-marker { display: none; }
+.hub-tools-chip::after {
+  content: "+ OPEN";
+  display: inline-block;
+  font-family: var(--font-retro, monospace);
+  font-size: 0.92rem;
+  color: #f5d76e;
+  border: 1px solid #d4af37;
+  background: rgba(212, 175, 55, 0.14);
+  padding: 1px 8px;
+}
+.hub-tools-drawer[open] > .hub-tools-summary .hub-tools-chip::after {
+  content: "− HIDE";
+  color: #c084fc;
+  border-color: #c084fc;
+  background: rgba(192, 132, 252, 0.14);
+}
+.hub-tools-body {
+  padding: 16px;
+  border-top: 1px dashed var(--border-pixel, var(--border-subtle, #38275c));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hub-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.hub-setting-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--bg-card, #181227);
+  border: 1px solid var(--border-pixel, var(--border-subtle, #38275c));
+  cursor: pointer;
+}
+.hub-setting-tile input { margin-top: 4px; accent-color: #d4af37; }
+.hub-setting-tile strong { display: block; color: var(--gold-bright, #f5d76e); font-size: 0.85rem; }
+.hub-setting-tile small { display: block; color: var(--text-muted, #b8afcf); font-size: 0.77rem; }
+.hub-tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hub-tools-status {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted, #b8afcf);
+}
+body.no-anim *, body.no-anim *::before, body.no-anim *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 820px) {
+  .hub-settings-grid { grid-template-columns: 1fr; }
+}

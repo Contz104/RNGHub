@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
   <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
 </head>
 <body>
@@ -501,6 +501,38 @@
         </div>
       </div>
     </section>
+  
+    <!-- Standard RNGHub Settings & Isolated JSON Backup/Import (v2.0.0) -->
+    <details id="settingsSection" class="hub-tools-drawer no-print" data-drawer-for="settingsSection">
+      <summary class="hub-tools-summary">
+        <span>SETTINGS &amp; DATA BACKUP (JSON EXPORT / IMPORT)</span>
+        <span class="hub-tools-chip" aria-hidden="true"></span>
+      </summary>
+      <div class="hub-tools-body">
+        <div class="hub-settings-grid">
+          <label class="hub-setting-tile">
+            <input type="checkbox" id="hubSoundToggle" checked />
+            <span><strong>Sound Effects</strong><small>Subtle chime on generate &amp; save</small></span>
+          </label>
+          <label class="hub-setting-tile">
+            <input type="checkbox" id="hubAnimToggle" checked />
+            <span><strong>UI Animations</strong><small>Smooth hover &amp; reveal transitions</small></span>
+          </label>
+          <label class="hub-setting-tile">
+            <input type="checkbox" id="hubReduceMotionToggle" />
+            <span><strong>Reduce Motion</strong><small>Disable motion for comfort</small></span>
+          </label>
+        </div>
+        <div class="hub-tools-actions">
+          <button type="button" id="hubExportJsonBtn" class="btn btn-xs btn-secondary">EXPORT JSON BACKUP</button>
+          <button type="button" id="hubImportJsonBtn" class="btn btn-xs btn-secondary">IMPORT JSON BACKUP</button>
+          <button type="button" id="hubRestoreSettingsBtn" class="btn btn-xs btn-ghost">RESTORE DEFAULTS</button>
+          <button type="button" id="hubClearDataBtn" class="btn btn-xs btn-danger">CLEAR LOCAL DATA</button>
+          <input type="file" id="hubImportJsonInput" accept="application/json,.json" class="sr-only" />
+        </div>
+        <p id="hubToolsStatus" class="hub-tools-status" role="status" aria-live="polite">Isolated storage prefix: <code>dungeonRNG_*</code> (DUNGEON RNG).</p>
+      </div>
+    </details>
   </main>
 
   <footer class="page-footer no-print">
@@ -523,5 +555,6 @@
   <script src="js/export.js?v=1.0.0"></script>
   <script src="js/archive.js?v=1.0.0"></script>
   <script src="js/app.js?v=1.1.0"></script>
+  <script src="js/hubTools.js?v=2.0.0"></script>
 </body>
 </html>

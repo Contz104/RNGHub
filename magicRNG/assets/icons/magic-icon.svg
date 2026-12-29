@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <title>MAGIC RNG Icon</title>
+  <rect width="64" height="64" fill="#09070F" />
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#3E2A63" stroke-width="2" />
+  <!-- Golden crescent halo -->
+  <circle cx="32" cy="30" r="20" fill="#D4AF37" />
+  <circle cx="37" cy="27" r="17" fill="#09070F" />
+  <!-- Floating pixel crystal orb -->
+  <rect x="26" y="18" width="12" height="4" fill="#E9D5FF" />
+  <rect x="22" y="22" width="20" height="16" fill="#7C3AED" />
+  <rect x="26" y="24" width="8" height="8" fill="#C084FC" />
+  <rect x="28" y="26" width="4" height="4" fill="#FFF7D6" />
+  <rect x="26" y="38" width="12" height="4" fill="#581C87" />
+  <!-- Open grimoire base -->
+  <rect x="14" y="46" width="16" height="8" fill="#3B0764" />
+  <rect x="34" y="46" width="16" height="8" fill="#4C1D95" />
+  <rect x="16" y="48" width="12" height="4" fill="#F5D76E" />
+  <rect x="36" y="48" width="12" height="4" fill="#D4AF37" />
+  <!-- Arcane motes -->
+  <rect x="12" y="12" width="3" height="3" fill="#F5D76E" />
+  <rect x="49" y="14" width="3" height="3" fill="#C084FC" />
+  <rect x="50" y="36" width="3" height="3" fill="#38BDF8" />
+</svg>

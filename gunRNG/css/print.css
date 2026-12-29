@@ -1,0 +1,96 @@
+/* ==========================================================================
+   GUN RNG — Equipment Card & Profile Print-to-PDF Stylesheet
+   Prints clean readable fictional RPG Equipment Dossier & Collectible Card
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  #dashboardSection,
+  #energySection,
+  #abilitySection,
+  #evolutionSection,
+  #customSection,
+  #setsSection,
+  #comparisonSection,
+  #loadoutSection,
+  #aiSection,
+  #armorySection,
+  #statusMessage {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .panel {
+    background: #ffffff !important;
+    border: 1.5px solid #2e1a47 !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  .eq-name-heading,
+  .pcard-title {
+    color: #111111 !important;
+  }
+
+  .eq-subtitle,
+  .panel-title,
+  .kv-label,
+  .pcard-id,
+  .pcard-sub,
+  .pcard-footer {
+    color: #3e2a63 !important;
+  }
+
+  .kv-val,
+  .pcard-facts,
+  .pcard-lore,
+  .stat-meta {
+    color: #222222 !important;
+  }
+
+  .stat-row,
+  .dossier-card,
+  .collectible-card,
+  .pcard-stat,
+  .pcard-facts,
+  .pcard-meta-mini {
+    background: #f6f4fa !important;
+    border-color: #c5bdd8 !important;
+    page-break-inside: avoid;
+  }
+
+  .dossier-summary {
+    background: #ebe6f5 !important;
+    color: #2e1a47 !important;
+  }
+
+  .toggle-chip {
+    display: none !important;
+  }
+}

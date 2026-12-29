@@ -1,0 +1,41 @@
+/* ==========================================================================
+   ASSASSIN'S CREED RNG — Clean Database Print-to-PDF Stylesheet
+   Prints Complete Assassin Profile & Hidden Blade Collection Report
+   ========================================================================== */
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  html, body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+  }
+
+  .no-print, .site-header, .site-footer, #dashboardSection, #aiSection,
+  #archiveSection, #settingsSection, #statusMessage, .drawer-chip {
+    display: none !important;
+  }
+
+  .container { max-width: 100% !important; padding: 0 !important; }
+  .panel, .animus-sheet, .dossier-panel {
+    background: #ffffff !important;
+    border: 1.5px solid #3f2f35 !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    page-break-inside: avoid;
+  }
+
+  .ac-name-heading, .sub-heading, .mini-card-title { color: #111111 !important; }
+  .ac-subtitle, .panel-title, .kv-label, .pcard-id, .sheet-block h4 { color: #7f1d1d !important; }
+  .kv-val, .sheet-block p, .muted-note, .print-disclaimer { color: #222222 !important; }
+
+  .dossier-card, .sheet-block, .tele-tile, .mini-card {
+    background: #f8f6f7 !important;
+    border: 1px solid #d1c7cb !important;
+    page-break-inside: avoid;
+  }
+}

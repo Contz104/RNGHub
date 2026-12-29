@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASSASSIN'S CREED RNG — Nothing Is True. Everything Is Random. | RNGHub</title>
+  <meta name="description" content="ASSASSIN'S CREED RNG is an unofficial fan-made historical-fiction concept generator with a fictional cosmetic Hidden Blade System inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/ac-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body data-theme="animus-obsidian">
+  <!-- SIMPLIFIED TOP NAVIGATION -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#dashboardSection" class="brand-link">
+        <img src="assets/icons/ac-icon.svg" alt="ASSASSIN'S CREED RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">ASSASSIN'S CREED RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // UNOFFICIAL FAN-MADE</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="ASSASSIN'S CREED RNG navigation">
+        <a href="#assassinSection">Generator</a>
+        <a href="#hiddenBladeSection">Hidden Blade</a>
+        <a href="#brotherhoodSection">More Tools</a>
+        <a href="#archiveSection">Archive</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. DASHBOARD -->
+    <section id="dashboardSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB GENERATOR #22 &middot; PHASE 24 &middot; ANIMUS DATABASE</div>
+      <h1 class="hero-title">ASSASSIN'S CREED RNG</h1>
+      <p class="hero-tagline">Nothing Is True. Everything Is Random.</p>
+      <p class="hero-desc">
+        Generate original historical-fiction Assassin identities, Brotherhoods, eras, creeds, narrative missions,
+        legendary artifacts, and customize purely fictional, cosmetic <strong>Hidden Blade</strong> heirlooms—complete
+        with isolated archives, JSON backup, optional free AI pixel art, and PNG / PDF exports.
+      </p>
+      <p class="fan-disclaimer">
+        <strong>Unofficial Fan-Made Disclaimer:</strong> Inspired by the Assassin's Creed universe with 100% original
+        fictional writing. No official affiliation with Ubisoft. All Hidden Blade designs &amp; missions are strictly
+        fictional lore/cosmetics and narrative storytelling only.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="btnDashGenerate" class="btn btn-gold">GENERATE COMPLETE ASSASSIN</button>
+        <a href="#hiddenBladeSection" class="btn btn-crimson">HIDDEN BLADE SYSTEM</a>
+        <a href="#brotherhoodSection" class="btn btn-secondary">BROTHERHOOD</a>
+        <a href="#creedSection" class="btn btn-secondary">CREED</a>
+        <a href="#missionSection" class="btn btn-ghost">MISSIONS</a>
+        <a href="#artifactSection" class="btn btn-ghost">ARTIFACTS</a>
+        <a href="#archiveSection" class="btn btn-emerald">ARCHIVE</a>
+      </div>
+
+      <div class="recent-wrap">
+        <h2 class="recent-heading">RECENTLY GENERATED ASSASSINS</h2>
+        <div id="recentAssassinsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. COMPLETE ASSASSIN PROFILE & IDENTITY GENERATOR -->
+    <section id="assassinSection" class="panel rarity-framed">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">COMPLETE ASSASSIN PROFILE &amp; IDENTITY</h2>
+          <p class="panel-sub">Combines Identity, Brotherhood, Era, Hidden Blade, Creed, Mission &amp; Artifact. Press generate to begin.</p>
+        </div>
+        <span class="pixel-tag">7 COMBINED MODULES</span>
+      </div>
+
+      <div class="controls-grid no-print">
+        <div class="control-group">
+          <label for="assassinGenderFilter">Gender Presentation</label>
+          <select id="assassinGenderFilter" class="input-ctrl">
+            <option value="Gender-Neutral" selected>Gender-Neutral</option>
+            <option value="Random">Random Presentation</option>
+            <option value="Feminine">Feminine</option>
+            <option value="Masculine">Masculine</option>
+            <option value="Non-Binary">Non-Binary</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="assassinArchetypeFilter">Archetype</label>
+          <select id="assassinArchetypeFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="assassinEraFilter">Historical-Inspired Era</label>
+          <select id="assassinEraFilter" class="input-ctrl"></select>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" id="btnGenerateComplete" class="btn btn-gold">GENERATE COMPLETE ASSASSIN</button>
+        <button type="button" id="btnGenerateAnother" class="btn btn-crimson">GENERATE ANOTHER</button>
+        <button type="button" id="btnSaveComplete" class="btn btn-emerald">SAVE COMPLETE PROFILE</button>
+        <button type="button" id="btnSaveIdentity" class="btn btn-secondary">SAVE IDENTITY ONLY</button>
+        <button type="button" id="btnCopyComplete" class="btn btn-ghost">COPY PROFILE</button>
+      </div>
+
+      <!-- Collapsed Advanced Locks & Partial Rerolls (RNG 1-9 Clean UX) -->
+      <details class="advanced-drawer no-print">
+        <summary class="advanced-summary">
+          <span>ADVANCED LOCKS &amp; INDIVIDUAL SECTION REROLLS</span>
+          <span class="drawer-chip" aria-hidden="true"></span>
+        </summary>
+        <div class="advanced-body">
+          <div class="lock-bar">
+            <span class="lock-bar-label">LOCK IDENTITY FIELDS:</span>
+            <label class="lock-chip"><input type="checkbox" id="lockIdName" /> Name &amp; Alias</label>
+            <label class="lock-chip"><input type="checkbox" id="lockIdAppearance" /> Appearance</label>
+            <label class="lock-chip"><input type="checkbox" id="lockIdPersonality" /> Personality</label>
+            <label class="lock-chip"><input type="checkbox" id="lockIdBackstory" /> Backstory</label>
+          </div>
+          <div class="sub-action-bar">
+            <span class="sub-action-label">REROLL IDENTITY FIELD:</span>
+            <button type="button" id="btnRerollIdName" class="btn btn-xs btn-ghost">Name</button>
+            <button type="button" id="btnRerollIdAppearance" class="btn btn-xs btn-ghost">Appearance</button>
+            <button type="button" id="btnRerollIdPersonality" class="btn btn-xs btn-ghost">Personality</button>
+            <button type="button" id="btnRerollIdBackstory" class="btn btn-xs btn-ghost">Backstory</button>
+          </div>
+          <div class="sub-action-bar">
+            <span class="sub-action-label">REROLL PROFILE SECTION:</span>
+            <button type="button" id="btnRerollSecBrotherhood" class="btn btn-xs btn-ghost">Brotherhood</button>
+            <button type="button" id="btnRerollSecEra" class="btn btn-xs btn-ghost">Era</button>
+            <button type="button" id="btnRerollSecBlade" class="btn btn-xs btn-ghost">Hidden Blade</button>
+            <button type="button" id="btnRerollSecCreed" class="btn btn-xs btn-ghost">Creed</button>
+            <button type="button" id="btnRerollSecMission" class="btn btn-xs btn-ghost">Mission</button>
+            <button type="button" id="btnRerollSecArtifact" class="btn btn-xs btn-ghost">Artifact</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Clean Initial Empty State (No Auto-Generation on Load) -->
+      <div id="emptyState" class="empty-hero-state no-print" aria-live="polite">
+        <img src="assets/placeholders/assassin-placeholder.svg" alt="Animus silhouette placeholder" width="88" height="88" />
+        <h3>ANIMUS MEMORY STANDBY</h3>
+        <p>Nothing has been generated yet. Press <strong>GENERATE COMPLETE ASSASSIN</strong> above (or open the <strong>Hidden Blade System</strong> / saved archive below).</p>
+      </div>
+
+      <!-- Complete Assassin Result -->
+      <div class="result-wrap requires-result hidden">
+        <div class="profile-banner">
+          <div class="badge-strip">
+            <span id="completeRarityBadge" class="rarity-badge">RARE</span>
+            <span id="completeArchetypeBadge" class="rank-badge">MASTER ASSASSIN</span>
+            <span id="completeEraBadge" class="elem-badge">RENAISSANCE</span>
+            <span id="completeIdBadge" class="id-badge">CAP-000000</span>
+          </div>
+          <h3 id="completeNameHeading" class="ac-name-heading">Standby...</h3>
+          <p id="completeSubtitle" class="ac-subtitle">Press GENERATE to synchronize a fictional Assassin profile.</p>
+        </div>
+
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>ASSASSIN IDENTITY DOSSIER</span>
+              <span class="drawer-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="identityBody" class="dossier-body"></div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>BROTHERHOOD, BLADE, CREED &amp; MISSION</span>
+              <span class="drawer-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="summaryBody" class="dossier-body"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MANDATORY HIGHLIGHT: HIDDEN BLADE SYSTEM (Cosmetic & Lore Only) -->
+    <details class="tool-drawer" data-drawer-for="hiddenBladeSection">
+      <summary class="tool-summary">
+        <span>MANDATORY FEATURE: HIDDEN BLADE SYSTEM (10 TYPES &middot; COSMETIC CUSTOMIZER)</span>
+        <span class="drawer-chip" aria-hidden="true"></span>
+      </summary>
+      <section id="hiddenBladeSection" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">HIDDEN BLADE SYSTEM (COSMETIC &amp; LORE ONLY)</h2>
+            <p class="panel-sub">Strictly fictional equipment identity, decorative aesthetics, rarity frames, customization, comparison &amp; isolated collection.</p>
+          </div>
+          <span class="pixel-tag">10 TYPES &middot; 7 RARITIES</span>
+        </div>
+
+        <div class="controls-grid controls-grid-4">
+          <div class="control-group">
+            <label for="hbTypeFilter">Blade Type</label>
+            <select id="hbTypeFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbRarityFilter">Rarity Tier</label>
+            <select id="hbRarityFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbMaterialFilter">Material Theme (Aesthetic)</label>
+            <select id="hbMaterialFilter" class="input-ctrl"></select>
+          </div>
+          <div class="control-group">
+            <label for="hbEraFilter">Era Theme</label>
+            <select id="hbEraFilter" class="input-ctrl"></select>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:14px">
+          <button type="button" id="btnGenBlade" class="btn btn-gold">GENERATE HIDDEN BLADE</button>
+          <button type="button" id="btnSaveBlade" class="btn btn-emerald">SAVE TO COLLECTION</button>
+          <button type="button" id="btnCompareBlades" class="btn btn-secondary">COMPARE DESIGNS</button>
+          <button type="button" id="btnCopyBlade" class="btn btn-ghost">COPY PROFILE</button>
+          <button type="button" id="btnHbExportPng" class="btn btn-crimson">EXPORT CARD PNG</button>
+          <button type="button" id="btnHbPrintPdf" class="btn btn-ghost">PRINT PDF REPORT</button>
+        </div>
+
+        <div id="hiddenBladeResult">
+          <div class="empty-state">Click <strong>GENERATE HIDDEN BLADE</strong> to craft a fictional heirloom design (cosmetic &amp; lore only).</div>
+        </div>
+
+        <!-- Cosmetic Customizer Sub-Panel -->
+        <details class="advanced-drawer" style="margin-top:14px">
+          <summary class="advanced-summary">
+            <span>COSMETIC CUSTOMIZATION STUDIO (VISUAL ONLY)</span>
+            <span class="drawer-chip" aria-hidden="true"></span>
+          </summary>
+          <div class="advanced-body">
+            <div class="controls-grid controls-grid-4">
+              <div class="control-group"><label for="hbCosMainColour">Main Colour</label><select id="hbCosMainColour" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosAccentColour">Accent Colour</label><select id="hbCosAccentColour" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosPattern">Decorative Pattern</label><select id="hbCosPattern" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEngraving">Engraving Style</label><select id="hbCosEngraving" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEmblem">Brotherhood Emblem</label><select id="hbCosEmblem" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosRarityFrame">Rarity Frame</label><select id="hbCosRarityFrame" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosEraTheme">Historical Theme</label><select id="hbCosEraTheme" class="input-ctrl"></select></div>
+              <div class="control-group"><label for="hbCosOrnament">Ornament Style</label><select id="hbCosOrnament" class="input-ctrl"></select></div>
+            </div>
+            <button type="button" id="btnApplyBladeCosmetics" class="btn btn-gold" style="align-self:flex-start">APPLY COSMETIC DESIGN</button>
+          </div>
+        </details>
+
+        <div id="hbCompareBox" style="margin-top:14px"></div>
+
+        <!-- Isolated Hidden Blade Collection -->
+        <div class="collection-block">
+          <div class="panel-head" style="margin-bottom:10px">
+            <h3 class="recent-heading" style="margin:0">HIDDEN BLADE COLLECTION (<code>assassinsCreedRNG_hidden_blades</code>)</h3>
+            <div class="btn-row-tight">
+              <span id="hbColCount" class="pixel-tag">0 / 0 DESIGNS</span>
+              <button type="button" id="btnHbExportJson" class="btn btn-xs btn-gold">EXPORT JSON</button>
+              <button type="button" id="btnHbImportJson" class="btn btn-xs btn-secondary">IMPORT JSON</button>
+              <input type="file" id="hbImportJsonInput" accept="application/json,.json" class="sr-only" />
+            </div>
+          </div>
+          <div class="toolbar-row toolbar-4">
+            <input type="search" id="hbColSearch" class="input-ctrl" placeholder="Search blade name/ID..." />
+            <select id="hbColTypeFilter" class="input-ctrl"></select>
+            <select id="hbColRarityFilter" class="input-ctrl"></select>
+            <select id="hbColSort" class="input-ctrl">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="name_asc">Name (A &rarr; Z)</option>
+            </select>
+          </div>
+          <div id="hbCollectionList" class="cards-grid"></div>
+        </div>
+      </section>
+    </details>
+
+    <!-- 4. BROTHERHOOD & RIVAL FACTION -->
+    <details class="tool-drawer no-print" data-drawer-for="brotherhoodSection">
+      <summary class="tool-summary"><span>STANDALONE TOOL: BROTHERHOOD &amp; FACTION GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="brotherhoodSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">BROTHERHOOD &amp; RIVAL ORDER GENERATOR</h2><p class="panel-sub">Generates fictional secret-order organizations, traditions, emblems &amp; rival factions.</p></div>
+          <div class="btn-row-tight">
+            <button type="button" id="btnGenBrotherhood" class="btn btn-xs btn-gold">GENERATE BROTHERHOOD</button>
+            <button type="button" id="btnSaveBrotherhood" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="brotherhoodResult"><div class="empty-state">Click <strong>GENERATE BROTHERHOOD</strong> to create a fictional organization.</div></div>
+      </section>
+    </details>
+
+    <!-- 5. HISTORICAL-INSPIRED ERA -->
+    <details class="tool-drawer no-print" data-drawer-for="eraSection">
+      <summary class="tool-summary"><span>STANDALONE TOOL: HISTORICAL-INSPIRED ERA GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="eraSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">HISTORICAL-INSPIRED ERA GENERATOR</h2><p class="panel-sub">Fictionalized creative backdrops inspired by 9 eras (clearly distinguished from real history).</p></div>
+          <div class="btn-row-tight">
+            <select id="eraStandaloneFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenEra" class="btn btn-xs btn-gold">GENERATE ERA</button>
+            <button type="button" id="btnSaveEra" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="eraResult"><div class="empty-state">Click <strong>GENERATE ERA</strong> to explore a fictionalized historical setting.</div></div>
+      </section>
+    </details>
+
+    <!-- 6. CREED & PHILOSOPHY -->
+    <details class="tool-drawer no-print" data-drawer-for="creedSection">
+      <summary class="tool-summary"><span>STANDALONE TOOL: CREED &amp; PHILOSOPHY GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="creedSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">CREED &amp; PHILOSOPHY GENERATOR</h2><p class="panel-sub">100% original fictional philosophies, principles, moral conflicts &amp; quotes.</p></div>
+          <div class="btn-row-tight">
+            <button type="button" id="btnGenCreed" class="btn btn-xs btn-gold">GENERATE CREED</button>
+            <button type="button" id="btnSaveCreed" class="btn btn-xs btn-emerald">SAVE</button>
+            <button type="button" id="btnCopyCreed" class="btn btn-xs btn-ghost">COPY</button>
+          </div>
+        </div>
+        <div id="creedResult"><div class="empty-state">Click <strong>GENERATE CREED</strong> to compose an original fictional motto.</div></div>
+      </section>
+    </details>
+
+    <!-- 7. NARRATIVE MISSION GENERATOR -->
+    <details class="tool-drawer no-print" data-drawer-for="missionSection">
+      <summary class="tool-summary"><span>STANDALONE TOOL: NARRATIVE MISSION &amp; CHAIN GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="missionSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">NARRATIVE MISSION GENERATOR</h2><p class="panel-sub">Storytelling, investigation, rescue, diplomacy, puzzle &amp; exploration quests.</p></div>
+          <div class="btn-row-tight">
+            <select id="missionCatFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenMission" class="btn btn-xs btn-gold">GENERATE MISSION</button>
+            <button type="button" id="btnGenMissionChain" class="btn btn-xs btn-crimson">3-CHAPTER CHAIN</button>
+            <button type="button" id="btnSaveMission" class="btn btn-xs btn-emerald">SAVE</button>
+          </div>
+        </div>
+        <div id="missionResult"><div class="empty-state">Click <strong>GENERATE MISSION</strong> to draft a fictional story assignment.</div></div>
+        <div id="missionChainResult" style="margin-top:14px"></div>
+      </section>
+    </details>
+
+    <!-- 8. LEGENDARY ARTIFACT GENERATOR -->
+    <details class="tool-drawer no-print" data-drawer-for="artifactSection">
+      <summary class="tool-summary"><span>STANDALONE TOOL: LEGENDARY ARTIFACT GENERATOR</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="artifactSection" class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">LEGENDARY ARTIFACT GENERATOR</h2><p class="panel-sub">Mysterious relics, lost manuscripts, memory fragments &amp; comparison.</p></div>
+          <div class="btn-row-tight">
+            <select id="artifactCatFilter" class="input-ctrl input-sm"></select>
+            <button type="button" id="btnGenArtifact" class="btn btn-xs btn-gold">GENERATE ARTIFACT</button>
+            <button type="button" id="btnSaveArtifact" class="btn btn-xs btn-emerald">SAVE</button>
+            <button type="button" id="btnCompareArtifacts" class="btn btn-xs btn-secondary">COMPARE</button>
+          </div>
+        </div>
+        <div id="artifactResult"><div class="empty-state">Click <strong>GENERATE ARTIFACT</strong> to unearth a fictional relic.</div></div>
+        <div id="artifactCompareBox" style="margin-top:14px"></div>
+      </section>
+    </details>
+
+    <!-- AI PIXEL-ART IMAGE GENERATOR (Revealed after generating Complete Assassin) -->
+    <section id="aiSection" class="panel requires-result hidden no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic tier (no API key, 45s cooldown). Never modifies profile data.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div class="art-frame"><img id="acArtImg" src="assets/placeholders/assassin-placeholder.svg" alt="Assassin pixel-art" /></div>
+          <p id="artStatusText" class="art-status">Showing default Animus silhouette placeholder.</p>
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Export Blocked by Remote CORS</strong>
+            <p>Use Print / Save PDF or export PNG with default/uploaded artwork.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="aiSubjectSelect">Artwork Subject</label>
+            <select id="aiSubjectSelect" class="input-ctrl">
+              <option value="assassin" selected>Assassin Character Portrait</option>
+              <option value="brotherhood">Brotherhood Emblem</option>
+              <option value="hiddenBlade">Hidden Blade Cosmetic Illustration</option>
+              <option value="era">Historical-Inspired Environment</option>
+              <option value="artifact">Legendary Artifact</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE IMAGE</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-crimson">REGENERATE IMAGE</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+          </div>
+          <p class="quota-note">Local Upload Quota: <strong id="uploadQuotaText">0 / 10</strong> (isolated <code>assassinsCreedRNG_uploads</code>, max 5 MB).</p>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-CARD PNG & PRINT-TO-PDF EXPORT (Revealed after generating Complete Assassin) -->
+    <section id="exportSection" class="panel requires-result hidden">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">EXPORT DOSSIER (7 PNG CARDS &amp; PDF SHEET)</h2>
+          <p class="panel-sub">Download crisp 900&times;1280 PNG cards or print/save the Animus Archive PDF document.</p>
+        </div>
+      </div>
+      <div class="btn-row no-print" style="margin-bottom:14px">
+        <button type="button" id="btnExportCompletePng" class="btn btn-gold">COMPLETE ASSASSIN PNG</button>
+        <button type="button" id="btnExportAssassinPng" class="btn btn-crimson">IDENTITY PNG</button>
+        <button type="button" id="btnExportBrotherhoodPng" class="btn btn-secondary">BROTHERHOOD PNG</button>
+        <button type="button" id="btnExportBladePng" class="btn btn-secondary">HIDDEN BLADE PNG</button>
+        <button type="button" id="btnExportCreedPng" class="btn btn-ghost">CREED PNG</button>
+        <button type="button" id="btnExportMissionPng" class="btn btn-ghost">MISSION PNG</button>
+        <button type="button" id="btnExportArtifactPng" class="btn btn-ghost">ARTIFACT PNG</button>
+        <button type="button" id="btnExportPdf" class="btn btn-emerald">PRINT / SAVE PDF</button>
+      </div>
+      <div id="printSheetPreview" class="animus-sheet"></div>
+    </section>
+
+    <!-- 9. CENTRAL ASSASSIN ARCHIVE -->
+    <section id="archiveSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ASSASSIN ARCHIVE</h2>
+          <p class="panel-sub">Save, search, filter, sort, export JSON backup, or import validated archives under isolated <code>assassinsCreedRNG_*</code> keys.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="archiveCount" class="pixel-tag">0 / 0 ARCHIVED</span>
+          <button type="button" id="btnArchiveExportJson" class="btn btn-xs btn-gold">EXPORT JSON</button>
+          <button type="button" id="btnArchiveImportJson" class="btn btn-xs btn-secondary">IMPORT JSON</button>
+          <button type="button" id="btnArchiveDeleteAll" class="btn btn-xs btn-danger">DELETE ALL</button>
+          <input type="file" id="archiveImportJsonInput" accept="application/json,.json" class="sr-only" />
+        </div>
+      </div>
+      <div class="toolbar-row toolbar-3">
+        <input type="search" id="archiveSearch" class="input-ctrl" placeholder="Search name, codename, ID, era..." />
+        <select id="archiveCatFilter" class="input-ctrl">
+          <option value="All">All Categories</option>
+          <option value="complete">Complete Assassins</option>
+          <option value="assassin">Assassin Identities</option>
+          <option value="brotherhood">Brotherhoods</option>
+          <option value="era">Historical Eras</option>
+          <option value="hiddenBlade">Hidden Blades</option>
+          <option value="creed">Creeds</option>
+          <option value="mission">Missions</option>
+          <option value="artifact">Legendary Artifacts</option>
+        </select>
+        <select id="archiveSort" class="input-ctrl">
+          <option value="newest">Sort: Date (Newest)</option>
+          <option value="oldest">Sort: Date (Oldest)</option>
+          <option value="name_asc">Sort: Name (A &rarr; Z)</option>
+        </select>
+      </div>
+      <div id="archiveList" class="cards-grid"></div>
+    </section>
+
+    <!-- 10. SETTINGS -->
+    <details class="tool-drawer no-print" data-drawer-for="settingsSection">
+      <summary class="tool-summary"><span>SETTINGS &amp; ANIMUS THEME OPTIONS</span><span class="drawer-chip" aria-hidden="true"></span></summary>
+      <section id="settingsSection" class="panel">
+        <div class="settings-grid">
+          <label class="setting-tile"><input type="checkbox" id="setSoundToggle" checked /><span><strong>Sound Effects</strong><small>Subtle Animus chime on generate &amp; save</small></span></label>
+          <label class="setting-tile"><input type="checkbox" id="setAnimToggle" checked /><span><strong>UI Animations</strong><small>Subtle hover glow transitions</small></span></label>
+          <label class="setting-tile"><input type="checkbox" id="setReduceMotionToggle" /><span><strong>Reduce Motion</strong><small>Minimize movement for accessibility</small></span></label>
+          <div class="setting-tile setting-select-tile">
+            <label for="setThemeSelect"><strong>Animus Theme</strong></label>
+            <select id="setThemeSelect" class="input-ctrl">
+              <option value="animus-obsidian">Animus Obsidian (Charcoal &amp; Crimson)</option>
+              <option value="renaissance-gilt">Renaissance Gilt (Ivory &amp; Gold Accents)</option>
+              <option value="midnight-archive">Midnight Archive (Slate &amp; Steel)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:14px">
+          <button type="button" id="btnRestoreSettings" class="btn btn-ghost">RESTORE DEFAULT SETTINGS</button>
+          <button type="button" id="btnClearLocalData" class="btn btn-danger">CLEAR LOCAL DATA</button>
+        </div>
+      </section>
+    </details>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>ASSASSIN'S CREED RNG v1.0.0 &middot; Unofficial Fan-Made Concept Generator (Not Affiliated with Ubisoft)</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Modular Scripts (cache-busted ?v=1.0.0) -->
+  <script src="js/data.js?v=1.0.0"></script>
+  <script src="js/hidden-blade.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/archive.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

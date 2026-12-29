@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="crispEdges">
+  <!-- ASSASSIN'S CREED RNG Default Animus Silhouette Placeholder -->
+  <rect width="256" height="256" fill="#0B0A0C"/>
+  <rect x="8" y="8" width="240" height="240" fill="#161317" stroke="#D4AF37" stroke-width="4"/>
+  <rect x="16" y="16" width="224" height="224" fill="none" stroke="#7F1D1D" stroke-width="2"/>
+  <!-- Subtle Animus Horizontal Scan Lines -->
+  <rect x="24" y="48" width="208" height="2" fill="#2A2226"/>
+  <rect x="24" y="84" width="208" height="2" fill="#2A2226"/>
+  <rect x="24" y="120" width="208" height="2" fill="#2A2226"/>
+  <rect x="24" y="156" width="208" height="2" fill="#2A2226"/>
+  <!-- Hooded Figure Silhouette -->
+  <rect x="120" y="34" width="16" height="12" fill="#D4AF37"/>
+  <rect x="104" y="46" width="48" height="18" fill="#272126"/>
+  <rect x="88" y="64" width="80" height="32" fill="#272126"/>
+  <rect x="80" y="96" width="96" height="44" fill="#1F1A1E"/>
+  <!-- Shadowed Face & Calm Eyes -->
+  <rect x="96" y="86" width="64" height="46" fill="#0E0C0F"/>
+  <rect x="108" y="106" width="10" height="6" fill="#F5D76E"/>
+  <rect x="138" y="106" width="10" height="6" fill="#F5D76E"/>
+  <!-- Cloak Shoulders & Crimson Sash -->
+  <rect x="64" y="140" width="128" height="72" fill="#241E22"/>
+  <rect x="100" y="140" width="56" height="72" fill="#171316"/>
+  <rect x="78" y="178" width="100" height="12" fill="#991B1B"/>
+  <rect x="120" y="176" width="16" height="16" fill="#D4AF37"/>
+  <!-- Caption -->
+  <text x="128" y="236" text-anchor="middle" fill="#F5D76E" font-family="monospace" font-size="11" font-weight="bold">ANIMUS ARCHIVE PLACEHOLDER</text>
+</svg>

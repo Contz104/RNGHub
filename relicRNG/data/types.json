@@ -1,0 +1,164 @@
+{
+  "types": [
+    {
+      "name": "Ancient Sword",
+      "category": "Weapon",
+      "classification": "Martial Artifact",
+      "visual": "runed ancient greatsword with etched fuller and glowing gemstone pommel",
+      "statBias": { "magicalPower": 6, "durability": 14, "stability": 8, "energy": 4, "influence": 8, "corruption": 2, "potential": 10 },
+      "abilityTags": ["offensive", "martial", "aura"]
+    },
+    {
+      "name": "Magical Staff",
+      "category": "Focus",
+      "classification": "Arcane Conduit",
+      "visual": "carved obsidian and gilded oak wizard staff crowned with a levitating crystal",
+      "statBias": { "magicalPower": 16, "durability": -4, "stability": 6, "energy": 14, "influence": 6, "corruption": 0, "potential": 12 },
+      "abilityTags": ["arcane", "elemental", "control"]
+    },
+    {
+      "name": "Enchanted Ring",
+      "category": "Jewelry",
+      "classification": "Bound Band",
+      "visual": "filigree gold and dark silver signet ring inset with a luminous runestone",
+      "statBias": { "magicalPower": 8, "durability": 10, "stability": 12, "energy": 8, "influence": 10, "corruption": 2, "potential": 8 },
+      "abilityTags": ["passive", "utility", "arcane"]
+    },
+    {
+      "name": "Cursed Necklace",
+      "category": "Jewelry",
+      "classification": "Hexed Keepsake",
+      "visual": "tarnished dark silver chain holding a pulsing obsidian heart-cut jewel with violet wisps",
+      "statBias": { "magicalPower": 14, "durability": 2, "stability": -14, "energy": 10, "influence": 12, "corruption": 24, "potential": 10 },
+      "abilityTags": ["curse", "offensive", "shadow"]
+    },
+    {
+      "name": "Sacred Crown",
+      "category": "Regalia",
+      "classification": "Sovereign Diadem",
+      "visual": "ornate muted-gold royal diadem set with radiant hexagonal sapphires and starlight motifs",
+      "statBias": { "magicalPower": 10, "durability": 8, "stability": 12, "energy": 8, "influence": 20, "corruption": -8, "potential": 12 },
+      "abilityTags": ["aura", "support", "command"]
+    },
+    {
+      "name": "Ancient Shield",
+      "category": "Armor",
+      "classification": "Bulwark Relic",
+      "visual": "hexagonal bronze-and-iron kite shield embossed with glowing runic rings",
+      "statBias": { "magicalPower": 2, "durability": 20, "stability": 16, "energy": 4, "influence": 4, "corruption": -4, "potential": 6 },
+      "abilityTags": ["defensive", "ward", "martial"]
+    },
+    {
+      "name": "Magical Tome",
+      "category": "Grimoire",
+      "classification": "Arcane Archive",
+      "visual": "leather-bound spellbook with brass corner clasps and floating glowing rune pages",
+      "statBias": { "magicalPower": 14, "durability": -8, "stability": 4, "energy": 14, "influence": 10, "corruption": 4, "potential": 16 },
+      "abilityTags": ["arcane", "knowledge", "control"]
+    },
+    {
+      "name": "Elemental Crystal",
+      "category": "Catalyst",
+      "classification": "Resonant Shard",
+      "visual": "floating multi-faceted uncut crystal prism radiating raw elemental sparks",
+      "statBias": { "magicalPower": 14, "durability": 4, "stability": -4, "energy": 18, "influence": 2, "corruption": 0, "potential": 14 },
+      "abilityTags": ["elemental", "energy", "offensive"]
+    },
+    {
+      "name": "Legendary Armour",
+      "category": "Armor",
+      "classification": "Aegis Plate",
+      "visual": "engraved midnight-steel breastplate inlaid with gold filigree and protective sigils",
+      "statBias": { "magicalPower": 4, "durability": 22, "stability": 14, "energy": 6, "influence": 10, "corruption": -2, "potential": 8 },
+      "abilityTags": ["defensive", "martial", "ward"]
+    },
+    {
+      "name": "Divine Relic",
+      "category": "Sanctified Vessel",
+      "classification": "Celestial Keepsake",
+      "visual": "luminous golden astrolabe chalice hovering above concentric starlight halos",
+      "statBias": { "magicalPower": 16, "durability": 12, "stability": 14, "energy": 14, "influence": 18, "corruption": -16, "potential": 16 },
+      "abilityTags": ["support", "aura", "ward"]
+    },
+    {
+      "name": "Mysterious Mask",
+      "category": "Visage",
+      "classification": "Veiled Persona",
+      "visual": "porcelain-and-obsidian carved masquerade mask with glowing almond eyes and gold trim",
+      "statBias": { "magicalPower": 10, "durability": 2, "stability": -6, "energy": 8, "influence": 16, "corruption": 12, "potential": 12 },
+      "abilityTags": ["illusion", "shadow", "control"]
+    },
+    {
+      "name": "Forgotten Key",
+      "category": "Keystone",
+      "classification": "Threshold Artifact",
+      "visual": "ornate oversized antique brass-and-amethyst skeleton key etched with star maps",
+      "statBias": { "magicalPower": 8, "durability": 12, "stability": 10, "energy": 8, "influence": 8, "corruption": 0, "potential": 18 },
+      "abilityTags": ["utility", "planar", "knowledge"]
+    },
+    {
+      "name": "Ancient Compass",
+      "category": "Instrument",
+      "classification": "Wayfinder Relic",
+      "visual": "gilded astronomical brass compass with rotating rune dials and glowing needle",
+      "statBias": { "magicalPower": 6, "durability": 10, "stability": 14, "energy": 8, "influence": 6, "corruption": -4, "potential": 14 },
+      "abilityTags": ["utility", "planar", "knowledge"]
+    },
+    {
+      "name": "Magical Lantern",
+      "category": "Vessel",
+      "classification": "Guiding Beacon",
+      "visual": "hexagonal wrought-iron and gold relic lantern housing a floating wisp flame",
+      "statBias": { "magicalPower": 10, "durability": 8, "stability": 10, "energy": 14, "influence": 8, "corruption": -4, "potential": 10 },
+      "abilityTags": ["support", "ward", "utility"]
+    },
+    {
+      "name": "Enchanted Gauntlet",
+      "category": "Weapon",
+      "classification": "Runic Vambrace",
+      "visual": "articulated dark-iron armored gauntlet set with glowing knuckle gems",
+      "statBias": { "magicalPower": 8, "durability": 16, "stability": 8, "energy": 10, "influence": 6, "corruption": 2, "potential": 10 },
+      "abilityTags": ["martial", "offensive", "defensive"]
+    },
+    {
+      "name": "Soul Gem",
+      "category": "Catalyst",
+      "classification": "Spirit Containment",
+      "visual": "faceted pear-cut spectral crystal swirling with trapped ethereal stardust",
+      "statBias": { "magicalPower": 14, "durability": 4, "stability": -8, "energy": 16, "influence": 10, "corruption": 14, "potential": 14 },
+      "abilityTags": ["soul", "curse", "energy"]
+    },
+    {
+      "name": "Celestial Orb",
+      "category": "Focus",
+      "classification": "Astral Sphere",
+      "visual": "crystalline galaxy sphere cradled inside interlocking golden armillary rings",
+      "statBias": { "magicalPower": 16, "durability": 6, "stability": 8, "energy": 16, "influence": 12, "corruption": -4, "potential": 16 },
+      "abilityTags": ["arcane", "planar", "elemental"]
+    },
+    {
+      "name": "Arcane Pendant",
+      "category": "Jewelry",
+      "classification": "Resonance Medallion",
+      "visual": "octagonal muted-gold amulet framing a glowing violet rune crystal",
+      "statBias": { "magicalPower": 12, "durability": 8, "stability": 10, "energy": 12, "influence": 8, "corruption": 0, "potential": 10 },
+      "abilityTags": ["passive", "arcane", "ward"]
+    },
+    {
+      "name": "Mystic Instrument",
+      "category": "Harmonic Relic",
+      "classification": "Resonant Harp",
+      "visual": "crescent carved silver-and-ebony lyre with softly glowing golden strings",
+      "statBias": { "magicalPower": 10, "durability": 0, "stability": 10, "energy": 12, "influence": 18, "corruption": -4, "potential": 12 },
+      "abilityTags": ["support", "aura", "illusion"]
+    },
+    {
+      "name": "Unknown Artifact",
+      "category": "Enigma",
+      "classification": "Unclassified Anomaly",
+      "visual": "floating geometric obsidian octahedron wrapped in humming golden light filaments",
+      "statBias": { "magicalPower": 14, "durability": 10, "stability": -10, "energy": 14, "influence": 12, "corruption": 10, "potential": 22 },
+      "abilityTags": ["planar", "arcane", "control"]
+    }
+  ]
+}

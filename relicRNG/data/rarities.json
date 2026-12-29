@@ -1,0 +1,81 @@
+{
+  "rarities": [
+    {
+      "name": "Common",
+      "chance": 40,
+      "tier": 1,
+      "color": "#9A96A6",
+      "border": "#6F6B7A",
+      "badgeBg": "#1F1E26",
+      "statRange": [20, 56],
+      "abilityCount": [1, 1],
+      "auraNote": "weathered finish with subtle faint etching"
+    },
+    {
+      "name": "Uncommon",
+      "chance": 25,
+      "tier": 2,
+      "color": "#4ADE80",
+      "border": "#22C55E",
+      "badgeBg": "#10281B",
+      "statRange": [30, 66],
+      "abilityCount": [1, 2],
+      "auraNote": "polished runework with steady emerald sheen"
+    },
+    {
+      "name": "Rare",
+      "chance": 16,
+      "tier": 3,
+      "color": "#60A5FA",
+      "border": "#3B82F6",
+      "badgeBg": "#10203A",
+      "statRange": [40, 76],
+      "abilityCount": [2, 2],
+      "auraNote": "crisp arcane filigree pulsing with cobalt light"
+    },
+    {
+      "name": "Epic",
+      "chance": 10,
+      "tier": 4,
+      "color": "#C084FC",
+      "border": "#A855F7",
+      "badgeBg": "#241338",
+      "statRange": [48, 84],
+      "abilityCount": [2, 3],
+      "auraNote": "ornate masterwork radiating deep royal violet energy"
+    },
+    {
+      "name": "Legendary",
+      "chance": 5,
+      "tier": 5,
+      "color": "#D4AF37",
+      "border": "#E5C158",
+      "badgeBg": "#2D2410",
+      "statRange": [55, 91],
+      "abilityCount": [2, 3],
+      "auraNote": "masterpiece gilded craftsmanship haloed in warm sovereign gold"
+    },
+    {
+      "name": "Mythic",
+      "chance": 3,
+      "tier": 6,
+      "color": "#F43F5E",
+      "border": "#FB7185",
+      "badgeBg": "#32101A",
+      "statRange": [58, 95],
+      "abilityCount": [3, 4],
+      "auraNote": "awe-inspiring crimson luminescence charged with ancient myth"
+    },
+    {
+      "name": "Divine",
+      "chance": 1,
+      "tier": 7,
+      "color": "#FFF7D6",
+      "border": "#F5D76E",
+      "badgeBg": "#352C16",
+      "statRange": [62, 98],
+      "abilityCount": [3, 4],
+      "auraNote": "transcendent ivory-white and radiant gold celestial brilliance"
+    }
+  ]
+}

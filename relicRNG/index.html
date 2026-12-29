@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RELIC RNG — Magical Artifact Generator | RNGHub</title>
+  <meta name="description" content="RELIC RNG by Starless Studio (CONTZ104). Generate rare fantasy RPG artifacts with origins, rarity tiers, magical abilities, lore, AI pixel-art illustrations, and collectible PNG/PDF cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.9" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.9" media="print" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <img src="assets/icons/relic-icon.svg" alt="RELIC RNG crystal emblem" width="32" height="32" class="pixel-img" />
+        <div>
+          <h1 class="brand-title">RELIC <span class="gold">RNG</span></h1>
+          <p class="brand-sub">RNGHUB // FANTASY ARTIFACT VAULT</p>
+        </div>
+      </div>
+      <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ BACK TO RNGHUB</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Hero Section -->
+    <section class="pixel-panel hero-panel no-print" aria-label="Introduction">
+      <div class="hero-content">
+        <span class="eyebrow">STARLESS STUDIO // PHASE 09 · ARTIFACT GENERATOR</span>
+        <h2 class="hero-heading">UNEARTH ANCIENT <span class="gold">MAGICAL RELICS</span></h2>
+        <p class="hero-desc">
+          Discover cursed necklaces, forgotten keys, celestial orbs, and divine artifacts. Every roll weaves a complete fantasy RPG relic with weighted rarity (40% Common to 1% Divine), elemental resonance, 7 attributes, abilities, lore, optional AI pixel-art illustrations, and collectible PNG/PDF cards.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroGenerateBtn" class="btn btn-primary btn-lg">◆ GENERATE RELIC</button>
+          <a href="#vaultSection" class="btn btn-secondary">RELIC VAULT</a>
+        </div>
+      </div>
+      <div class="hero-badge-box" aria-hidden="true">
+        <img src="assets/placeholders/relic-placeholder.svg" alt="" width="104" height="104" class="pixel-img" />
+        <span>20 TYPES · 16 ELEMENTS · 7 RARITIES</span>
+      </div>
+    </section>
+
+    <!-- Generation Controls -->
+    <section class="pixel-panel controls-panel no-print" aria-label="Generation Controls">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">ARTIFACT FORGE</p>
+          <h3 class="panel-title">GENERATION MODE &amp; PARAMETERS</h3>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">RESET</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="modeSelect" class="field-label">GENERATION MODE</label>
+          <select id="modeSelect" class="pixel-input">
+            <option value="random">Full Random</option>
+            <option value="type">Type Focused</option>
+            <option value="element">Element Focused</option>
+            <option value="rarity_hunt">Rarity Hunt</option>
+            <option value="custom">Custom Relic</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="typeControlWrap">
+          <label for="typeSelect" class="field-label">RELIC TYPE</label>
+          <select id="typeSelect" class="pixel-input"></select>
+        </div>
+
+        <div class="field-group hidden" id="elementControlWrap">
+          <label for="elementSelect" class="field-label">MAGICAL ELEMENT</label>
+          <select id="elementSelect" class="pixel-input"></select>
+        </div>
+
+        <div class="field-group hidden" id="rarityControlWrap">
+          <label for="raritySelect" class="field-label">TARGET RARITY</label>
+          <select id="raritySelect" class="pixel-input"></select>
+        </div>
+      </div>
+
+      <div class="custom-grid hidden" id="customControlsWrap">
+        <div class="field-group">
+          <label for="originSelect" class="field-label">ORIGIN REALM</label>
+          <select id="originSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="statusSelect" class="field-label">CURRENT STATUS</label>
+          <select id="statusSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="customNameInput" class="field-label">CUSTOM RELIC NAME (OPTIONAL)</label>
+          <input type="text" id="customNameInput" class="pixel-input" maxlength="64" placeholder="Leave blank for random artifact name" />
+        </div>
+      </div>
+
+      <p id="modeHint" class="mode-hint"></p>
+
+      <div class="control-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE RELIC</button>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="pixel-panel empty-state no-print" aria-live="polite">
+      <img src="assets/placeholders/relic-placeholder.svg" alt="Relic vault placeholder" width="84" height="84" class="pixel-img" />
+      <h3>THE VAULT IS SEALED</h3>
+      <p>Press <strong>GENERATE RELIC</strong> above to discover your first magical artifact.</p>
+    </section>
+
+    <!-- Result Section (Printable Collectible Relic Card) -->
+    <section id="resultSection" class="result-section hidden" aria-label="Generated Relic Profile">
+      <article id="relicCardFrame" class="pixel-panel relic-card rarity-common">
+        <!-- Card Header -->
+        <div class="card-top-bar">
+          <div class="card-id-group">
+            <span class="relic-id" id="resId">RLC-0000-00000</span>
+            <span class="mode-chip" id="resModeTag">FULL RANDOM</span>
+            <span class="hunt-chip hidden" id="resHuntNote"></span>
+          </div>
+          <span class="rarity-badge" id="resRarityBadge">COMMON (40%)</span>
+        </div>
+
+        <!-- Primary Hero Split: Artwork + Core Identity -->
+        <div class="card-hero-grid">
+          <!-- Artwork Column -->
+          <div class="artwork-column">
+            <div class="artwork-frame">
+              <span class="img-mode-badge" id="resImgBadge">DEFAULT PLACEHOLDER</span>
+              <img id="resArtImg" src="assets/placeholders/relic-placeholder.svg" alt="Relic pixel-art illustration" class="pixel-art-display" />
+              <div id="resArtLoading" class="art-loading hidden" role="status" aria-live="polite">
+                <div class="pixel-spinner" aria-hidden="true"></div>
+                <span>FORGING PIXEL ART...</span>
+              </div>
+            </div>
+            <p class="img-caption no-print" id="resImgCaption"></p>
+
+            <!-- Exactly Four Image Action Buttons -->
+            <div class="img-actions-grid no-print">
+              <button type="button" id="generateImgBtn" class="btn btn-primary btn-sm">GENERATE IMAGE</button>
+              <button type="button" id="regenerateImgBtn" class="btn btn-secondary btn-sm">REGENERATE IMAGE</button>
+              <button type="button" id="uploadImgBtn" class="btn btn-secondary btn-sm">UPLOAD IMAGE</button>
+              <button type="button" id="restoreDefaultImgBtn" class="btn btn-ghost btn-sm">RESTORE DEFAULT</button>
+            </div>
+            <input type="file" id="uploadImgInput" accept="image/*" class="hidden" aria-label="Upload custom relic image" />
+
+            <div class="upload-meta-row no-print">
+              <span id="uploadQuotaText" class="quota-text">Uploaded art slots: 0/10</span>
+              <button type="button" id="removeUploadBtn" class="btn btn-danger btn-xs hidden">REMOVE UPLOAD</button>
+            </div>
+
+            <p id="imgStatusText" class="img-status-msg no-print" role="status" aria-live="polite"></p>
+
+            <!-- CORS Fallback Notice Box (shown only if remote AI image cannot be drawn to PNG Canvas) -->
+            <div id="corsFallbackBox" class="cors-fallback-box hidden no-print" role="alert">
+              <p id="corsFallbackMsg"></p>
+              <div class="cors-fallback-actions">
+                <button type="button" id="exportFallbackPngBtn" class="btn btn-primary btn-xs">EXPORT PNG WITH FALLBACK ART</button>
+                <button type="button" id="dismissCorsBtn" class="btn btn-ghost btn-xs">DISMISS</button>
+              </div>
+            </div>
+
+            <!-- Visible AI Prompt Box -->
+            <div class="prompt-box no-print">
+              <div class="prompt-head">
+                <label for="resPromptText" class="field-label">PIXEL-ART IMAGE PROMPT</label>
+                <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-xs">COPY PROMPT</button>
+              </div>
+              <textarea id="resPromptText" class="pixel-textarea" rows="3" readonly></textarea>
+              <p class="provider-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown/IP). You can also copy this prompt or upload custom art.</p>
+            </div>
+          </div>
+
+          <!-- Core Identity & Attributes Column -->
+          <div class="identity-column">
+            <h2 class="relic-name" id="resName">Relic Name</h2>
+            <p class="relic-type-line" id="resTypeCat">Ancient Sword · Weapon</p>
+
+            <div class="pill-row">
+              <span class="element-badge" id="resElementBadge">ELEMENT: ARCANE</span>
+              <span class="class-badge" id="resClassification">Reliquary Grade</span>
+            </div>
+
+            <p class="short-lore-box" id="resShortLore"></p>
+
+            <div class="identity-meta-grid">
+              <div class="meta-cell">
+                <span class="meta-label">ORIGIN</span>
+                <span class="meta-value" id="resOrigin">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">AGE</span>
+                <span class="meta-value" id="resAge">—</span>
+              </div>
+              <div class="meta-cell meta-span-2">
+                <span class="meta-label">CURRENT STATUS</span>
+                <span class="meta-value" id="resStatus">—</span>
+              </div>
+            </div>
+
+            <div class="sub-panel">
+              <h3 class="sub-title">ARTIFACT ATTRIBUTES (1–100)</h3>
+              <div id="resStatBars" class="stat-bars-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Dossier Grid (align-items: start + explicit + OPEN / − HIDE badges) -->
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">✦ MAGICAL ABILITIES</span>
+            </summary>
+            <div class="dossier-body">
+              <div id="resAbilitiesList" class="abilities-list"></div>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">◈ ORIGIN &amp; CREATION HISTORY</span>
+            </summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Original Creator</dt>
+                <dd id="resCreator">—</dd>
+                <dt>Creation Era</dt>
+                <dd id="resEra">—</dd>
+                <dt>Creation Purpose</dt>
+                <dd id="resPurpose">—</dd>
+                <dt>Previous Owner</dt>
+                <dd id="resPrevOwner">—</dd>
+                <dt>Discovery Location</dt>
+                <dd id="resDiscovery">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span class="summary-title">◆ CHRONICLE &amp; HISTORICAL EVENTS</span>
+            </summary>
+            <div class="dossier-body">
+              <ul id="resHistEvents" class="lore-list"></ul>
+              <div class="lore-note">
+                <strong>Known Legends:</strong> <span id="resLegends">—</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="dossier-card">
+            <summary class="dossier-summary">
+              <span class="summary-title">❖ HIDDEN SECRET &amp; TRAITS</span>
+            </summary>
+            <div class="dossier-body">
+              <div class="secret-box">
+                <span class="secret-label">HIDDEN SECRET</span>
+                <p id="resSecret">—</p>
+              </div>
+              <div class="lore-note">
+                <strong>Special Characteristics:</strong> <span id="resSpecialChar">—</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="result-actions no-print">
+          <button type="button" id="generateAgainBtn" class="btn btn-primary">◆ GENERATE AGAIN</button>
+          <button type="button" id="saveRelicBtn" class="btn btn-secondary">SAVE RELIC</button>
+          <button type="button" id="exportPngBtn" class="btn btn-secondary">EXPORT PNG</button>
+          <button type="button" id="printPdfBtn" class="btn btn-secondary">PRINT / SAVE PDF</button>
+          <button type="button" id="copyProfileBtn" class="btn btn-ghost">COPY PROFILE</button>
+        </div>
+
+        <!-- Print-Only Branding Footer -->
+        <div class="print-only-footer">
+          <span>RNGHUB · RELIC RNG v1.0.0</span>
+          <span>STARLESS STUDIO // CONTZ104</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Vault & History Section -->
+    <section id="vaultSection" class="pixel-panel archive-panel no-print" aria-label="Saved Relics and History">
+      <div class="panel-head">
+        <div class="tab-bar" role="tablist">
+          <button type="button" id="tabSavedBtn" class="tab-btn is-active" role="tab">
+            SAVED RELICS (<span id="savedCount">0</span>)
+          </button>
+          <button type="button" id="tabHistoryBtn" class="tab-btn" role="tab">
+            GENERATION HISTORY (<span id="historyCount">0</span>)
+          </button>
+        </div>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger btn-xs hidden">CLEAR HISTORY</button>
+      </div>
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>RNGHUB · RELIC RNG v1.0.0</span>
+    <span class="sep">◆</span>
+    <span>DEV: CONTZ104</span>
+    <span class="sep">◆</span>
+    <span>STARLESS STUDIO</span>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/data-loader.js?v=1.0.9"></script>
+  <script src="js/storage.js?v=1.0.9"></script>
+  <script src="js/generator.js?v=1.0.9"></script>
+  <script src="js/image-generator.js?v=1.0.9"></script>
+  <script src="js/export.js?v=1.0.9"></script>
+  <script src="js/app.js?v=1.0.9"></script>
+</body>
+</html>

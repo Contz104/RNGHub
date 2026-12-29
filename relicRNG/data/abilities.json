@@ -1,0 +1,196 @@
+{
+  "abilities": [
+    {
+      "name": "Cinder Cleave",
+      "classification": "Active Offensive",
+      "elements": ["Fire", "Lightning", "Neutral"],
+      "tags": ["offensive", "martial", "elemental"],
+      "description": "Channels superheated sparks along the relic's edge to unleash a sweeping thermal arc.",
+      "effect": "Ignites nearby targets with searing elemental resonance for 6 seconds."
+    },
+    {
+      "name": "Tidal Aegis",
+      "classification": "Active Defensive",
+      "elements": ["Water", "Ice", "Neutral", "Light"],
+      "tags": ["defensive", "ward", "support"],
+      "description": "Conjures a revolving veil of condensed mist that absorbs and disperses incoming force.",
+      "effect": "Reduces incoming impact damage and cools unstable magical surges."
+    },
+    {
+      "name": "Gale Step",
+      "classification": "Active Utility",
+      "elements": ["Wind", "Lightning", "Space", "Neutral"],
+      "tags": ["utility", "martial", "planar"],
+      "description": "Compresses surrounding air currents to propel the bearer across short distances effortlessly.",
+      "effect": "Grants a burst of weightless agility and negates difficult terrain."
+    },
+    {
+      "name": "Stoneheart Bastion",
+      "classification": "Passive Defensive",
+      "elements": ["Earth", "Nature", "Neutral"],
+      "tags": ["defensive", "ward", "passive"],
+      "description": "Anchors the bearer's stance with the unyielding stillness of ancient bedrock.",
+      "effect": "Prevents knockback and steadily reinforces the relic's physical integrity."
+    },
+    {
+      "name": "Tempest Surge",
+      "classification": "Active Elemental",
+      "elements": ["Lightning", "Wind", "Arcane"],
+      "tags": ["elemental", "offensive", "energy"],
+      "description": "Discharges stored atmospheric charge in branching arcs toward the closest threats.",
+      "effect": "Briefly disrupts enemy spellcasting and recharges adjacent conduits."
+    },
+    {
+      "name": "Glacial Seal",
+      "classification": "Active Control",
+      "elements": ["Ice", "Water", "Time"],
+      "tags": ["control", "defensive", "elemental"],
+      "description": "Projects a lattice of translucent frost rings that lock motion in crystalline silence.",
+      "effect": "Slows hostile advances and stabilizes volatile ambient magic."
+    },
+    {
+      "name": "Dawnward Halo",
+      "classification": "Passive Aura",
+      "elements": ["Light", "Nature", "Neutral"],
+      "tags": ["aura", "support", "ward"],
+      "description": "Emits a steady golden radiance that clears illusion fog and calms shaken allies.",
+      "effect": "Reveals concealed enchantments and shields bearers against corruption."
+    },
+    {
+      "name": "Umbral Shroud",
+      "classification": "Active Stealth",
+      "elements": ["Darkness", "Void", "Soul"],
+      "tags": ["shadow", "illusion", "utility"],
+      "description": "Folds dim ambient shadows around the wielder like a silent cloak.",
+      "effect": "Masks magical signatures and conceals footsteps in low light."
+    },
+    {
+      "name": "Glyph Resonance",
+      "classification": "Passive Arcane",
+      "elements": ["Arcane", "Time", "Space", "Neutral"],
+      "tags": ["arcane", "passive", "knowledge"],
+      "description": "Translates ambient ley-line vibrations into clear geometric patterns visible to the bearer.",
+      "effect": "Improves spell focus efficiency and highlights hidden runic locks."
+    },
+    {
+      "name": "Verdant Renewal",
+      "classification": "Active Support",
+      "elements": ["Nature", "Water", "Light"],
+      "tags": ["support", "aura", "passive"],
+      "description": "Awakens dormant vitality in soil and spirit alike through gentle harmonic pulses.",
+      "effect": "Gradually restores stamina and mends minor fatigue among nearby companions."
+    },
+    {
+      "name": "Crimson Tithe",
+      "classification": "Active Pact",
+      "elements": ["Blood", "Darkness", "Soul"],
+      "tags": ["curse", "offensive", "energy"],
+      "description": "Draws upon fierce inner resolve to amplify arcane strikes at a taxing cost.",
+      "effect": "Temporarily surges Magical Power while slightly elevating Corruption."
+    },
+    {
+      "name": "Echo of Elders",
+      "classification": "Active Knowledge",
+      "elements": ["Soul", "Light", "Arcane", "Time"],
+      "tags": ["soul", "knowledge", "support"],
+      "description": "Summons brief whispered counsel from the relic's imprinted ancestral memory.",
+      "effect": "Grants sudden insight into forgotten languages, traps, or ancient history."
+    },
+    {
+      "name": "Hourglass Drift",
+      "classification": "Active Temporal",
+      "elements": ["Time", "Arcane", "Space"],
+      "tags": ["control", "planar", "utility"],
+      "description": "Stretches a single heartbeat into a calm pocket of suspended perception.",
+      "effect": "Allows split-second course corrections during perilous encounters."
+    },
+    {
+      "name": "Astral Fold",
+      "classification": "Active Planar",
+      "elements": ["Space", "Void", "Arcane"],
+      "tags": ["planar", "utility", "control"],
+      "description": "Bends local geometry to bridge two visible vantage points through a brief starlit seam.",
+      "effect": "Enables short-range spatial blinking and safe vault traversal."
+    },
+    {
+      "name": "Null Horizon",
+      "classification": "Active Singularity",
+      "elements": ["Void", "Darkness", "Space"],
+      "tags": ["control", "offensive", "curse"],
+      "description": "Creates a hushed sphere where stray enchantments unravel into harmless stardust.",
+      "effect": "Cancels nearby hostile wards but taxes the relic's Stability."
+    },
+    {
+      "name": "Sovereign Decree",
+      "classification": "Active Command",
+      "elements": ["Light", "Fire", "Neutral", "Soul"],
+      "tags": ["command", "aura", "support"],
+      "description": "Projects unmistakable royal presence that rallies wavering allies in dark hours.",
+      "effect": "Bolsters morale and amplifies diplomatic influence across gatherings."
+    },
+    {
+      "name": "Phantom Cadence",
+      "classification": "Active Illusion",
+      "elements": ["Wind", "Darkness", "Arcane", "Soul"],
+      "tags": ["illusion", "aura", "support"],
+      "description": "Weaves melodic ripples that soothe hostile beasts or misdirect watchful sentries.",
+      "effect": "Creates resonant auditory mirages up to forty paces away."
+    },
+    {
+      "name": "Keystone Unbinding",
+      "classification": "Active Utility",
+      "elements": ["Arcane", "Space", "Time", "Neutral"],
+      "tags": ["utility", "knowledge", "planar"],
+      "description": "Aligns internal tumblers and runic wards to coax sealed thresholds open.",
+      "effect": "Unlocks ancient mechanisms without triggering protective traps."
+    },
+    {
+      "name": "Aether Capacitor",
+      "classification": "Passive Energy",
+      "elements": ["Lightning", "Arcane", "Fire", "Ice", "Neutral"],
+      "tags": ["energy", "passive", "elemental"],
+      "description": "Quietly harvests residual moonlight and ley-line static whenever the relic rests.",
+      "effect": "Maintains a deep reserve of ready energy for prolonged expeditions."
+    },
+    {
+      "name": "Mirage Visage",
+      "classification": "Passive Illusion",
+      "elements": ["Darkness", "Arcane", "Wind", "Soul"],
+      "tags": ["illusion", "shadow", "passive"],
+      "description": "Subtly blurs the bearer's silhouette in peripheral vision and reflective surfaces.",
+      "effect": "Makes tracking or scrying the wielder remarkably difficult."
+    },
+    {
+      "name": "Sanctuary Pulse",
+      "classification": "Active Ward",
+      "elements": ["Light", "Earth", "Water", "Nature"],
+      "tags": ["ward", "defensive", "support"],
+      "description": "Traces a luminous circular perimeter on the ground that turns away restless spirits.",
+      "effect": "Establishes a peaceful camp ward lasting until sunrise."
+    },
+    {
+      "name": "Runebreaker Strike",
+      "classification": "Active Martial",
+      "elements": ["Earth", "Fire", "Void", "Neutral"],
+      "tags": ["martial", "offensive", "curse"],
+      "description": "Concentrates kinetic force into a single resonant impact aimed at enchanted barriers.",
+      "effect": "Shatters brittle constructs and weakens fortified magical shields."
+    },
+    {
+      "name": "Starlight Compass",
+      "classification": "Passive Wayfinding",
+      "elements": ["Light", "Space", "Wind", "Neutral"],
+      "tags": ["utility", "knowledge", "planar"],
+      "description": "Hums softly whenever oriented toward hidden sanctuaries, clean water, or ancient ruins.",
+      "effect": "Prevents the bearer from losing direction inside labyrinths or fog."
+    },
+    {
+      "name": "Whispered Hex",
+      "classification": "Passive Curse",
+      "elements": ["Darkness", "Blood", "Void", "Soul"],
+      "tags": ["curse", "shadow", "control"],
+      "description": "Radiates an unsettling chill that makes deceitful onlookers stumble over their own words.",
+      "effect": "Unnerves adversaries while demanding strong willpower from the bearer."
+    }
+  ]
+}

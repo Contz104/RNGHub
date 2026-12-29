@@ -4,7 +4,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** 1.0.0 (Phase 8 — 7 Generators Available)
+- **Version:** 1.0.0 (Phase 9 — 8 Generators Available)
 - **Hosting:** GitHub Pages ([https://contz104.github.io/RNGHub/](https://contz104.github.io/RNGHub/))
 - **Target Cost:** RM0 (Free-First)
 
@@ -21,7 +21,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 | 5 | **CREATURE RNG** | Fantasy Creature | **Available** | [Open CREATURE RNG](https://contz104.github.io/RNGHub/creatureRNG/) (`creatureRNG/index.html`) | [creatureRNG/README.md](creatureRNG/README.md) |
 | 6 | **ADVENTURER RNG** | Character Generator | **Available** | [Open ADVENTURER RNG](https://contz104.github.io/RNGHub/adventurerRNG/) (`adventurerRNG/index.html`) | [adventurerRNG/README.md](adventurerRNG/README.md) |
 | 7 | **LIFE RNG** | Life Scenario | **Available** | [Open LIFE RNG](https://contz104.github.io/RNGHub/lifeRNG/) (`lifeRNG/index.html`) | [lifeRNG/README.md](lifeRNG/README.md) |
-| 8 | **RELIC RNG** | Artifact Generator | Coming Soon | Planned (`relicRNG/`) | — |
+| 8 | **RELIC RNG** | Artifact Generator | **Available** | [Open RELIC RNG](https://contz104.github.io/RNGHub/relicRNG/) (`relicRNG/index.html`) | [relicRNG/README.md](relicRNG/README.md) |
 | 9 | **GUILD RNG** | Organization Generator | Coming Soon | Planned (`guildRNG/`) | — |
 
 ### About the Available Generators
@@ -32,6 +32,7 @@ A unified retro pixel-art collection platform bringing **nine independent RNG ge
 - **CREATURE RNG** ([README](creatureRNG/README.md)): Fantasy bestiary generator with 16 creature families, 15 elements (dual-element support), 7 rarity tiers + Rarity Hunt mode, 8 stats, relationships, lore, AI pixel-art creature sprites, and collectible PNG/PDF card export.
 - **ADVENTURER RNG** ([README](adventurerRNG/README.md)): Fantasy adventurer generator with 16 races, 20 classes, compatible equipment, 3–5 abilities, 9 stats, independent F–SSS ranks, adventure history, guilds, AI pixel-art portraits, and collectible PNG/PDF card export.
 - **LIFE RNG** ([README](lifeRNG/README.md)): Alternative-life story generator with 10 family backgrounds, 15 study fields + self-taught/apprenticeship paths, 15 career industries, chronological 8–15 event timelines, social relationships, 8 personality stats, 12 life outcomes, 5 generation modes (including Custom Life), AI pixel-art life scenes, and collectible PNG/PDF chronicle card export.
+- **RELIC RNG** ([README](relicRNG/README.md)): Fantasy magical artifact generator with 20 relic types, 16 magical elements, 7 weighted rarity tiers (40% Common to 1% Divine), 5 generation modes (including Rarity Hunt & Custom Relic), 7 attributes, matched abilities, rich origin/lore/secrets, AI pixel-art artifact illustrations, and collectible PNG/PDF card export.
 
 ---
 
@@ -81,7 +82,11 @@ projectRNG/
 │   ├── index.html
 │   ├── README.md
 │   └── css/, js/, data/, assets/
-└── lifeRNG/                    # Standalone LIFE RNG v1.0.0
+├── lifeRNG/                    # Standalone LIFE RNG v1.0.0
+│   ├── index.html
+│   ├── README.md
+│   └── css/, js/, data/, assets/
+└── relicRNG/                   # Standalone RELIC RNG v1.0.0
     ├── index.html
     ├── README.md
     └── css/, js/, data/, assets/
@@ -113,3 +118,4 @@ python -m http.server 8000
 - **CREATURE RNG:** `http://localhost:8000/creatureRNG/`
 - **ADVENTURER RNG:** `http://localhost:8000/adventurerRNG/`
 - **LIFE RNG:** `http://localhost:8000/lifeRNG/`
+- **RELIC RNG:** `http://localhost:8000/relicRNG/`

@@ -1,0 +1,93 @@
+{
+  "origins": [
+    "Sunken Kingdom of Thaloria",
+    "Starless Observatory Spire",
+    "Ashen Forges of Khaz-Dorum",
+    "Crystalline Sanctum of Aethel",
+    "Floating Citadels of Vaelis",
+    "Whispering Canopy of Sylvanor",
+    "Obsidian Vaults of Umbrath",
+    "Sun-Buried Dunes of Solmaria",
+    "Frozen Archives of Frosthaven",
+    "Timeless Crossroads of the Veil",
+    "Lost Empire of Aurelion",
+    "Moonlit Guildhalls of Ravencrest"
+  ],
+  "eras": [
+    "Age of First Embers (Over 3,000 years ago)",
+    "Era of Twin Moons (~2,100 years ago)",
+    "Golden Dynasty of the Sky-Kings (~1,450 years ago)",
+    "The Long Eclipse (~980 years ago)",
+    "Age of Shattered Crowns (~640 years ago)",
+    "Guild Concordat Era (~320 years ago)",
+    "Twilight Reformation (~180 years ago)",
+    "Uncharted Pre-Mythic Epoch (Age Unknown)"
+  ],
+  "creators": [
+    "Arch-Artificer Veylan the Blind",
+    "High Enchanter Seraphina of Aethel",
+    "Master Runesmith Borin Ironquill",
+    "The Conclave of Seven Starwatchers",
+    "Forgotten Sovereign Orin of Valdoria",
+    "Circle of the Verdant Root",
+    "A nameless apprentice who vanished the night it awakened",
+    "Clockwork Sage Kaelen of the Horizon",
+    "Order of the Silent Lantern",
+    "Ember-Weaver Lyra of the Cinder Peaks"
+  ],
+  "purposes": [
+    "to seal a widening rift during an ancient cataclysm",
+    "to serve as a ceremonial pledge of peace between rival realms",
+    "to guide explorers safely across uncharted astral seas",
+    "to preserve a dying library's wisdom in crystalline form",
+    "to protect a frontier citadel through an endless winter siege",
+    "to crown rightful stewards and expose treacherous counsel",
+    "to balance volatile ley-lines beneath a great capital city",
+    "to commemorate a legendary expedition that never returned",
+    "to test the discipline and compassion of future bearers",
+    "for an experimental ritual whose true goal was erased from history"
+  ],
+  "discoveryLocations": [
+    "a flooded reliquary beneath an abandoned lighthouse",
+    "a sealed basalt vault exposed after a mountain landslide",
+    "the dusty cellar of a centuries-old cartographer's shop",
+    "the tangled roots of a petrified elder tree",
+    "a sunken merchant galley resting off the Sapphire Shoals",
+    "a hidden chamber behind a collapsed observatory dome",
+    "an unmarked traveler's chest auctioned at a twilight bazaar",
+    "a crystal cavern illuminated only during lunar eclipses",
+    "the frost-locked watchtower of a forgotten border pass",
+    "the ruined amphitheater of a vanished desert dynasty"
+  ],
+  "statuses": [
+    "Dormant — Awaits Attunement",
+    "Awakened — Actively Resonating",
+    "Sealed in Arcane Containment",
+    "Recently Unearthed",
+    "Held by Private Collector",
+    "Lost in Rumor & Legend",
+    "Fractured — Slowly Self-Mending",
+    "Guarded by Sanctuary Keepers"
+  ],
+  "classifications": [
+    "Tier-I Curio",
+    "Arcane Instrument",
+    "Reliquary Grade",
+    "Sovereign Heirloom",
+    "Restricted Vault Asset",
+    "Mythic Singularity",
+    "Celestial Testament"
+  ],
+  "specialCharacteristics": [
+    "Hums a quiet minor chord whenever twilight falls.",
+    "Remains pleasantly cool to the touch even beside open forge fires.",
+    "Casts faint geometric star patterns onto nearby stone walls.",
+    "Gently turns its primary face toward the nearest source of ancient magic.",
+    "Never collects dust, rust, or moss regardless of how long it lies buried.",
+    "Feels lighter in the hands of someone acting without greed.",
+    "Leaves delicate shimmering motes hanging in the air when moved swiftly.",
+    "Displays shifting miniature runes that rearrange every new moon.",
+    "Softly warms when its bearer speaks an honest oath.",
+    "Produces no shadow under candlelight, only a faint gilded outline."
+  ]
+}

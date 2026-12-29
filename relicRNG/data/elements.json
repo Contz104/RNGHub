@@ -1,0 +1,116 @@
+{
+  "elements": [
+    {
+      "name": "Fire",
+      "color": "#f97316",
+      "aura": "flickering amber flames and drifting cinder embers",
+      "loreTrait": "forged in volcanic crucibles and solar pyres",
+      "statMod": { "magicalPower": 8, "energy": 8, "stability": -4, "corruption": 2 }
+    },
+    {
+      "name": "Water",
+      "color": "#38bdf8",
+      "aura": "shimmering tidal mist and suspended azure droplets",
+      "loreTrait": "quenched in deep abyssal springs beneath sunken temples",
+      "statMod": { "stability": 10, "energy": 6, "durability": 4, "corruption": -4 }
+    },
+    {
+      "name": "Wind",
+      "color": "#a7f3d0",
+      "aura": "swirling silver gale ribbons and weightless dust motes",
+      "loreTrait": "shaped atop sky-piercing spires where tempests never cease",
+      "statMod": { "energy": 8, "stability": 4, "potential": 8, "durability": -4 }
+    },
+    {
+      "name": "Earth",
+      "color": "#d97706",
+      "aura": "floating basalt shards and warm bronze mineral veins",
+      "loreTrait": "carved from the bedrock of primordial mountain roots",
+      "statMod": { "durability": 14, "stability": 10, "energy": -2, "corruption": -4 }
+    },
+    {
+      "name": "Lightning",
+      "color": "#facc15",
+      "aura": "crackling golden-cyan static arcs dancing around its edges",
+      "loreTrait": "struck by a hundred storms atop an iron monolith",
+      "statMod": { "magicalPower": 10, "energy": 12, "stability": -8, "potential": 6 }
+    },
+    {
+      "name": "Ice",
+      "color": "#7dd3fc",
+      "aura": "crystalline frost rime and drifting glacial prism vapour",
+      "loreTrait": "preserved within an eternal glacier since the frost age",
+      "statMod": { "durability": 8, "stability": 8, "magicalPower": 6, "corruption": -2 }
+    },
+    {
+      "name": "Light",
+      "color": "#fde68a",
+      "aura": "warm golden sunbeams and gentle luminous halo motes",
+      "loreTrait": "blessed in high sanctuary halls to push back long winters",
+      "statMod": { "influence": 10, "stability": 10, "corruption": -14, "magicalPower": 6 }
+    },
+    {
+      "name": "Darkness",
+      "color": "#8b5cf6",
+      "aura": "velvet umbra smoke and quiet violet eclipse sparks",
+      "loreTrait": "crafted in moonless vaults by watchers of the night",
+      "statMod": { "magicalPower": 10, "influence": 8, "corruption": 12, "stability": -4 }
+    },
+    {
+      "name": "Arcane",
+      "color": "#c084fc",
+      "aura": "orbiting luminous amethyst glyph rings and mana dust",
+      "loreTrait": "inscribed by archmages seeking pure geometric resonance",
+      "statMod": { "magicalPower": 12, "energy": 10, "potential": 10, "durability": -2 }
+    },
+    {
+      "name": "Nature",
+      "color": "#4ade80",
+      "aura": "emerald bioluminescent leaves and drifting golden pollen",
+      "loreTrait": "grown over centuries inside the heartwood of a world-tree",
+      "statMod": { "stability": 10, "durability": 6, "corruption": -10, "potential": 8 }
+    },
+    {
+      "name": "Blood",
+      "color": "#ef4444",
+      "aura": "deep ruby crimson mist and pulsing scarlet rune filaments",
+      "loreTrait": "bound through ancient vitality pacts during desperate sieges",
+      "statMod": { "magicalPower": 12, "energy": 10, "corruption": 18, "stability": -10 }
+    },
+    {
+      "name": "Soul",
+      "color": "#67e8f9",
+      "aura": "pale teal spirit wisps and whispering memory lantern light",
+      "loreTrait": "resonating with the preserved wisdom of forgotten guardians",
+      "statMod": { "influence": 10, "potential": 10, "energy": 8, "corruption": 4 }
+    },
+    {
+      "name": "Time",
+      "color": "#e5c07b",
+      "aura": "suspended golden sand grains and rotating clockwork runes",
+      "loreTrait": "assembled inside an observatory built outside mortal hours",
+      "statMod": { "potential": 14, "magicalPower": 10, "stability": -8, "influence": 8 }
+    },
+    {
+      "name": "Space",
+      "color": "#818cf8",
+      "aura": "indigo starfield ripples and bent translucent prism rings",
+      "loreTrait": "distilled from fallen meteoric glass and astral rift edges",
+      "statMod": { "potential": 12, "energy": 12, "stability": -6, "magicalPower": 8 }
+    },
+    {
+      "name": "Void",
+      "color": "#a855f7",
+      "aura": "starless ink-black refraction ringed by pale magenta lightning",
+      "loreTrait": "recovered from the quiet boundary where realities thin",
+      "statMod": { "magicalPower": 14, "potential": 14, "corruption": 16, "stability": -12 }
+    },
+    {
+      "name": "Neutral",
+      "color": "#cbd5e1",
+      "aura": "clean silver shimmer and steady crystalline harmonic hum",
+      "loreTrait": "tempered for pure versatility without elemental bias",
+      "statMod": { "stability": 14, "durability": 10, "corruption": -6, "potential": 6 }
+    }
+  ]
+}

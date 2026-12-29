@@ -1,0 +1,44 @@
+{
+  "prefixes": [
+    "Ashen", "Astral", "Aurelian", "Blighted", "Celestial", "Chronos",
+    "Cinder", "Crimson", "Crystalline", "Dawnforged", "Duskbound", "Ebon",
+    "Eclipse", "Eldritch", "Ember", "Ethereal", "Fabled", "Forgotten",
+    "Frostbound", "Gilded", "Gloom", "Hallowed", "Hollow", "Ironbound",
+    "Lunar", "Moonlit", "Nether", "Obsidian", "Omen", "Primal",
+    "Radiant", "Runebound", "Shattered", "Silent", "Silvered", "Solar",
+    "Starless", "Stormforged", "Sunken", "Tempest", "Twilight", "Umbral",
+    "Veiled", "Verdant", "Voidtouched", "Whispering"
+  ],
+  "cores": [
+    "Aegis", "Aether", "Altar", "Anchor", "Apex", "Arbiter",
+    "Bastion", "Beacon", "Brand", "Chalice", "Chime", "Cipher",
+    "Covenant", "Crest", "Diadem", "Echo", "Edge", "Emblem",
+    "Fable", "Fang", "Flame", "Gaze", "Grimoire", "Heart",
+    "Herald", "Keystone", "Loom", "Mandate", "Mirror", "Oath",
+    "Oracle", "Pact", "Prism", "Reliquary", "Scepter", "Seal",
+    "Shard", "Sigil", "Spire", "Talisman", "Throne", "Vanguard",
+    "Vessel", "Vow", "Warden", "Whisper"
+  ],
+  "epithets": [
+    "of the First Dawn",
+    "of Starless Skies",
+    "of the Sunken Spire",
+    "of Broken Oaths",
+    "of the Silent Sovereign",
+    "of Endless Twilight",
+    "of the Hollow Vault",
+    "of Forgotten Kings",
+    "of the Astral Loom",
+    "of Whispering Ash",
+    "of the Crimson Tide",
+    "of Frozen Eternity",
+    "of the Shattered Moon",
+    "of Ancient Echoes",
+    "of the Obsidian Gate",
+    "of Radiant Memory",
+    "of the Shifting Veil",
+    "of Unbroken Will",
+    "of the Golden Horizon",
+    "of the Abyssal Watch"
+  ]
+}

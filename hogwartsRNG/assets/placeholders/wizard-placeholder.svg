@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="crispEdges">
+  <!-- HOGWARTS RNG Pixel-Art Wizard Scholar Placeholder -->
+  <rect width="256" height="256" fill="#080A16"/>
+  <rect x="8" y="8" width="240" height="240" fill="#12152B" stroke="#D4AF37" stroke-width="4"/>
+  <rect x="16" y="16" width="224" height="224" fill="none" stroke="#4A3473" stroke-width="2"/>
+  <!-- Castle Night Stars & Crescent Moon -->
+  <rect x="34" y="34" width="16" height="16" fill="#F5D76E"/>
+  <rect x="42" y="34" width="10" height="12" fill="#12152B"/>
+  <rect x="208" y="40" width="6" height="6" fill="#F5D76E"/>
+  <rect x="192" y="62" width="4" height="4" fill="#C084FC"/>
+  <rect x="48" y="84" width="4" height="4" fill="#38BDF8"/>
+  <!-- Pointed Wizard Hat -->
+  <rect x="120" y="28" width="16" height="14" fill="#4C2E7A"/>
+  <rect x="108" y="42" width="40" height="18" fill="#3E2A63"/>
+  <rect x="92" y="60" width="72" height="20" fill="#2E1A47"/>
+  <rect x="84" y="80" width="88" height="10" fill="#D4AF37"/>
+  <rect x="56" y="90" width="144" height="14" fill="#231838"/>
+  <!-- Scholar Silhouette & Glowing Eyes -->
+  <rect x="88" y="104" width="80" height="52" fill="#1C172B"/>
+  <rect x="104" y="122" width="12" height="12" fill="#F5D76E"/>
+  <rect x="140" y="122" width="12" height="12" fill="#F5D76E"/>
+  <!-- Castle Robes & House Scarf -->
+  <rect x="64" y="156" width="128" height="64" fill="#1E1B3A"/>
+  <rect x="96" y="156" width="64" height="18" fill="#D4AF37"/>
+  <rect x="108" y="156" width="16" height="18" fill="#7C3AED"/>
+  <rect x="136" y="156" width="16" height="18" fill="#7C3AED"/>
+  <!-- Floating Wand Spark -->
+  <rect x="196" y="138" width="8" height="52" fill="#8B5A2B"/>
+  <rect x="194" y="124" width="12" height="12" fill="#38BDF8"/>
+  <rect x="198" y="128" width="4" height="4" fill="#FFFFFF"/>
+  <!-- Bottom Caption -->
+  <text x="128" y="238" text-anchor="middle" fill="#F5D76E" font-family="monospace" font-size="11" font-weight="bold">WIZARD SCHOLAR PLACEHOLDER</text>
+</svg>

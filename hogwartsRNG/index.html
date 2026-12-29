@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOGWARTS RNG — Discover Your Magical Identity | RNGHub</title>
+  <meta name="description" content="HOGWARTS RNG is an unofficial fan-made wizarding-school fantasy character, house, wand, Patronus, spell & creature generator inside RNGHub by CONTZ104 / STARLESS STUDIO." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/hogwarts-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body data-theme="castle-midnight">
+  <!-- TOP NAVIGATION (9 SECTIONS + RNGHUB LINK) -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#dashboardSection" class="brand-link">
+        <img src="assets/icons/hogwarts-icon.svg" alt="HOGWARTS RNG Icon" class="brand-icon" width="36" height="36" />
+        <div>
+          <span class="brand-title">HOGWARTS RNG</span>
+          <span class="brand-sub">STARLESS STUDIO // UNOFFICIAL FAN-MADE</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="HOGWARTS RNG navigation">
+        <a href="#dashboardSection">Dashboard</a>
+        <a href="#wizardSection">Wizard Generator</a>
+        <a href="#houseSection">House Sorting</a>
+        <a href="#wandSection">Wand Generator</a>
+        <a href="#patronusSection">Patronus</a>
+        <a href="#spellSection">Spells</a>
+        <a href="#creatureSection">Creatures</a>
+        <a href="#archiveSection">Wizard Archive</a>
+        <a href="#settingsSection">Settings</a>
+        <a href="../RNGHub/index.html" class="hub-back-link">&larr; RNGHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. MAIN DASHBOARD -->
+    <section id="dashboardSection" class="hero-panel no-print">
+      <div class="hero-badge">RNGHUB GENERATOR #21 &middot; PHASE 23 &middot; UNOFFICIAL FAN-MADE PROJECT</div>
+      <h1 class="hero-title">HOGWARTS RNG</h1>
+      <p class="hero-tagline">Discover Your Magical Identity.</p>
+      <p class="hero-desc">
+        Step into a pixel-art wizarding-school student terminal. Generate complete fictional student profiles,
+        House Sorting results, bespoke wands, luminous Patronuses, original spells, magical creatures,
+        and school-year chronicles—with local Wizard Archive JSON backup, free AI pixel art, and PNG / PDF exports.
+      </p>
+      <p class="fan-disclaimer">
+        <strong>Unofficial Fan-Made Notice:</strong> Inspired by the wizarding-school fantasy genre with 100% original
+        descriptions, spells, creatures, and lore. No official affiliation with any publisher, studio, or franchise.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="btnDashComplete" class="btn btn-gold">GENERATE COMPLETE WIZARD</button>
+        <a href="#houseSection" class="btn btn-primary">HOUSE SORTING</a>
+        <a href="#wandSection" class="btn btn-secondary">WAND GENERATOR</a>
+        <a href="#patronusSection" class="btn btn-secondary">PATRONUS</a>
+        <a href="#spellSection" class="btn btn-ghost">SPELLS</a>
+        <a href="#creatureSection" class="btn btn-ghost">CREATURES</a>
+        <a href="#archiveSection" class="btn btn-emerald">WIZARD ARCHIVE</a>
+      </div>
+
+      <div class="recent-wrap">
+        <h2 class="recent-heading">RECENTLY GENERATED PROFILES</h2>
+        <div id="recentProfilesGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- STATUS BANNER -->
+    <div id="statusMessage" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+    <!-- 2. COMPLETE WIZARD PROFILE & STUDENT GENERATOR -->
+    <section id="wizardSection" class="panel house-framed">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">COMPLETE WIZARD PROFILE &amp; STUDENT GENERATOR</h2>
+          <p class="panel-sub">Combines Student Identity, House, Wand, Patronus, Favourite Spell, Companion Creature &amp; School Life—reroll any section independently.</p>
+        </div>
+        <span class="pixel-tag">7 COMBINED MODULES</span>
+      </div>
+
+      <div class="controls-grid no-print">
+        <div class="control-group">
+          <label for="wizardGenderFilter">Gender Presentation</label>
+          <select id="wizardGenderFilter" class="input-ctrl">
+            <option value="Gender-Neutral" selected>Gender-Neutral</option>
+            <option value="Random">Random Presentation</option>
+            <option value="Feminine">Feminine</option>
+            <option value="Masculine">Masculine</option>
+            <option value="Non-Binary">Non-Binary</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="wizardHeritageFilter">Magical Heritage</label>
+          <select id="wizardHeritageFilter" class="input-ctrl"></select>
+        </div>
+        <div class="control-group">
+          <label for="wizardRankFilter">Student Rank</label>
+          <select id="wizardRankFilter" class="input-ctrl"></select>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" id="btnGenerateComplete" class="btn btn-gold">GENERATE COMPLETE WIZARD</button>
+        <button type="button" id="btnGenerateAnother" class="btn btn-primary">GENERATE ANOTHER WIZARD</button>
+        <button type="button" id="btnSaveComplete" class="btn btn-emerald">SAVE COMPLETE PROFILE</button>
+        <button type="button" id="btnSaveWizardOnly" class="btn btn-secondary">SAVE STUDENT ONLY</button>
+        <button type="button" id="btnCopyComplete" class="btn btn-ghost">COPY PROFILE</button>
+      </div>
+
+      <div class="sub-action-bar no-print">
+        <span class="sub-action-label">REROLL INDIVIDUAL SECTION:</span>
+        <button type="button" id="btnRerollStudent" class="btn btn-xs btn-ghost">Student Identity</button>
+        <button type="button" id="btnRerollCompHouse" class="btn btn-xs btn-ghost">House</button>
+        <button type="button" id="btnRerollCompWand" class="btn btn-xs btn-ghost">Wand</button>
+        <button type="button" id="btnRerollCompPatronus" class="btn btn-xs btn-ghost">Patronus</button>
+        <button type="button" id="btnRerollCompSpell" class="btn btn-xs btn-ghost">Spell</button>
+        <button type="button" id="btnRerollCompCreature" class="btn btn-xs btn-ghost">Companion</button>
+        <button type="button" id="btnRerollCompSchool" class="btn btn-xs btn-ghost">School Life</button>
+      </div>
+
+      <div class="result-wrap">
+        <div class="profile-banner">
+          <div class="badge-strip">
+            <span id="completeHouseBadge" class="rarity-badge">GRYFFINDOR</span>
+            <span id="completeRankBadge" class="rank-badge">PREFECT</span>
+            <span id="completeRarityBadge" class="elem-badge">RARE</span>
+            <span id="completeIdBadge" class="id-badge">CWP-000000</span>
+          </div>
+          <h3 id="completeWizardName" class="wizard-name-heading">Summoning Student Record...</h3>
+          <p id="completeWizardSub" class="wizard-subtitle">Press GENERATE COMPLETE WIZARD to begin.</p>
+        </div>
+
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>WIZARD STUDENT PROFILE</span>
+              <span class="toggle-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="studentProfileBody" class="dossier-body"></div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary">
+              <span>HOUSE, WAND, PATRONUS &amp; COMPANION</span>
+              <span class="toggle-chip" aria-hidden="true"></span>
+            </summary>
+            <div id="completeCompanionBody" class="dossier-body"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAGICAL SCHOOL LIFE GENERATOR -->
+    <section id="schoolLifeSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGICAL SCHOOL LIFE GENERATOR</h2>
+          <p class="panel-sub">Generates a friendly fictional academic year schedule, club, rival, memorable castle moment, and year summary.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnGenSchoolYear" class="btn btn-xs btn-gold">GENERATE SCHOOL YEAR</button>
+          <button type="button" id="btnSaveSchoolLife" class="btn btn-xs btn-emerald">SAVE SCHOOL LIFE</button>
+        </div>
+      </div>
+      <div id="schoolLifeContainer"></div>
+    </section>
+
+    <!-- 3. HOUSE SORTING SYSTEM -->
+    <section id="houseSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">HOUSE SORTING SYSTEM</h2>
+          <p class="panel-sub">Discover your castle house with original fan-made portraits, traits, house history, and all four house descriptions.</p>
+        </div>
+        <div class="btn-row-tight">
+          <button type="button" id="btnSortHouse" class="btn btn-xs btn-gold">RANDOM HOUSE SORTING</button>
+          <button type="button" id="btnSortHouseAgain" class="btn btn-xs btn-primary">GENERATE AGAIN</button>
+          <button type="button" id="btnSaveHouse" class="btn btn-xs btn-emerald">SAVE HOUSE RESULT</button>
+          <button type="button" id="btnToggleAllHouses" class="btn btn-xs btn-ghost">VIEW ALL 4 HOUSES</button>
+        </div>
+      </div>
+
+      <div id="houseResultCard"></div>
+
+      <div class="history-strip">
+        <span class="lock-bar-label">HOUSE HISTORY:</span>
+        <div id="houseHistoryList" class="badge-strip"></div>
+      </div>
+
+      <div id="allHousesWrap" class="hidden" style="margin-top:14px">
+        <h3 class="recent-heading">ALL FOUR CASTLE HOUSES (ORIGINAL FAN-MADE SUMMARIES)</h3>
+        <div id="allHousesGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. WAND GENERATOR -->
+    <section id="wandSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WAND GENERATOR</h2>
+          <p class="panel-sub">Craft bespoke wands with partial Wood, Core, and Appearance rerolls that preserve every other attribute.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="wandWoodFilter" class="input-ctrl input-sm"></select>
+          <select id="wandCoreFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenWand" class="btn btn-xs btn-gold">GENERATE WAND</button>
+        </div>
+      </div>
+
+      <div class="btn-row-tight" style="margin-bottom:14px">
+        <button type="button" id="btnRerollWandWood" class="btn btn-xs btn-ghost">REROLL WOOD</button>
+        <button type="button" id="btnRerollWandCore" class="btn btn-xs btn-ghost">REROLL CORE</button>
+        <button type="button" id="btnRerollWandApp" class="btn btn-xs btn-ghost">REROLL APPEARANCE</button>
+        <button type="button" id="btnSaveWand" class="btn btn-xs btn-emerald">SAVE WAND</button>
+        <button type="button" id="btnCompareWands" class="btn btn-xs btn-secondary">COMPARE WANDS</button>
+      </div>
+
+      <div id="wandResultCard"></div>
+      <div id="wandCompareBox" style="margin-top:14px"></div>
+    </section>
+
+    <!-- 5. PATRONUS GENERATOR -->
+    <section id="patronusSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">PATRONUS GENERATOR</h2>
+          <p class="panel-sub">Conjure a silver luminous guardian with elemental symbolism, Reroll Animal, and Patronus Collection.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="patronusAnimalFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenPatronus" class="btn btn-xs btn-gold">GENERATE PATRONUS</button>
+          <button type="button" id="btnRerollPatronusAnimal" class="btn btn-xs btn-ghost">REROLL ANIMAL</button>
+          <button type="button" id="btnSavePatronus" class="btn btn-xs btn-emerald">SAVE PATRONUS</button>
+        </div>
+      </div>
+      <div id="patronusResultCard"></div>
+      <h3 class="recent-heading" style="margin-top:16px">PATRONUS COLLECTION</h3>
+      <div id="patronusCollectionList" class="cards-grid"></div>
+    </section>
+
+    <!-- 6. SPELL GENERATOR -->
+    <section id="spellSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ORIGINAL SPELL GENERATOR</h2>
+          <p class="panel-sub">Create 100% original wizarding spells across 9 categories with multi-spell batches, search/filter, and spell comparison.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="spellCategoryFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenSpell" class="btn btn-xs btn-gold">GENERATE SPELL</button>
+          <button type="button" id="btnGenMultiSpells" class="btn btn-xs btn-primary">GENERATE 5 SPELLS</button>
+          <button type="button" id="btnRerollSpellCat" class="btn btn-xs btn-ghost">REROLL CATEGORY</button>
+          <button type="button" id="btnSaveSpell" class="btn btn-xs btn-emerald">SAVE SPELL</button>
+          <button type="button" id="btnCompareSpells" class="btn btn-xs btn-secondary">COMPARE SPELLS</button>
+        </div>
+      </div>
+
+      <div id="spellResultCard"></div>
+      <div id="spellBatchList" class="cards-grid" style="margin-top:12px"></div>
+      <div id="spellCompareBox" style="margin-top:14px"></div>
+
+      <h3 class="recent-heading" style="margin-top:16px">SPELL COLLECTION</h3>
+      <div class="toolbar-row">
+        <input type="search" id="spellColSearch" class="input-ctrl" placeholder="Search saved spells..." />
+        <select id="spellColFilter" class="input-ctrl"></select>
+      </div>
+      <div id="spellCollectionList" class="cards-grid"></div>
+    </section>
+
+    <!-- 7. MAGICAL CREATURE GENERATOR -->
+    <section id="creatureSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">MAGICAL CREATURE GENERATOR</h2>
+          <p class="panel-sub">Discover original enchanted creatures across 6 fantasy categories with collection filtering and comparison.</p>
+        </div>
+        <div class="btn-row-tight">
+          <select id="creatureCategoryFilter" class="input-ctrl input-sm"></select>
+          <button type="button" id="btnGenCreature" class="btn btn-xs btn-gold">GENERATE CREATURE</button>
+          <button type="button" id="btnSaveCreature" class="btn btn-xs btn-emerald">SAVE CREATURE</button>
+          <button type="button" id="btnCompareCreatures" class="btn btn-xs btn-secondary">COMPARE CREATURES</button>
+        </div>
+      </div>
+
+      <div id="creatureResultCard"></div>
+      <div id="creatureCompareBox" style="margin-top:14px"></div>
+
+      <h3 class="recent-heading" style="margin-top:16px">CREATURE COLLECTION</h3>
+      <div class="toolbar-row">
+        <input type="search" id="creatureColSearch" class="input-ctrl" placeholder="Search saved creatures..." />
+        <select id="creatureColFilter" class="input-ctrl"></select>
+      </div>
+      <div id="creatureCollectionList" class="cards-grid"></div>
+    </section>
+
+    <!-- AI PIXEL-ART IMAGE GENERATOR -->
+    <section id="aiSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">AI PIXEL-ART IMAGE GENERATOR</h2>
+          <p class="panel-sub">Optional free Pollinations.ai Classic artwork (no API key, 45s cooldown) tailored to house, wand, Patronus, or creature. Never alters profile data.</p>
+        </div>
+        <span id="artModeBadge" class="pixel-tag">PLACEHOLDER</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="art-stage-col">
+          <div class="art-frame">
+            <img id="wizardArtImg" src="assets/placeholders/wizard-placeholder.svg" alt="Pixel-art wizard scholar portrait" />
+          </div>
+          <p id="artStatusText" class="art-status">Showing default pixel-art magical student placeholder.</p>
+
+          <div id="corsFallbackBox" class="cors-fallback hidden">
+            <strong>Direct PNG Export Blocked by Remote CORS</strong>
+            <p>Use PRINT / SAVE PDF (includes AI artwork) or export PNG using the default placeholder / local upload.</p>
+            <div class="btn-row-tight">
+              <button type="button" id="btnCorsUsePdf" class="btn btn-xs btn-gold">PRINT / SAVE PDF</button>
+              <button type="button" id="btnCorsUsePlaceholder" class="btn btn-xs btn-ghost">EXPORT PNG WITH PLACEHOLDER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-controls-col">
+          <div class="control-group">
+            <label for="aiSubjectSelect">Artwork Subject</label>
+            <select id="aiSubjectSelect" class="input-ctrl">
+              <option value="wizard" selected>Wizard Student Portrait (House + Wand + Patronus)</option>
+              <option value="wand">Bespoke Wand Illustration</option>
+              <option value="patronus">Luminous Patronus Guardian</option>
+              <option value="creature">Magical Creature Companion</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnGenAiArt" class="btn btn-gold">GENERATE IMAGE</button>
+            <button type="button" id="btnRegenAiArt" class="btn btn-primary">REGENERATE IMAGE</button>
+            <button type="button" id="btnUploadArt" class="btn btn-secondary">UPLOAD IMAGE</button>
+            <button type="button" id="btnRestoreDefaultArt" class="btn btn-ghost">RESTORE DEFAULT</button>
+            <button type="button" id="btnRemoveUpload" class="btn btn-xs btn-danger hidden">REMOVE UPLOAD</button>
+            <input type="file" id="uploadArtInput" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+          </div>
+
+          <p class="quota-note">Local Upload Quota: <strong id="uploadQuotaText">0 / 10</strong> compressed slots (isolated <code>hogwartsRNG_uploads</code>, max 5 MB).</p>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="artPromptText">AUTO-GENERATED PIXEL-ART PROMPT</label>
+              <button type="button" id="btnCopyPrompt" class="btn btn-xs btn-ghost">COPY PROMPT</button>
+            </div>
+            <textarea id="artPromptText" class="prompt-textarea" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIZARD PROFILE EXPORT (5 PNG CARDS + PARCHMENT PDF) -->
+    <section id="exportSection" class="panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2 class="panel-title">WIZARD PROFILE EXPORT (PNG CARDS &amp; PDF SHEET)</h2>
+          <p class="panel-sub">Download 900&times;1280 pixel-art PNG cards for your Wizard, House, Wand, Patronus, or Complete Profile—or print a clean parchment PDF.</p>
+        </div>
+      </div>
+
+      <div class="btn-row no-print" style="margin-bottom:16px">
+        <button type="button" id="btnExportCompletePng" class="btn btn-gold">EXPORT COMPLETE PROFILE PNG</button>
+        <button type="button" id="btnExportWizardPng" class="btn btn-primary">WIZARD IDENTITY PNG</button>
+        <button type="button" id="btnExportHousePng" class="btn btn-secondary">HOUSE CARD PNG</button>
+        <button type="button" id="btnExportWandPng" class="btn btn-secondary">WAND CARD PNG</button>
+        <button type="button" id="btnExportPatronusPng" class="btn btn-secondary">PATRONUS CARD PNG</button>
+        <button type="button" id="btnExportPdf" class="btn btn-emerald">PRINT / SAVE PDF SHEET</button>
+      </div>
+
+      <div id="printSheetPreview" class="parchment-sheet"></div>
+    </section>
+
+    <!-- 8. WIZARD ARCHIVE (ISOLATED LOCALSTORAGE + JSON EXPORT/IMPORT) -->
+    <section id="archiveSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">WIZARD ARCHIVE</h2>
+          <p class="panel-sub">Save, search, filter, sort, export JSON backup, or import validated JSON archives under isolated <code>hogwartsRNG_*</code> storage.</p>
+        </div>
+        <div class="btn-row-tight">
+          <span id="archiveCountBadge" class="pixel-tag">0 / 0 ARCHIVED</span>
+          <button type="button" id="btnExportJson" class="btn btn-xs btn-gold">EXPORT JSON</button>
+          <button type="button" id="btnImportJson" class="btn btn-xs btn-secondary">IMPORT JSON</button>
+          <button type="button" id="btnClearArchive" class="btn btn-xs btn-danger">DELETE ALL</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" class="sr-only" />
+        </div>
+      </div>
+
+      <div class="toolbar-row toolbar-3">
+        <input type="search" id="archiveSearch" class="input-ctrl" placeholder="Search name, ID, house, wood, spell..." />
+        <select id="archiveCategoryFilter" class="input-ctrl">
+          <option value="All">All Categories</option>
+          <option value="complete">Complete Wizard Profiles</option>
+          <option value="wizard">Wizard Profiles</option>
+          <option value="house">House Sorting Results</option>
+          <option value="wand">Wands</option>
+          <option value="patronus">Patronuses</option>
+          <option value="spell">Spells</option>
+          <option value="creature">Magical Creatures</option>
+          <option value="schoolLife">School Life Profiles</option>
+        </select>
+        <select id="archiveSort" class="input-ctrl">
+          <option value="newest">Sort: Date (Newest)</option>
+          <option value="oldest">Sort: Date (Oldest)</option>
+          <option value="name_asc">Sort: Name (A &rarr; Z)</option>
+        </select>
+      </div>
+
+      <div id="archiveList" class="cards-grid"></div>
+    </section>
+
+    <!-- 9. SETTINGS -->
+    <section id="settingsSection" class="panel no-print">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">SETTINGS</h2>
+          <p class="panel-sub">Customize sound chimes, animations, visual theme, reduced motion, or clear local HOGWARTS RNG data.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label class="setting-tile">
+          <input type="checkbox" id="setSoundToggle" checked />
+          <span><strong>Sound Effects</strong><small>Subtle magical Web Audio chime on generation &amp; save</small></span>
+        </label>
+        <label class="setting-tile">
+          <input type="checkbox" id="setAnimToggle" checked />
+          <span><strong>UI Animations</strong><small>Subtle hover lifts and castle glow transitions</small></span>
+        </label>
+        <label class="setting-tile">
+          <input type="checkbox" id="setReduceMotionToggle" />
+          <span><strong>Reduce Motion</strong><small>Disable UI movement for motion-sensitive comfort</small></span>
+        </label>
+        <div class="setting-tile setting-select-tile">
+          <label for="setThemeSelect"><strong>Visual Theme</strong></label>
+          <select id="setThemeSelect" class="input-ctrl">
+            <option value="castle-midnight">Castle Midnight (Black &amp; Deep Navy)</option>
+            <option value="parchment-study">Antique Parchment Study</option>
+            <option value="astral-observatory">Astral Observatory (Deep Indigo)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" id="btnRestoreSettings" class="btn btn-ghost">RESTORE DEFAULT SETTINGS</button>
+        <button type="button" id="btnClearLocalData" class="btn btn-danger">CLEAR LOCAL DATA</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>HOGWARTS RNG v1.0.0 &middot; Unofficial Fan-Made Magical Identity Generator (No Official Affiliation)</span>
+      <span>CONTZ104 &middot; STARLESS STUDIO</span>
+      <a href="../RNGHub/index.html">Back to RNGHub</a>
+    </div>
+  </footer>
+
+  <!-- Modular Scripts (cache-busted ?v=1.0.0) -->
+  <script src="js/data.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/archive.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

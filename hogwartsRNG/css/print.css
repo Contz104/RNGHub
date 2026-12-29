@@ -1,0 +1,91 @@
+/* ==========================================================================
+   HOGWARTS RNG — Antique Parchment Print-to-PDF Stylesheet
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #fdf9ef !important;
+    background-image: none !important;
+    color: #1f1712 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  #dashboardSection,
+  #schoolLifeSection,
+  #houseSection,
+  #wandSection,
+  #patronusSection,
+  #spellSection,
+  #creatureSection,
+  #aiSection,
+  #archiveSection,
+  #settingsSection,
+  #statusMessage {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .panel,
+  .parchment-sheet {
+    background: #fbf5e6 !important;
+    border: 2px solid #8a6b2e !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  .wizard-name-heading,
+  .sub-heading {
+    color: #1f1712 !important;
+  }
+
+  .wizard-subtitle,
+  .panel-title,
+  .kv-label,
+  .pcard-id,
+  .sheet-block h4 {
+    color: #5b3b18 !important;
+  }
+
+  .kv-val,
+  .sheet-block p,
+  .muted-note,
+  .print-disclaimer {
+    color: #2b2119 !important;
+  }
+
+  .dossier-card,
+  .sheet-block {
+    background: #f5ecda !important;
+    border: 1px solid #bda26d !important;
+    page-break-inside: avoid;
+  }
+
+  .dossier-summary {
+    background: #eadbc0 !important;
+    color: #3a2611 !important;
+  }
+
+  .toggle-chip {
+    display: none !important;
+  }
+}

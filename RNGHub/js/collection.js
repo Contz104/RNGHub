@@ -1,6 +1,6 @@
 /**
  * RNGHub — Centralized Generator Registry, Search, Category Filter & Random Launcher
- * All 21 independent generators live & available (v2.1.0 Expansion Release).
+ * All 22 independent generators live & available (v2.2.0 Expansion Release).
  * Developer: CONTZ104 | Studio: STARLESS STUDIO
  */
 (function (window, document) {
@@ -331,6 +331,21 @@
       icon: "✩",
       accent: "gold",
       thumbnailPath: "../hogwartsRNG/assets/icons/hogwarts-icon.svg",
+    },
+    {
+      id: "assassins-creed-rng",
+      name: "ASSASSIN'S CREED RNG",
+      description: "Unofficial fan-made historical-fiction concept generator with Brotherhoods, eras, creeds, narrative missions & cosmetic Hidden Blade System.",
+      category: "Historical Stealth Fiction",
+      filterGroup: "Characters",
+      folderPath: "../assassinsCreedRNG/index.html",
+      plannedFolder: "assassinsCreedRNG/",
+      status: "available",
+      statusLabel: "Available",
+      featured: true,
+      icon: "▲",
+      accent: "purple",
+      thumbnailPath: "../assassinsCreedRNG/assets/icons/ac-icon.svg",
     },
   ];
 

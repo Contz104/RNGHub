@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUNGEON RNG — Every Dungeon Hides a Story. | RNGHub</title>
+  <meta name="description" content="DUNGEON RNG by Starless Studio (CONTZ104). Procedural fantasy RPG dungeon generator with multi-floor structures, connected 2D pixel maps, rooms, traps, treasures, bosses, AI scenes, Archive, and PNG/PDF report cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <img src="assets/icons/dungeon-icon.svg" alt="DUNGEON RNG portal emblem" width="32" height="32" class="pixel-img" />
+        <div>
+          <h1 class="brand-title">DUNGEON <span class="gold">RNG</span></h1>
+          <p class="brand-sub">GENERATOR #11 // EVERY DUNGEON HIDES A STORY.</p>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="Section navigation">
+        <a href="#homeSection" class="nav-chip">HOME</a>
+        <a href="#generatorSection" class="nav-chip">GENERATOR</a>
+        <a href="#mapSection" class="nav-chip">MAP</a>
+        <a href="#archiveSection" class="nav-chip">ARCHIVE</a>
+        <a href="#aboutSection" class="nav-chip">ABOUT</a>
+        <a href="../RNGHub/index.html" class="btn btn-secondary btn-sm">◀ RNGHUB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 1. DUNGEON RNG HOME -->
+    <section id="homeSection" class="pixel-panel hero-panel no-print" aria-label="DUNGEON RNG Home">
+      <div class="hero-content">
+        <span class="eyebrow">STARLESS STUDIO // PHASE 13 · PROCEDURAL DUNGEON EXPEDITION ENGINE</span>
+        <h2 class="hero-heading">EVERY DUNGEON HIDES <span class="gold">A STORY.</span></h2>
+        <p class="hero-desc">
+          Procedurally forge complete fantasy RPG dungeons across 16+ dungeon types with multi-floor architecture, 14 room archetypes, interactive 2D pixel node-and-corridor maps, hidden chambers, challenges, inhabitants, apex bosses, relics, optional AI pixel-art scenes, an interactive Archive, and collectible PNG/PDF report cards.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroGenerateBtn" class="btn btn-primary btn-lg">◆ GENERATE DUNGEON</button>
+          <button type="button" id="viewArchiveBtn" class="btn btn-secondary btn-lg">VIEW SAVED DUNGEONS</button>
+        </div>
+      </div>
+      <div class="hero-badge-box" aria-hidden="true">
+        <img src="assets/placeholders/dungeon-placeholder.svg" alt="" width="106" height="106" class="pixel-img" />
+        <span>16+ TYPES · 14 ROOMS · 2D FLOOR MAPS</span>
+      </div>
+    </section>
+
+    <!-- 2. DUNGEON GENERATOR CONTROLS -->
+    <section id="generatorSection" class="pixel-panel controls-panel no-print" aria-label="Dungeon Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">EXPEDITION FORGE // SYNTHESIS PARAMETERS</p>
+          <h3 class="panel-title">DUNGEON GENERATOR CONTROLS</h3>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">RESET GENERATOR</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="typeSelect" class="field-label">DUNGEON TYPE FILTER</label>
+          <select id="typeSelect" class="pixel-input"></select>
+        </div>
+        <div class="field-group">
+          <label for="batchCountSelect" class="field-label">MULTI-DUNGEON BATCH SIZE</label>
+          <select id="batchCountSelect" class="pixel-input">
+            <option value="3">3 Dungeons</option>
+            <option value="5">5 Dungeons</option>
+            <option value="10">10 Dungeons</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Attribute Locks -->
+      <div class="locks-panel">
+        <span class="field-label">LOCK INDIVIDUAL ATTRIBUTES (PRESERVED ON REGENERATION)</span>
+        <div class="locks-grid">
+          <label class="lock-chip"><input type="checkbox" id="lockType" /> <span>Dungeon Type</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockRarity" /> <span>Rarity</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockThreat" /> <span>Threat Rank</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockEnvironment" /> <span>Environment</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockFloors" /> <span>Floor Count</span></label>
+          <label class="lock-chip"><input type="checkbox" id="lockBoss" /> <span>Boss</span></label>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">◆ GENERATE DUNGEON</button>
+        <button type="button" id="regenerateAllBtn" class="btn btn-secondary">REGENERATE ALL</button>
+        <button type="button" id="batchGenerateBtn" class="btn btn-secondary">GENERATE MULTIPLE</button>
+        <button type="button" id="saveArchiveTopBtn" class="btn btn-secondary">SAVE TO ARCHIVE</button>
+        <button type="button" id="copyProfileTopBtn" class="btn btn-ghost">COPY PROFILE</button>
+      </div>
+
+      <div class="section-rand-bar">
+        <span class="field-label">RANDOMIZE INDIVIDUAL SECTION:</span>
+        <div class="section-rand-btns">
+          <button type="button" id="randIdentityBtn" class="btn btn-ghost btn-xs">IDENTITY</button>
+          <button type="button" id="randEnvBtn" class="btn btn-ghost btn-xs">ENVIRONMENT</button>
+          <button type="button" id="randFloorsBtn" class="btn btn-ghost btn-xs">FLOORS &amp; MAP</button>
+          <button type="button" id="randInhabBtn" class="btn btn-ghost btn-xs">INHABITANTS &amp; TRAPS</button>
+          <button type="button" id="randBossBtn" class="btn btn-ghost btn-xs">BOSS</button>
+          <button type="button" id="randTreasuresBtn" class="btn btn-ghost btn-xs">TREASURES</button>
+          <button type="button" id="randLoreBtn" class="btn btn-ghost btn-xs">LORE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Drawer -->
+    <section id="batchSection" class="pixel-panel hidden no-print" aria-label="Generated Batch Dungeons">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">SURVEY BATCH // MULTIPLE DELVES</p>
+          <h3 class="panel-title">GENERATED DUNGEON BATCH</h3>
+        </div>
+        <button type="button" id="closeBatchBtn" class="btn btn-ghost btn-xs">CLOSE BATCH</button>
+      </div>
+      <div id="batchGrid" class="batch-grid"></div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="pixel-panel empty-state no-print" aria-live="polite">
+      <img src="assets/placeholders/dungeon-placeholder.svg" alt="Dungeon portal placeholder" width="88" height="88" class="pixel-img" />
+      <h3>NO DUNGEON UNSEALED YET</h3>
+      <p>Press <strong>GENERATE DUNGEON</strong> above to chart your first multi-floor fantasy delve.</p>
+    </section>
+
+    <!-- 3. DUNGEON OVERVIEW -->
+    <section id="overviewSection" class="hidden" aria-label="Dungeon Overview">
+      <article id="dungeonOverviewCard" class="pixel-panel dungeon-card rarity-common">
+        <div class="card-top-bar">
+          <div class="card-id-group">
+            <span class="dungeon-id" id="resId">DNG-0000-00000</span>
+            <span class="threat-badge" id="resThreatBadge">RANK C · VETERAN DELVE</span>
+          </div>
+          <span class="rarity-badge" id="resRarityBadge">COMMON (35%)</span>
+        </div>
+
+        <div class="overview-hero">
+          <h2 class="dungeon-name" id="resName">Dungeon Name</h2>
+          <div class="pill-row">
+            <span class="info-pill is-gold" id="resType">Ancient Ruins</span>
+            <span class="info-pill" id="resClassification">Collapsed Megalith</span>
+            <span class="info-pill" id="resAge">Age: 500 Years</span>
+            <span class="info-pill" id="resDiscoveryStatus">Newly Unsealed</span>
+          </div>
+          <p class="atmosphere-banner" id="resAtmosphere"></p>
+        </div>
+
+        <!-- Collapsible Dossiers (STRICT align-items: start + + OPEN / − HIDE badges) -->
+        <div class="dossier-grid">
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">◈ ENVIRONMENT &amp; ATMOSPHERE</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Main Environment</dt><dd id="resEnvMain">—</dd>
+                <dt>Secondary Environment</dt><dd id="resEnvSec">—</dd>
+                <dt>Climate</dt><dd id="resEnvClimate">—</dd>
+                <dt>Lighting</dt><dd id="resEnvLight">—</dd>
+                <dt>Visibility</dt><dd id="resEnvVis">—</dd>
+                <dt>Ambient Sound</dt><dd id="resEnvSound">—</dd>
+                <dt>Magical Influence</dt><dd id="resEnvMagic">—</dd>
+                <dt>Environmental Hazards</dt><dd id="resEnvHazard">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">◆ DUNGEON STRUCTURE</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Total Floors / Depth / Rooms</dt><dd><span id="resFloorsCount">—</span> · <span id="resDepth">—</span> · <span id="resRoomCount">—</span></dd>
+                <dt>Main Entrance</dt><dd id="resMainEnt">—</dd>
+                <dt>Secondary Entrance</dt><dd id="resSecEnt">—</dd>
+                <dt>Exit Location</dt><dd id="resExitLoc">—</dd>
+                <dt>Hidden Areas</dt><dd id="resHiddenAreas">—</dd>
+                <dt>Secret Passages</dt><dd id="resSecretPassages">—</dd>
+                <dt>Floor Connections</dt><dd id="resFloorConn">—</dd>
+                <dt>Notable Special Rooms</dt><dd id="resSpecialRooms">—</dd>
+              </dl>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">⚑ TRAPS &amp; ENVIRONMENTAL CHALLENGES</span></summary>
+            <div class="dossier-body">
+              <div id="resChallengesList" class="challenges-stack"></div>
+            </div>
+          </details>
+
+          <details class="dossier-card" open>
+            <summary class="dossier-summary"><span class="summary-title">❖ HISTORY &amp; LORE</span></summary>
+            <div class="dossier-body">
+              <dl class="kv-list">
+                <dt>Original Purpose</dt><dd id="resLorePurpose">—</dd>
+                <dt>Creator / Builder</dt><dd id="resLoreCreator">—</dd>
+                <dt>Ancient Civilization</dt><dd id="resLoreCiv">—</dd>
+                <dt>Reason for Abandonment</dt><dd id="resLoreAbandon">—</dd>
+                <dt>Famous Explorers</dt><dd id="resLoreExplorers">—</dd>
+                <dt>Local Legends</dt><dd id="resLoreLegends">—</dd>
+                <dt>Current Condition</dt><dd id="resLoreCondition">—</dd>
+              </dl>
+              <h4 class="mini-head">HISTORICAL EVENTS</h4>
+              <ul id="resLoreEvents" class="lore-list"></ul>
+              <div class="secret-box">
+                <span class="secret-label">HIDDEN DUNGEON SECRET</span>
+                <p id="resLoreSecret">—</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. FLOOR & ROOM EXPLORER -->
+    <section id="floorsSection" class="pixel-panel hidden" aria-label="Floor and Room Explorer">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">MULTI-FLOOR BREAKDOWN</p>
+          <h3 class="panel-title">FLOOR &amp; ROOM EXPLORER</h3>
+        </div>
+        <div id="floorTabsBar" class="tab-bar no-print" role="tablist"></div>
+      </div>
+      <div class="floor-banner">
+        <h4 id="activeFloorTitle">Floor 1</h4>
+        <p class="floor-meta" id="activeFloorMeta">—</p>
+        <p class="floor-desc" id="activeFloorDesc">—</p>
+      </div>
+      <div id="floorRoomsGrid" class="rooms-grid"></div>
+    </section>
+
+    <!-- 5. INTERACTIVE 2D DUNGEON MAP -->
+    <section id="mapSection" class="pixel-panel hidden no-print" aria-label="Dungeon Map">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">PROCEDURAL 2D RPG FLOOR LAYOUT</p>
+          <h3 class="panel-title">DUNGEON MAP</h3>
+        </div>
+        <div class="map-toolbar">
+          <div id="mapFloorTabs" class="tab-bar"></div>
+          <button type="button" id="toggleLabelsBtn" class="btn btn-ghost btn-xs">LABELS: ON</button>
+          <button type="button" id="toggleHiddenBtn" class="btn btn-secondary btn-xs">DISCOVER HIDDEN ROOMS</button>
+          <button type="button" id="resetMapBtn" class="btn btn-ghost btn-xs">RESET MAP</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-canvas-wrap">
+          <canvas id="dungeonMapCanvas" width="760" height="360" aria-label="Interactive 2D procedural dungeon floor map"></canvas>
+          <div class="map-legend">
+            <span class="leg leg-ent">■ Entrance</span>
+            <span class="leg leg-ext">■ Exit</span>
+            <span class="leg leg-boss">■ Boss Arena</span>
+            <span class="leg leg-trs">■ Special / Treasure</span>
+            <span class="leg leg-hid">■ Hidden (Dashed)</span>
+          </div>
+        </div>
+        <aside class="room-inspector" aria-live="polite">
+          <div class="insp-head">
+            <span class="dungeon-id" id="inspRoomId">F1-R1</span>
+            <span class="room-type-tag" id="inspRoomType">Entrance Hall</span>
+          </div>
+          <h4 id="inspRoomName">Select a Room Node</h4>
+          <p id="inspRoomDesc" class="insp-desc">—</p>
+          <dl class="kv-list">
+            <dt>Encounter</dt><dd id="inspRoomEnc">—</dd>
+            <dt>Special Feature</dt><dd id="inspRoomFeat">—</dd>
+            <dt>Possible Reward</dt><dd id="inspRoomRew">—</dd>
+            <dt>Connected Rooms</dt><dd id="inspRoomConn">—</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. BOSS & INHABITANTS -->
+    <section id="bossSection" class="pixel-panel hidden" aria-label="Boss and Inhabitants">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">APEX GUARDIAN &amp; ECOSYSTEM</p>
+          <h3 class="panel-title">BOSS &amp; INHABITANTS</h3>
+        </div>
+      </div>
+
+      <div class="boss-inhab-grid">
+        <div class="boss-panel">
+          <span class="eyebrow">DUNGEON BOSS</span>
+          <h4 class="boss-name" id="resBossName">Boss Name</h4>
+          <p class="boss-title" id="resBossTitle">"Boss Title"</p>
+          <div class="pill-row">
+            <span class="info-pill is-gold" id="resBossSpecies">Species</span>
+            <span class="info-pill" id="resBossElement">Element</span>
+            <span class="info-pill" id="resBossThreat">Rank</span>
+          </div>
+          <dl class="kv-list">
+            <dt>Guardian Role</dt><dd id="resBossRole">—</dd>
+            <dt>Appearance</dt><dd id="resBossAppear">—</dd>
+            <dt>Boss Arena</dt><dd id="resBossArena">—</dd>
+            <dt>Boss Lore</dt><dd id="resBossLore">—</dd>
+          </dl>
+          <h5 class="mini-head">MAIN ABILITIES</h5>
+          <ul id="resBossMainAb" class="lore-list"></ul>
+          <h5 class="mini-head">SPECIAL ABILITIES</h5>
+          <ul id="resBossSpecAb" class="lore-list"></ul>
+        </div>
+
+        <div class="inhab-panel">
+          <span class="eyebrow">DUNGEON INHABITANTS</span>
+          <dl class="kv-list">
+            <dt>Native Monster Species</dt><dd id="resInhabSpecies">—</dd>
+            <dt>Estimated Population</dt><dd id="resInhabPop">—</dd>
+            <dt>Guardian Creatures</dt><dd id="resInhabGuard">—</dd>
+            <dt>Wandering Enemies</dt><dd id="resInhabWander">—</dd>
+            <dt>Neutral Creatures</dt><dd id="resInhabNeutral">—</dd>
+            <dt>Ancient Spirits</dt><dd id="resInhabSpirits">—</dd>
+            <dt>Special NPCs</dt><dd id="resInhabNpcs">—</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TREASURE & REWARDS -->
+    <section id="treasureSection" class="pixel-panel hidden" aria-label="Treasure and Rewards">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">VAULT SPOILS &amp; COMPLETION LOOT</p>
+          <h3 class="panel-title">TREASURE &amp; REWARDS</h3>
+        </div>
+        <span id="resTreasureNote" class="quota-text"></span>
+      </div>
+      <div id="resTreasuresGrid" class="loot-grid"></div>
+    </section>
+
+    <!-- 8. AI DUNGEON IMAGE GENERATOR -->
+    <section id="aiSection" class="pixel-panel hidden no-print" aria-label="AI Dungeon Image Generator">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">OPTIONAL FREE PIXEL-ART ENVIRONMENT SYNTHESIS</p>
+          <h3 class="panel-title">AI DUNGEON IMAGE GENERATOR</h3>
+        </div>
+        <span id="uploadQuotaText" class="quota-text">Uploaded image slots: 0/10</span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="artwork-column">
+          <div class="artwork-frame">
+            <span class="img-mode-badge" id="resImgBadge">DEFAULT PLACEHOLDER</span>
+            <img id="resArtImg" src="assets/placeholders/dungeon-placeholder.svg" alt="Dungeon pixel-art scene" class="pixel-art-display" />
+            <div id="resArtLoading" class="art-loading hidden" role="status" aria-live="polite">
+              <div class="pixel-spinner" aria-hidden="true"></div>
+              <span>RENDERING DUNGEON...</span>
+            </div>
+          </div>
+          <p class="img-caption" id="resImgCaption"></p>
+        </div>
+
+        <div class="ai-controls-column">
+          <div class="field-group">
+            <label for="sceneModeSelect" class="field-label">ILLUSTRATION SCENE MODE</label>
+            <select id="sceneModeSelect" class="pixel-input">
+              <option value="exterior">Dungeon Exterior Illustration</option>
+              <option value="environment">Dungeon Interior Environment</option>
+              <option value="boss_arena">Boss Arena Illustration</option>
+              <option value="special_room">Special Room / Vault Illustration</option>
+            </select>
+          </div>
+
+          <div class="img-actions-grid">
+            <button type="button" id="generateImgBtn" class="btn btn-primary btn-sm">GENERATE IMAGE</button>
+            <button type="button" id="regenerateImgBtn" class="btn btn-secondary btn-sm">REGENERATE IMAGE</button>
+            <button type="button" id="uploadImgBtn" class="btn btn-secondary btn-sm">UPLOAD IMAGE</button>
+            <button type="button" id="restoreDefaultImgBtn" class="btn btn-ghost btn-sm">RESTORE DEFAULT</button>
+          </div>
+          <input type="file" id="uploadImgInput" accept="image/*" class="hidden" aria-label="Upload custom dungeon artwork" />
+
+          <div>
+            <button type="button" id="removeUploadBtn" class="btn btn-danger btn-xs hidden">REMOVE UPLOADED IMAGE</button>
+          </div>
+
+          <p id="imgStatusText" class="img-status-msg" role="status" aria-live="polite"></p>
+
+          <div id="corsFallbackBox" class="cors-fallback-box hidden" role="alert">
+            <p id="corsFallbackMsg"></p>
+            <div class="cors-fallback-actions">
+              <button type="button" id="exportFallbackPngBtn" class="btn btn-primary btn-xs">EXPORT PNG WITH FALLBACK ART</button>
+              <button type="button" id="dismissCorsBtn" class="btn btn-ghost btn-xs">DISMISS</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <label for="resPromptText" class="field-label">GENERATED PIXEL-ART PROMPT</label>
+              <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-xs">COPY PROMPT</button>
+            </div>
+            <textarea id="resPromptText" class="pixel-textarea" rows="4" readonly></textarea>
+            <p class="provider-note">Free provider: Pollinations.ai Classic (no API key, ~45s cooldown/IP). Regenerating artwork never alters dungeon floors, boss, or lore.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DUNGEON ARCHIVE -->
+    <section id="archiveSection" class="pixel-panel no-print" aria-label="Dungeon Archive">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">SAVED EXPEDITIONS // ISOLATED STORAGE (dungeonRNG_*)</p>
+          <h3 class="panel-title">DUNGEON ARCHIVE (<span id="archiveCount">0 / 0 saved</span>)</h3>
+        </div>
+        <button type="button" id="clearArchiveBtn" class="btn btn-danger btn-xs">CLEAR ARCHIVE</button>
+      </div>
+
+      <div class="archive-filters">
+        <input type="search" id="archiveSearch" class="pixel-input" placeholder="Search by dungeon name, boss, or ID..." aria-label="Search Dungeon Archive" />
+        <select id="archiveTypeFilter" class="pixel-input" aria-label="Filter by dungeon type"></select>
+        <select id="archiveRarityFilter" class="pixel-input" aria-label="Filter by rarity"></select>
+        <select id="archiveThreatFilter" class="pixel-input" aria-label="Filter by threat rank"></select>
+        <select id="archiveEnvFilter" class="pixel-input" aria-label="Filter by environment"></select>
+        <select id="archiveSort" class="pixel-input" aria-label="Sort Archive">
+          <option value="newest">Sort: Newest Saved</option>
+          <option value="name_asc">Sort: Name (A–Z)</option>
+          <option value="name_desc">Sort: Name (Z–A)</option>
+          <option value="rarity_desc">Sort: Rarity (Highest)</option>
+          <option value="rarity_asc">Sort: Rarity (Lowest)</option>
+        </select>
+      </div>
+
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+
+    <!-- 10. DUNGEON REPORT CARD PREVIEW & EXPORT -->
+    <section id="reportSection" class="pixel-panel hidden" aria-label="Dungeon Report Card">
+      <div class="panel-head no-print">
+        <div>
+          <p class="eyebrow">COLLECTIBLE EXPORT // PNG &amp; PRINT PDF</p>
+          <h3 class="panel-title">DUNGEON REPORT CARD</h3>
+        </div>
+      </div>
+
+      <div id="reportCardBox" class="preview-card rarity-common">
+        <div class="preview-top">
+          <span class="dungeon-id" id="repId">DNG-0000-00000</span>
+          <div class="preview-badges">
+            <span class="threat-badge" id="repThreat">RANK C</span>
+            <span class="rarity-badge" id="repRarity">COMMON</span>
+          </div>
+        </div>
+        <div class="preview-body">
+          <img id="repArtImg" src="assets/placeholders/dungeon-placeholder.svg" alt="Dungeon report card illustration" class="preview-art" />
+          <div class="preview-info">
+            <h4 class="preview-name" id="repName">Dungeon Name</h4>
+            <p class="preview-sub"><span id="repType">Ancient Ruins</span> · <span id="repEnv">Environment</span> · <span id="repFloorsRooms">3 Floors</span></p>
+            <p class="preview-line"><strong>APEX BOSS:</strong> <span id="repBoss">—</span></p>
+            <p class="preview-line"><strong>MAIN TREASURE:</strong> <span id="repMainLoot">—</span></p>
+            <p class="preview-lore" id="repShortLore">—</p>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <span>RNGHUB · DUNGEON RNG v1.0.0</span>
+          <span>STARLESS STUDIO // CONTZ104</span>
+        </div>
+      </div>
+
+      <div class="export-actions no-print">
+        <button type="button" id="exportPngBtn" class="btn btn-primary">DOWNLOAD PNG REPORT</button>
+        <button type="button" id="printPdfBtn" class="btn btn-secondary">PRINT / SAVE PDF</button>
+        <button type="button" id="saveArchiveBtn" class="btn btn-secondary">SAVE TO ARCHIVE</button>
+        <button type="button" id="copyProfileBtn" class="btn btn-ghost">COPY DUNGEON PROFILE</button>
+      </div>
+    </section>
+
+    <!-- 11. ABOUT DUNGEON RNG -->
+    <section id="aboutSection" class="pixel-panel no-print" aria-label="About DUNGEON RNG">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">EXPEDITION MANUAL</p>
+          <h3 class="panel-title">ABOUT DUNGEON RNG</h3>
+        </div>
+        <span class="version-pill">v1.0.0 · PHASE 13</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-block">
+          <h4>PROCEDURAL FLOORS &amp; 2D MAPS</h4>
+          <p>Every dungeon generates 2–6 interconnected floors with distinct themes, 14 room archetypes, hidden chambers behind secret passages, an independent Threat Rank (F–EX), and an interactive 2D RPG node map.</p>
+        </div>
+        <div class="about-block">
+          <h4>STANDALONE &amp; FREE-FIRST</h4>
+          <p>Built by <strong>CONTZ104 / STARLESS STUDIO</strong> with HTML5, CSS3, and Vanilla JavaScript. Saved archives, locks, and up to 10 compressed uploaded images remain private inside isolated <code>dungeonRNG_*</code> LocalStorage keys.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>RNGHUB · DUNGEON RNG v1.0.0</span>
+    <span class="sep">◆</span>
+    <span>DEV: CONTZ104</span>
+    <span class="sep">◆</span>
+    <span>STARLESS STUDIO</span>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/dungeonData.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/roomGenerator.js?v=1.0.0"></script>
+  <script src="js/floorGenerator.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/mapGenerator.js?v=1.0.0"></script>
+  <script src="js/imageGenerator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/archive.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

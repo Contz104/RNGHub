@@ -1,0 +1,105 @@
+/* ==========================================================================
+   DUNGEON RNG — Clean Printable Dungeon Report / PDF Layout
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 10px !important;
+  }
+
+  .pixel-panel,
+  .preview-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2px solid #2b1742 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    break-inside: avoid;
+  }
+
+  .dungeon-name,
+  .boss-name,
+  .boss-title,
+  .panel-title,
+  .summary-title,
+  .preview-name,
+  .preview-sub,
+  .kv-list dt,
+  .mini-head,
+  .secret-label,
+  .ch-head strong,
+  .loot-head strong,
+  .room-card-top strong {
+    color: #1c102d !important;
+  }
+
+  .rarity-badge,
+  .threat-badge,
+  .info-pill,
+  .room-type-tag,
+  .ch-diff,
+  .loot-rar {
+    background: #f4f1fa !important;
+    border: 1px solid #4c2d73 !important;
+    color: #1c102d !important;
+  }
+
+  .dossier-card,
+  .challenge-card,
+  .room-card,
+  .boss-panel,
+  .inhab-panel,
+  .loot-card,
+  .floor-banner,
+  .atmosphere-banner,
+  .secret-box {
+    background: #faf9fc !important;
+    border-color: #cccccc !important;
+    color: #111111 !important;
+  }
+
+  .kv-list dd,
+  .lore-list,
+  .room-desc,
+  .room-meta,
+  .loot-card p,
+  .challenge-card p,
+  .preview-line,
+  .preview-lore,
+  .secret-box p {
+    color: #111111 !important;
+  }
+
+  .dossier-summary {
+    background: #efeaf7 !important;
+    padding: 7px 10px !important;
+  }
+
+  .dossier-summary::after {
+    display: none !important;
+  }
+
+  .preview-art {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

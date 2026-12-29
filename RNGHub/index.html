@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1.0.10" />
-  <link rel="stylesheet" href="css/responsive.css?v=1.0.10" />
+  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/responsive.css?v=1.1.0" />
 </head>
 <body>
   <!-- A. Navigation Bar -->
@@ -55,6 +55,7 @@
 
         <div class="hero-ctas">
           <a href="#collection" class="btn btn-primary btn-lg">EXPLORE RNG</a>
+          <button type="button" id="randomGenBtn" class="btn btn-secondary btn-lg">◆ RANDOM GENERATOR</button>
           <a href="#about" class="btn btn-secondary btn-lg">ABOUT RNGHUB</a>
         </div>
 
@@ -68,8 +69,12 @@
             <span class="stat-label">AVAILABLE NOW</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num purple-text">RM0</span>
-            <span class="stat-label">FREE-FIRST</span>
+            <span class="stat-num purple-text stat-text">WEB APP</span>
+            <span class="stat-label">PLATFORM</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num gold stat-text">CONTZ104</span>
+            <span class="stat-label">DEVELOPER</span>
           </div>
         </div>
       </div>
@@ -93,7 +98,23 @@
           <p class="eyebrow">COLLECTION // 9 INDEPENDENT TOOLS</p>
           <h2 class="section-title">ALL RNG COLLECTION</h2>
         </div>
+        <div class="collection-tools">
+          <div class="search-box">
+            <label for="generatorSearchInput" class="sr-only">Search generators</label>
+            <input
+              type="search"
+              id="generatorSearchInput"
+              class="search-input"
+              placeholder="Search generators by name or description..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">CLEAR</button>
+          </div>
+        </div>
+      </div>
+      <div class="filter-row">
         <div class="filter-bar" id="filterBar" role="group" aria-label="Filter generators by category"></div>
+        <span class="result-count" id="searchResultCount" aria-live="polite">Showing 9 of 9 generators</span>
       </div>
       <div class="collection-grid" id="collectionGrid"></div>
     </section>
@@ -106,7 +127,7 @@
             <p class="eyebrow">ABOUT // PLATFORM INFO</p>
             <h2 class="section-title">ABOUT RNGHUB</h2>
           </div>
-          <span class="version-pill">v1.0.0 · PHASE 10</span>
+          <span class="version-pill">v1.0.0 · FINAL RELEASE</span>
         </div>
 
         <div class="about-grid">
@@ -146,7 +167,7 @@
         <a href="#about">ABOUT</a>
       </div>
       <div class="footer-meta">
-        <span>RNGHUB v1.0.0 (PHASE 10)</span>
+        <span>RNGHUB v1.0.0 (FINAL RELEASE)</span>
         <span class="sep">◆</span>
         <span>DEV: CONTZ104</span>
         <span class="sep">◆</span>
@@ -157,8 +178,8 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/collection.js?v=1.0.10"></script>
-  <script src="js/navigation.js?v=1.0.10"></script>
-  <script src="js/main.js?v=1.0.10"></script>
+  <script src="js/collection.js?v=1.1.0"></script>
+  <script src="js/navigation.js?v=1.1.0"></script>
+  <script src="js/main.js?v=1.1.0"></script>
 </body>
 </html>

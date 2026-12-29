@@ -119,14 +119,21 @@
       if (!characterId) return false;
       const map = safeRead(KEYS.IMAGES, {});
       const clean = map && typeof map === "object" ? map : {};
+      const prevMaxSeq = Object.values(clean).reduce(
+        (max, item) => Math.max(max, (item && item.savedSeq) || 0),
+        0
+      );
       clean[characterId] = {
         ...imageRecord,
         savedAt: Date.now(),
+        savedSeq: prevMaxSeq + 1,
       };
       // Keep only the most recent MAX_IMAGES entries to protect LocalStorage quota
-      const entries = Object.entries(clean).sort(
-        (a, b) => ((b[1] && b[1].savedAt) || 0) - ((a[1] && a[1].savedAt) || 0)
-      );
+      const entries = Object.entries(clean).sort((a, b) => {
+        const dt = ((b[1] && b[1].savedAt) || 0) - ((a[1] && a[1].savedAt) || 0);
+        if (dt !== 0) return dt;
+        return ((b[1] && b[1].savedSeq) || 0) - ((a[1] && a[1].savedSeq) || 0);
+      });
       const trimmed = {};
       entries.slice(0, MAX_IMAGES).forEach(([k, v]) => {
         trimmed[k] = v;

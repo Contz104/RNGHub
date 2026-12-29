@@ -1,17 +1,28 @@
 /**
- * RNGHub — Centralized Generator Registry & Collection Renderer (Phase 1)
- * Data is kept separate from internal RNG logic.
+ * RNGHub — Centralized Generator Registry, Search, Category Filter & Random Launcher
+ * All 9 generators available (Final Release — Phase 11).
  * Developer: CONTZ104 | Studio: STARLESS STUDIO
  */
 (function (window, document) {
   "use strict";
 
+  const FILTER_CATEGORIES = [
+    "All",
+    "Characters",
+    "Fantasy World",
+    "Creatures",
+    "Artifacts",
+    "Organizations",
+    "Alternative Life",
+  ];
+
   const GENERATOR_REGISTRY = [
     {
       id: "her-rng",
       name: "HER RNG",
-      description: "Generate fictional character profiles.",
+      description: "Generate Malaysian-inspired fictional girlfriend character profiles with compatibility scoring, AI pixel portraits & card export.",
       category: "Character Generator",
+      filterGroup: "Characters",
       folderPath: "../herRNG/index.html",
       plannedFolder: "herRNG/",
       status: "available",
@@ -24,8 +35,9 @@
     {
       id: "class-rng",
       name: "CLASS RNG",
-      description: "Generate random fantasy character classes.",
+      description: "Generate random fantasy RPG character classes, races, elements, stats, abilities, AI portraits & PNG/PDF cards.",
       category: "Fantasy RPG",
+      filterGroup: "Characters",
       folderPath: "../classRNG/index.html",
       plannedFolder: "classRNG/",
       status: "available",
@@ -38,8 +50,9 @@
     {
       id: "kingdom-rng",
       name: "KINGDOM RNG",
-      description: "Generate fictional kingdoms and civilizations.",
+      description: "Generate complete fictional kingdoms with geography, climate, royal families, military, economy, diplomacy & AI pixel maps.",
       category: "World Generator",
+      filterGroup: "Fantasy World",
       folderPath: "../kingdomRNG/index.html",
       plannedFolder: "kingdomRNG/",
       status: "available",
@@ -52,8 +65,9 @@
     {
       id: "cyber-rng",
       name: "CYBER RNG",
-      description: "Generate futuristic cyberpunk identities.",
+      description: "Generate futuristic cyberpunk identities with factions, cybernetic tech, narrative abilities, AI portraits & terminal cards.",
       category: "Cyberpunk",
+      filterGroup: "Characters",
       folderPath: "../cyberRNG/index.html",
       plannedFolder: "cyberRNG/",
       status: "available",
@@ -66,8 +80,9 @@
     {
       id: "creature-rng",
       name: "CREATURE RNG",
-      description: "Generate original fantasy creatures.",
+      description: "Generate original fantasy creatures across 16 families and 15 elements with lore, AI pixel sprites & bestiary cards.",
       category: "Fantasy Creature",
+      filterGroup: "Creatures",
       folderPath: "../creatureRNG/index.html",
       plannedFolder: "creatureRNG/",
       status: "available",
@@ -80,8 +95,9 @@
     {
       id: "adventurer-rng",
       name: "ADVENTURER RNG",
-      description: "Generate fantasy adventurers.",
+      description: "Generate fantasy adventurers with 16 races, 20 classes, compatible gear, F–SSS ranks, quests, AI art & collectible cards.",
       category: "Character Generator",
+      filterGroup: "Characters",
       folderPath: "../adventurerRNG/index.html",
       plannedFolder: "adventurerRNG/",
       status: "available",
@@ -94,8 +110,9 @@
     {
       id: "life-rng",
       name: "LIFE RNG",
-      description: "Generate fictional alternative life stories and timelines.",
+      description: "Generate coherent alternative-life journeys with chronological 8–15 event timelines, careers, outcomes, AI scenes & chronicle cards.",
       category: "Life Scenario",
+      filterGroup: "Alternative Life",
       folderPath: "../lifeRNG/index.html",
       plannedFolder: "lifeRNG/",
       status: "available",
@@ -108,8 +125,9 @@
     {
       id: "relic-rng",
       name: "RELIC RNG",
-      description: "Generate rare magical artifacts, abilities, and ancient lore.",
+      description: "Generate rare magical artifacts across 20 relic types and 16 elements with weighted rarity, lore, AI art & relic cards.",
       category: "Artifact Generator",
+      filterGroup: "Artifacts",
       folderPath: "../relicRNG/index.html",
       plannedFolder: "relicRNG/",
       status: "available",
@@ -122,8 +140,9 @@
     {
       id: "guild-rng",
       name: "GUILD RNG",
-      description: "Generate fictional fantasy guilds, ranks, leadership, and lore.",
+      description: "Generate fictional fantasy guilds with 20 guild types, rank structures, leadership rosters, AI crests, cards & wide banners.",
       category: "Organization Generator",
+      filterGroup: "Organizations",
       folderPath: "../guildRNG/index.html",
       plannedFolder: "guildRNG/",
       status: "available",
@@ -136,6 +155,17 @@
   ];
 
   let activeCategory = "All";
+  let searchQuery = "";
+
+  function getAvailableGenerators() {
+    return GENERATOR_REGISTRY.filter((g) => g.status === "available" && Boolean(g.folderPath));
+  }
+
+  function pickRandomAvailable() {
+    const pool = getAvailableGenerators();
+    if (!pool.length) return null;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
   function buildCard(gen, onComingSoon) {
     const isAvailable = gen.status === "available" && Boolean(gen.folderPath);
@@ -216,12 +246,12 @@
     const bar = document.getElementById("filterBar");
     if (!bar) return;
     bar.innerHTML = "";
-    const categories = ["All", ...Array.from(new Set(GENERATOR_REGISTRY.map((g) => g.category)))];
-    categories.forEach((cat) => {
+    FILTER_CATEGORIES.forEach((cat) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = cat === activeCategory ? "filter-btn is-active" : "filter-btn";
       btn.textContent = cat.toUpperCase();
+      btn.setAttribute("aria-pressed", String(cat === activeCategory));
       btn.addEventListener("click", () => {
         activeCategory = cat;
         renderFilters(onComingSoon);
@@ -231,16 +261,78 @@
     });
   }
 
+  function filterGenerators(category, query) {
+    const q = String(query || "").trim().toLowerCase();
+    return GENERATOR_REGISTRY.filter((gen) => {
+      const catMatch = category === "All" || gen.filterGroup === category || gen.category === category;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const haystack = `${gen.name} ${gen.description} ${gen.category} ${gen.filterGroup}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
   function renderCollection(onComingSoon) {
     const grid = document.getElementById("collectionGrid");
+    const countEl = document.getElementById("searchResultCount");
     if (!grid) return;
+
+    const items = filterGenerators(activeCategory, searchQuery);
     grid.innerHTML = "";
-    const items = activeCategory === "All"
-      ? GENERATOR_REGISTRY
-      : GENERATOR_REGISTRY.filter((g) => g.category === activeCategory);
+
+    if (countEl) {
+      countEl.textContent = `Showing ${items.length} of ${GENERATOR_REGISTRY.length} generators`;
+    }
+
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "collection-empty";
+      empty.innerHTML = `<p>No generators matched <strong>"${searchQuery.replace(/[<>&"]/g, "")}"</strong> in <strong>${activeCategory}</strong>.</p>`;
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn btn-secondary";
+      resetBtn.textContent = "RESET FILTERS";
+      resetBtn.addEventListener("click", () => {
+        activeCategory = "All";
+        searchQuery = "";
+        const input = document.getElementById("generatorSearchInput");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        if (input) input.value = "";
+        if (clearBtn) clearBtn.classList.add("hidden");
+        renderFilters(onComingSoon);
+        renderCollection(onComingSoon);
+      });
+      empty.appendChild(resetBtn);
+      grid.appendChild(empty);
+      return;
+    }
+
     items.forEach((gen) => {
       grid.appendChild(buildCard(gen, onComingSoon));
     });
+  }
+
+  function bindSearch(onComingSoon) {
+    const input = document.getElementById("generatorSearchInput");
+    const clearBtn = document.getElementById("clearSearchBtn");
+    if (!input) return;
+
+    const handleUpdate = () => {
+      searchQuery = input.value || "";
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !searchQuery.trim());
+      }
+      renderCollection(onComingSoon);
+    };
+
+    input.addEventListener("input", handleUpdate);
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        handleUpdate();
+        input.focus();
+      });
+    }
   }
 
   function renderStats() {
@@ -248,17 +340,20 @@
     const existingEl = document.getElementById("statExisting");
     if (totalEl) totalEl.textContent = String(GENERATOR_REGISTRY.length);
     if (existingEl) {
-      const count = GENERATOR_REGISTRY.filter((g) => g.status === "available").length;
-      existingEl.textContent = String(count);
+      existingEl.textContent = String(getAvailableGenerators().length);
     }
   }
 
   window.RNGHubCollection = {
+    categories: FILTER_CATEGORIES,
     registry: GENERATOR_REGISTRY,
+    filterGenerators,
+    pickRandomAvailable,
     init(onComingSoon) {
       renderStats();
       renderFeatured(onComingSoon);
       renderFilters(onComingSoon);
+      bindSearch(onComingSoon);
       renderCollection(onComingSoon);
     },
   };

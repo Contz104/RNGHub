@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.2.0" />
+  <link rel="stylesheet" href="css/styles.css?v=1.2.2" />
+  <link rel="stylesheet" href="css/print.css?v=1.2.2" media="print" />
 </head>
 <body>
   <div class="scanline-overlay" id="scanlineOverlay" aria-hidden="true"></div>
@@ -310,6 +311,13 @@
               <input type="file" id="uploadImgInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
             </div>
             <p class="img-status-msg" id="imgStatusText" aria-live="polite"></p>
+            <div class="cors-fallback-box hidden" id="corsFallbackBox" role="alert">
+              <p id="corsFallbackMsg"></p>
+              <div class="cors-fallback-actions">
+                <button type="button" class="btn btn-primary btn-xs" id="exportFallbackPngBtn">EXPORT PNG WITH FALLBACK ART</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="dismissCorsBtn">DISMISS</button>
+              </div>
+            </div>
 
             <div class="quick-stats-grid">
               <div class="stat-tile">
@@ -387,7 +395,7 @@
               <div class="summary-grid" id="resFavourites"></div>
             </div>
 
-            <div class="detail-panel">
+            <div class="detail-panel prompt-panel-print-hide">
               <div class="prompt-panel-head">
                 <h3 class="panel-title">PIXEL ART IMAGE PROMPT</h3>
                 <button type="button" class="btn-chip" id="copyPromptBtn">COPY PROMPT</button>
@@ -403,6 +411,12 @@
         <div class="result-actions">
           <button type="button" class="btn btn-primary btn-lg" id="generateAgainBtn">
             GENERATE AGAIN
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" id="exportPngBtn">
+            EXPORT PNG
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" id="printPdfBtn">
+            PRINT / SAVE PDF
           </button>
           <button type="button" class="btn btn-secondary btn-lg" id="backToProfileBtn">
             BACK TO PROFILE
@@ -435,7 +449,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="footer-inner">
-      <span>HER RNG v1.1.0</span>
+      <span>HER RNG v1.2.2</span>
       <span class="footer-sep">◆</span>
       <span>DEV: CONTZ</span>
       <span class="footer-sep">◆</span>
@@ -443,10 +457,11 @@
     </div>
   </footer>
 
-  <script src="js/storage.js?v=1.2.1"></script>
-  <script src="js/compatibility.js?v=1.2.1"></script>
-  <script src="js/rng.js?v=1.2.1"></script>
-  <script src="js/image-generator.js?v=1.2.1"></script>
-  <script src="js/app.js?v=1.2.1"></script>
+  <script src="js/storage.js?v=1.2.2"></script>
+  <script src="js/compatibility.js?v=1.2.2"></script>
+  <script src="js/rng.js?v=1.2.2"></script>
+  <script src="js/image-generator.js?v=1.2.2"></script>
+  <script src="js/export.js?v=1.2.2"></script>
+  <script src="js/app.js?v=1.2.2"></script>
 </body>
 </html>

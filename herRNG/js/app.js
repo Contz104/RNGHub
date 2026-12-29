@@ -9,6 +9,7 @@
   const STORAGE = window.HerRngStorage;
   const ENGINE = window.HerRngEngine;
   const IMG_GEN = window.HerRngImageGenerator;
+  const EXPORT = window.HerRngExport;
 
   // Safe fallbacks used only if local JSON fetch fails (e.g. file:// protocol)
   const FALLBACK_DATASETS = {
@@ -65,6 +66,7 @@
     currentCharacter: null,
     currentView: "landing",
     isGenerating: false,
+    isGeneratingImage: false,
     toastTimer: null,
     activeTimer: null,
   };
@@ -87,12 +89,13 @@
       "resName", "resCharId", "resAge", "resHeight", "resOccupation", "resLifestyle",
       "resPortraitImg", "resImgBadge", "resPortraitLoading", "resImgCaption",
       "generateImgBtn", "regenerateImgBtn", "uploadImgBtn", "restoreDefaultImgBtn", "uploadImgInput", "imgStatusText",
+      "corsFallbackBox", "corsFallbackMsg", "exportFallbackPngBtn", "dismissCorsBtn",
       "resPromptText", "copyPromptBtn",
       "resCompatScore", "resCompatFill", "resCompatTier", "resCompatDesc", "resCompatBreakdown",
       "resPrimaryPersonality", "resSecondaryTraits", "resPersonalityDesc", "resInteractionSummary",
       "resBackground", "resBfReason", "resUserReasonHint", "resInterests", "resSharedInterestsHint",
       "resHobbies", "resSharedHobbiesHint", "resFavourites",
-      "generateAgainBtn", "backToProfileBtn",
+      "generateAgainBtn", "exportPngBtn", "printPdfBtn", "backToProfileBtn",
       "historyModal", "closeHistoryBtn", "historyList", "clearHistoryBtn",
       "toast",
     ];
@@ -515,10 +518,41 @@
   }
 
   function setImageLoading(loading) {
+    state.isGeneratingImage = loading;
     els.resPortraitLoading.classList.toggle("hidden", !loading);
     [els.generateImgBtn, els.regenerateImgBtn, els.uploadImgBtn, els.restoreDefaultImgBtn].forEach((btn) => {
       if (btn) btn.disabled = loading;
     });
+  }
+
+  function hideCorsFallback() {
+    if (els.corsFallbackBox) els.corsFallbackBox.classList.add("hidden");
+  }
+
+  async function handleExportPng(allowFallback) {
+    if (!state.currentCharacter || !EXPORT) return;
+    hideCorsFallback();
+    showToast("Rendering Character Card PNG...");
+    const savedImg = STORAGE.getCharacterImage(state.currentCharacter.id);
+    const activeSrc = (savedImg && savedImg.url) || els.resPortraitImg.getAttribute("src") || IMG_GEN.DEFAULT_PLACEHOLDER;
+    const fallbackSrc = (savedImg && savedImg.source === "upload" && savedImg.url)
+      ? savedImg.url
+      : IMG_GEN.DEFAULT_PLACEHOLDER;
+    const srcToUse = allowFallback ? fallbackSrc : activeSrc;
+
+    const res = await EXPORT.exportCardPng(state.currentCharacter, srcToUse, {
+      allowFallback: Boolean(allowFallback),
+      fallbackSrc,
+    });
+    if (res.ok) {
+      showToast(res.usedFallback ? "Character Card PNG exported with fallback art!" : "Character Card PNG downloaded!");
+    } else if (res.corsBlocked && els.corsFallbackBox) {
+      els.corsFallbackMsg.textContent = res.message;
+      els.corsFallbackBox.classList.remove("hidden");
+      showToast("Remote AI portrait blocked by CORS — use fallback button.");
+    } else {
+      showToast(res.message || "Could not export Character Card PNG.");
+    }
   }
 
   function applyPortraitRecord(record) {
@@ -553,6 +587,11 @@
   async function handleGenerateImage(forceNewSeed) {
     const character = state.currentCharacter;
     if (!character) return;
+    if (state.isGeneratingImage) {
+      showToast("Portrait generation already in progress...");
+      return;
+    }
+    hideCorsFallback();
     setImageLoading(true);
     setImageStatus("Requesting pixel-art portrait from free tier (Pollinations.ai)...", "");
     try {
@@ -904,6 +943,10 @@
     });
 
     els.backToProfileBtn.addEventListener("click", () => switchView("profile"));
+    if (els.exportPngBtn) els.exportPngBtn.addEventListener("click", () => handleExportPng(false));
+    if (els.exportFallbackPngBtn) els.exportFallbackPngBtn.addEventListener("click", () => handleExportPng(true));
+    if (els.dismissCorsBtn) els.dismissCorsBtn.addEventListener("click", hideCorsFallback);
+    if (els.printPdfBtn) els.printPdfBtn.addEventListener("click", () => EXPORT && EXPORT.printPdf());
 
     // v1.1.0 Image management controls (never regenerate character stats/personality)
     els.resPortraitImg.addEventListener("error", () => {

@@ -1722,3 +1722,23 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Phase 11 — CORS fallback box for PNG export */
+.cors-fallback-box {
+  background: #261420;
+  border: 2px solid #f43f5e;
+  padding: 10px;
+  font-size: 12px;
+  color: #ffe4e6;
+  margin-top: 8px;
+}
+
+.cors-fallback-box p {
+  margin: 0 0 8px;
+}
+
+.cors-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

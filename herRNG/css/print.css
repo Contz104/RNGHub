@@ -1,0 +1,80 @@
+/* ==========================================================================
+   HER RNG — Clean Printable Character Profile / PDF Layout
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .scanline-overlay,
+  .topbar,
+  .step-nav,
+  .img-controls-grid,
+  .img-status-msg,
+  .cors-fallback-box,
+  .result-actions,
+  .modal-backdrop,
+  .toast,
+  .footer,
+  .prompt-panel-print-hide,
+  #view-landing,
+  #view-profile,
+  #view-generating {
+    display: none !important;
+  }
+
+  #view-result {
+    display: block !important;
+  }
+
+  .pixel-card.result-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 2px solid #2d1847 !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+  }
+
+  .result-layout {
+    display: grid !important;
+    grid-template-columns: 220px 1fr !important;
+    gap: 16px !important;
+  }
+
+  .artwork-placeholder,
+  .stat-tile,
+  .compat-box,
+  .detail-panel {
+    background: #faf9fc !important;
+    border-color: #cccccc !important;
+    color: #111111 !important;
+  }
+
+  .char-name,
+  .panel-title,
+  .compat-score,
+  .compat-tier,
+  .stat-v {
+    color: #1c102d !important;
+  }
+
+  .img-mode-badge,
+  .placeholder-sub {
+    display: none !important;
+  }
+
+  .pixel-progress,
+  .compat-fill {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

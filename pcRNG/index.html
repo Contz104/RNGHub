@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC RNG — Build Your Dream. Randomize Your Setup. | RNGHub</title>
+  <meta name="description" content="PC RNG (#23) by CONTZ104 / STARLESS STUDIO. Complete RM-budgeted desktop PC build randomizer with 7-point hardware compatibility validation, customization, collection, comparison, AI pixel-art, and PNG/PDF exports." />
+  <link rel="icon" href="assets/icons/pc-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body data-theme="dark-hardware">
+  <!-- Top Navigation Bar (5 Focused Items + Back to RNGHub) -->
+  <header class="navbar no-print">
+    <div class="navbar-inner">
+      <a href="#dashboardSection" class="brand" aria-label="PC RNG Home">
+        <img src="assets/icons/pc-icon.svg" alt="PC RNG icon" width="32" height="32" class="pixel-img" />
+        <span>PC <span class="gold">RNG</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-expanded="false" aria-controls="navLinks">☰ MENU</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="PC RNG Navigation">
+        <button type="button" class="nav-link is-active" data-target="dashboardSection">DASHBOARD</button>
+        <button type="button" class="nav-link" data-target="generatorSection">PC GENERATOR</button>
+        <button type="button" class="nav-link" data-target="collectionSection">PC COLLECTION</button>
+        <button type="button" class="nav-link" data-target="comparisonSection">BUILD COMPARISON</button>
+        <button type="button" class="nav-link" data-target="settingsSection">SETTINGS</button>
+        <a href="../RNGHub/index.html" class="nav-link nav-hub">← RNGHUB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- 1. DASHBOARD -->
+    <section id="dashboardSection" class="panel hero-panel no-print" aria-label="PC RNG Dashboard">
+      <div class="hero-top">
+        <div class="hero-brand-block">
+          <div class="eyebrow">RNGHUB #23 · STARLESS STUDIO · RM REFERENCE BUILDER</div>
+          <h1 class="hero-title">PC <span class="gold">RNG</span></h1>
+          <p class="hero-tagline">Build Your Dream. Randomize Your Setup.</p>
+          <p class="hero-intro">
+            Generate complete, compatibility-checked desktop PC builds tailored to Malaysian Ringgit (RM) budgets and 12 real-world usages—with lockable components, per-part rerolls, aesthetic customization, side-by-side comparison, optional AI pixel-art, and 3 collectible PNG cards + PDF sheet.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="dashGenerateBtn" class="btn btn-primary btn-lg">▣ GENERATE PC</button>
+            <button type="button" id="dashCollectionBtn" class="btn btn-secondary btn-lg">★ PC COLLECTION (<span id="dashSavedCount">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Current Build Preview Telemetry Box -->
+        <aside class="dash-preview" aria-label="Current PC Build Preview">
+          <div class="preview-head">CURRENT BUILD TELEMETRY</div>
+          <div class="preview-name" id="dashBuildName">No PC Generated Yet</div>
+          <div class="preview-grid">
+            <div class="preview-cell">
+              <span class="preview-label">BUDGET TIER</span>
+              <span class="preview-val" id="dashBudget">Select RM tier or Random</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">INTENDED USAGE</span>
+              <span class="preview-val" id="dashUsage">12 PC Usages Ready</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">RARITY &amp; RANK</span>
+              <span class="preview-val gold" id="dashRank">Rank —</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">ESTIMATED COST</span>
+              <span class="preview-val green" id="dashCost">RM —</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Recently Generated Builds -->
+      <div class="recent-wrap">
+        <div class="sub-label">RECENTLY GENERATED BUILDS</div>
+        <div id="recentBuildsList" class="recent-list"></div>
+      </div>
+
+      <p class="disclaimer-bar">
+        <strong>REFERENCE DATA NOTICE:</strong> Hardware specifications and estimated prices are curated reference data. Verify current specifications, compatibility and market prices before purchasing.
+      </p>
+    </section>
+
+    <!-- 2. MAIN PC BUILD GENERATOR -->
+    <section id="generatorSection" class="panel" aria-label="Main PC Build Generator">
+      <div class="section-head no-print">
+        <div>
+          <p class="eyebrow">ONE COMPLETE GENERATOR // COMPATIBILITY-VERIFIED</p>
+          <h2 class="section-title">PC BUILD GENERATOR</h2>
+        </div>
+      </div>
+
+      <!-- Budget & Usage Controls -->
+      <div class="controls-card no-print">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="budgetSelect">RM BUDGET TIER</label>
+            <select id="budgetSelect" class="input-ctrl"></select>
+          </div>
+          <div class="field">
+            <label for="usageSelect">INTENDED PC USAGE</label>
+            <select id="usageSelect" class="input-ctrl"></select>
+          </div>
+          <div class="field">
+            <label for="customMinInput">CUSTOM MIN (RM, OPTIONAL)</label>
+            <input type="number" id="customMinInput" class="input-ctrl" min="0" step="100" placeholder="e.g. 2500" />
+          </div>
+          <div class="field">
+            <label for="customMaxInput">CUSTOM MAX (RM, OPTIONAL)</label>
+            <input type="number" id="customMaxInput" class="input-ctrl" min="0" step="100" placeholder="e.g. 4800" />
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="generatePcBtn" class="btn btn-primary">▣ GENERATE PC</button>
+          <button type="button" id="generateAgainBtn" class="btn btn-secondary requires-result hidden">↻ GENERATE AGAIN</button>
+          <button type="button" id="randomizeAllBtn" class="btn btn-accent">◈ RANDOMIZE ALL</button>
+          <button type="button" id="checkCompatBtn" class="btn btn-secondary requires-result hidden">✔ CHECK COMPATIBILITY</button>
+          <button type="button" id="saveBuildBtn" class="btn btn-secondary requires-result hidden">★ SAVE BUILD</button>
+          <button type="button" id="copyBuildBtn" class="btn btn-secondary requires-result hidden">⧉ COPY BUILD</button>
+          <button type="button" id="resetBuildBtn" class="btn btn-danger requires-result hidden">↺ RESET BUILD</button>
+        </div>
+
+        <div id="genErrorBanner" class="error-banner hidden" role="alert"></div>
+      </div>
+
+      <!-- Empty State (Shown on Initial Load — Zero Auto-Generation) -->
+      <div id="emptyState" class="empty-state no-print">
+        <img src="assets/placeholders/pc-placeholder.svg" alt="Pixel-art gaming PC setup placeholder" width="144" height="144" class="pixel-img empty-art" />
+        <h3>READY TO BUILD YOUR RIG</h3>
+        <p>Pick an RM budget tier and intended PC usage above—or leave both on <strong>Random</strong>—then press <strong>GENERATE PC</strong> to roll a complete, compatibility-checked desktop configuration.</p>
+      </div>
+
+      <!-- COMPLETE GENERATED PC RESULT (Hidden Until User Generates or Loads a Build) -->
+      <div class="requires-result hidden">
+        <!-- Print Header -->
+        <div class="print-only print-header">
+          <h1>PC RNG — COMPLETE SPECIFICATION SHEET</h1>
+          <p>RNGHub · Developer: CONTZ104 · STARLESS STUDIO</p>
+        </div>
+
+        <!-- Identity + Visual Card Row -->
+        <div class="result-top-grid">
+          <!-- Left: Pixel Artwork & AI / Upload Controls -->
+          <div class="art-card">
+            <div class="art-frame">
+              <span id="artStatusBadge" class="art-badge no-print">PIXEL PLACEHOLDER</span>
+              <img id="pcArtImg" src="assets/placeholders/pc-placeholder.svg" alt="Generated PC Setup Artwork" class="pc-art-img pixel-img" />
+            </div>
+
+            <div class="art-controls no-print">
+              <div class="btn-row-wrap">
+                <button type="button" id="genAiImageBtn" class="btn btn-sm btn-primary">✦ GENERATE AI IMAGE</button>
+                <button type="button" id="regenAiImageBtn" class="btn btn-sm btn-secondary">↻ REGENERATE</button>
+                <button type="button" id="copyPromptBtn" class="btn btn-sm btn-secondary">⧉ COPY PROMPT</button>
+                <label class="btn btn-sm btn-secondary upload-lbl">
+                  ⬆ UPLOAD IMAGE
+                  <input type="file" id="uploadArtInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                </label>
+                <button type="button" id="restoreArtBtn" class="btn btn-sm btn-secondary">↺ DEFAULT</button>
+              </div>
+              <p id="aiCooldownNote" class="micro-note">Pollinations.ai Classic free tier ready (~45s cooldown).</p>
+              <p id="aiStatusMsg" class="micro-note"></p>
+              <p id="uploadQuotaNote" class="micro-note"></p>
+              <label for="aiPromptBox" class="sr-only">Pixel art AI prompt</label>
+              <textarea id="aiPromptBox" class="prompt-box" rows="2" readonly aria-label="Generated pixel-art PC prompt"></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Build Identity, Cost, Rank, Strengths & Export Buttons -->
+          <div class="summary-card">
+            <div class="summary-badges">
+              <span id="resId" class="id-chip">PCR-000000</span>
+              <span id="resRarity" class="rarity-chip">COMMON</span>
+              <span id="resRank" class="rank-chip">RANK B</span>
+            </div>
+
+            <h3 id="resName" class="build-title">Custom PC Build</h3>
+            <p id="resUsage" class="build-sub">Gaming PC · Mid-Tower ATX</p>
+
+            <div class="cost-strip">
+              <div>
+                <span class="cost-label">ESTIMATED TOTAL (RM REFERENCE)</span>
+                <div id="resCost" class="cost-value">RM0</div>
+              </div>
+              <div id="resBudgetDiff" class="budget-diff">Within target range</div>
+            </div>
+
+            <p id="resThemeLine" class="theme-line">Obsidian Black / Muted Gold · Warm Gold Pulse · Gaming</p>
+            <p id="resDescription" class="build-desc"></p>
+            <p id="resRankExplain" class="rank-explain"></p>
+
+            <div class="pros-cons-grid">
+              <div class="mini-box">
+                <div class="mini-head green">KEY STRENGTHS</div>
+                <ul id="resStrengths" class="bullet-list"></ul>
+              </div>
+              <div class="mini-box">
+                <div class="mini-head amber">LIMITATIONS / NOTES</div>
+                <ul id="resLimitations" class="bullet-list"></ul>
+              </div>
+            </div>
+
+            <!-- 3 PNG Cards + PDF Export -->
+            <div class="export-strip no-print">
+              <span class="sub-label">EXPORT CARDS &amp; SPEC SHEET</span>
+              <div class="btn-row-wrap">
+                <button type="button" id="exportBuildPngBtn" class="btn btn-sm btn-primary">⬇ BUILD CARD PNG</button>
+                <button type="button" id="exportSpecPngBtn" class="btn btn-sm btn-accent">⬇ SPEC CARD PNG</button>
+                <button type="button" id="exportSetupPngBtn" class="btn btn-sm btn-secondary">⬇ SETUP CARD PNG</button>
+                <button type="button" id="exportPdfBtn" class="btn btn-sm btn-secondary">⎙ PRINT / PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 CORE HARDWARE COMPONENT CARDS -->
+        <div class="block-header">
+          <h3 class="block-title">CORE HARDWARE SPECIFICATION (8 COMPONENTS)</h3>
+        </div>
+        <div class="hardware-grid">
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">CPU · PROCESSOR</span>
+              <span id="partCpuPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partCpuTitle" class="part-title">—</h4>
+            <p id="partCpuSpec" class="part-spec">—</p>
+            <p id="partCpuDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="cpu" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="cpu">↻ REROLL CPU</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">GPU · GRAPHICS</span>
+              <span id="partGpuPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partGpuTitle" class="part-title">—</h4>
+            <p id="partGpuSpec" class="part-spec">—</p>
+            <p id="partGpuDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="gpu" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="gpu">↻ REROLL GPU</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">MOTHERBOARD</span>
+              <span id="partMbPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partMbTitle" class="part-title">—</h4>
+            <p id="partMbSpec" class="part-spec">—</p>
+            <p id="partMbDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="motherboard" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="motherboard">↻ REROLL BOARD</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">RAM · MEMORY</span>
+              <span id="partRamPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partRamTitle" class="part-title">—</h4>
+            <p id="partRamSpec" class="part-spec">—</p>
+            <p id="partRamDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="ram" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="ram">↻ REROLL RAM</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">STORAGE</span>
+              <span id="partStoragePrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partStorageTitle" class="part-title">—</h4>
+            <p id="partStorageSpec" class="part-spec">—</p>
+            <p id="partStorageDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="storage" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="storage">↻ REROLL STORAGE</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">PSU · POWER SUPPLY</span>
+              <span id="partPsuPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partPsuTitle" class="part-title">—</h4>
+            <p id="partPsuSpec" class="part-spec">—</p>
+            <p id="partPsuDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="psu" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="psu">↻ REROLL PSU</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">PC CASE · CHASSIS</span>
+              <span id="partCasePrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partCaseTitle" class="part-title">—</h4>
+            <p id="partCaseSpec" class="part-spec">—</p>
+            <p id="partCaseDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="pcCase" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="pcCase">↻ REROLL CASE</button>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-head">
+              <span class="part-tag">CPU COOLING</span>
+              <span id="partCoolerPrice" class="part-price">RM0</span>
+            </div>
+            <h4 id="partCoolerTitle" class="part-title">—</h4>
+            <p id="partCoolerSpec" class="part-spec">—</p>
+            <p id="partCoolerDesc" class="part-desc">—</p>
+            <div class="part-footer no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="cooler" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="cooler">↻ REROLL COOLING</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7-POINT HARDWARE COMPATIBILITY REPORT -->
+        <div class="compat-panel">
+          <div class="compat-head">
+            <h3 class="block-title">7-POINT HARDWARE COMPATIBILITY REPORT</h3>
+            <span id="compatBadge" class="compat-badge is-compatible">COMPATIBLE</span>
+          </div>
+          <p id="compatSummary" class="compat-summary"></p>
+          <ul id="compatChecksList" class="compat-list"></ul>
+        </div>
+
+        <!-- OPTIONAL PERIPHERALS & DESK SETUP -->
+        <div class="periph-panel">
+          <div class="compat-head">
+            <h3 class="block-title">OPTIONAL DESK &amp; PERIPHERALS SETUP</h3>
+            <div class="periph-actions no-print">
+              <label class="lock-toggle"><input type="checkbox" data-lock-part="peripherals" /> LOCK</label>
+              <button type="button" class="btn btn-xs btn-secondary" data-reroll-part="peripherals">↻ REROLL PERIPHERALS</button>
+            </div>
+          </div>
+          <div id="peripheralsGrid" class="periph-grid"></div>
+        </div>
+
+        <!-- COLLAPSIBLE SUPPORTING DRAWERS (Keep Main Generator Clean) -->
+        <div class="drawers-grid no-print">
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>🎨 AESTHETIC &amp; RGB CUSTOMIZATION (8 PRESETS)</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <p class="muted-note">Customize visual style, colour palette, and RGB lighting without changing your generated hardware.</p>
+              <div class="custom-grid">
+                <div class="field">
+                  <label for="stylePresetSelect">STYLE PRESET</label>
+                  <select id="stylePresetSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="mainColourSelect">MAIN COLOUR</label>
+                  <select id="mainColourSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="secondaryColourSelect">SECONDARY COLOUR</label>
+                  <select id="secondaryColourSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="rgbThemeSelect">RGB LIGHTING THEME</label>
+                  <select id="rgbThemeSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="designStyleSelect">DESIGN STYLE</label>
+                  <select id="designStyleSelect" class="input-ctrl"></select>
+                </div>
+              </div>
+              <div class="btn-row-wrap">
+                <button type="button" id="applyCustomBtn" class="btn btn-sm btn-primary">✔ APPLY CUSTOMIZATION</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-reroll-part="colourTheme">↻ RANDOMIZE COLOUR</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-reroll-part="rgbTheme">↻ RANDOMIZE RGB</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Print Footer Disclaimer -->
+        <p class="print-only print-disclaimer">
+          Hardware specifications and estimated prices are curated reference data. Verify current specifications, compatibility and market prices before purchasing.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PC COLLECTION -->
+    <section id="collectionSection" class="panel no-print" aria-label="Saved PC Build Collection">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ISOLATED LOCALSTORAGE // PCRNG_*</p>
+          <h2 class="section-title">PC COLLECTION</h2>
+        </div>
+        <span id="collectionCount" class="count-pill">0 / 0 saved build(s)</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="collectionSearch" class="input-ctrl" placeholder="Search saved PCs by name, ID, CPU, GPU..." />
+        <select id="filterBudget" class="input-ctrl" aria-label="Filter by Budget"></select>
+        <select id="filterUsage" class="input-ctrl" aria-label="Filter by Usage"></select>
+        <select id="filterRarity" class="input-ctrl" aria-label="Filter by Rarity"></select>
+        <select id="filterRank" class="input-ctrl" aria-label="Filter by Rank"></select>
+        <select id="sortCollection" class="input-ctrl" aria-label="Sort Collection">
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="cost_asc">Sort: Cost (Low → High)</option>
+          <option value="cost_desc">Sort: Cost (High → Low)</option>
+        </select>
+      </div>
+
+      <div class="btn-row-wrap collection-tools">
+        <button type="button" id="exportJsonBtn" class="btn btn-sm btn-secondary">⬇ EXPORT JSON BACKUP</button>
+        <label class="btn btn-sm btn-secondary upload-lbl">
+          ⬆ IMPORT JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" id="clearCollectionBtn" class="btn btn-sm btn-danger">✕ CLEAR COLLECTION</button>
+      </div>
+
+      <div id="collectionGrid" class="collection-grid"></div>
+    </section>
+
+    <!-- 4. BUILD COMPARISON -->
+    <section id="comparisonSection" class="panel no-print" aria-label="Side-by-Side PC Build Comparison">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">MULTI-BUILD ANALYSIS // 2+ BUILDS</p>
+          <h2 class="section-title">BUILD COMPARISON</h2>
+        </div>
+        <div class="btn-row-wrap">
+          <label class="lock-toggle"><input type="checkbox" id="compareCurrentToggle" /> INCLUDE CURRENT BUILD</label>
+          <button type="button" id="clearCompareBtn" class="btn btn-sm btn-secondary">CLEAR SELECTION</button>
+        </div>
+      </div>
+
+      <p id="comparisonStatus" class="muted-note"></p>
+      <div id="comparisonTableWrap" class="comparison-wrap"></div>
+    </section>
+
+    <!-- 5. SETTINGS -->
+    <section id="settingsSection" class="panel no-print" aria-label="PC RNG Settings">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PREFERENCES &amp; ISOLATED STORAGE</p>
+          <h2 class="section-title">SETTINGS</h2>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label class="setting-row">
+          <span>Retro Click Sound Effects</span>
+          <input type="checkbox" id="settingSound" checked />
+        </label>
+        <label class="setting-row">
+          <span>UI Hover &amp; Reveal Animations</span>
+          <input type="checkbox" id="settingAnimations" checked />
+        </label>
+        <label class="setting-row">
+          <span>Reduce Motion Accessibility Mode</span>
+          <input type="checkbox" id="settingReduceMotion" />
+        </label>
+        <div class="setting-row">
+          <label for="settingTheme">Hardware Terminal Theme</label>
+          <select id="settingTheme" class="input-ctrl setting-select">
+            <option value="dark-hardware">Dark Hardware (Obsidian &amp; Gold)</option>
+            <option value="obsidian-gold">Starless Obsidian Gold</option>
+            <option value="cyber-slate">Cyber Slate Blue</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row-wrap settings-actions">
+        <button type="button" id="restoreSettingsBtn" class="btn btn-sm btn-secondary">↺ RESTORE DEFAULT SETTINGS</button>
+        <button type="button" id="clearAllDataBtn" class="btn btn-sm btn-danger">✕ CLEAR LOCAL PCRNG DATA</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>PC RNG v1.0.0 · GENERATOR #23</span>
+      <span class="sep">◆</span>
+      <span>DEV: CONTZ104 · STARLESS STUDIO</span>
+      <span class="sep">◆</span>
+      <a href="../RNGHub/index.html">BACK TO RNGHUB</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=1.0.0"></script>
+  <script src="js/compatibility.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/collection.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

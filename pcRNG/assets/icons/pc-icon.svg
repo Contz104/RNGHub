@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#0B0B10"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <!-- Pixel Gaming PC Tower Chassis -->
+  <rect x="8" y="4" width="16" height="24" fill="#1B1828"/>
+  <rect x="8" y="4" width="16" height="2" fill="#D4AF37"/>
+  <rect x="8" y="26" width="16" height="2" fill="#3B2B63"/>
+  <!-- Tempered Glass Window -->
+  <rect x="10" y="7" width="12" height="15" fill="#0F0E17"/>
+  <!-- Purple RGB Cooling Ring 1 -->
+  <rect x="12" y="9" width="4" height="4" fill="#7C5CBF"/>
+  <rect x="13" y="10" width="2" height="2" fill="#141220"/>
+  <!-- Gold RGB Cooling Ring 2 -->
+  <rect x="12" y="15" width="4" height="4" fill="#D4AF37"/>
+  <rect x="13" y="16" width="2" height="2" fill="#141220"/>
+  <!-- GPU Horizontal Bar -->
+  <rect x="17" y="14" width="4" height="2" fill="#38BDF8"/>
+  <rect x="17" y="17" width="4" height="2" fill="#9E8CE0"/>
+  <!-- Front I/O Power LEDs -->
+  <rect x="10" y="23" width="3" height="2" fill="#4ADE80"/>
+  <rect x="15" y="23" width="7" height="2" fill="#D4AF37"/>
+</svg>

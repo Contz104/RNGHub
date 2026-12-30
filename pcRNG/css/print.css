@@ -1,0 +1,108 @@
+/* ============================================================
+   PC RNG — Print / PDF Specification Sheet Stylesheet
+   ============================================================ */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: "IBM Plex Mono", Consolas, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .no-print,
+  .navbar,
+  .footer,
+  .toast,
+  .controls-card,
+  .art-controls,
+  .export-strip,
+  .part-footer,
+  .drawers-grid {
+    display: none !important;
+  }
+
+  .print-only { display: block !important; }
+
+  .page-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .panel {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-header {
+    border-bottom: 2px solid #111111;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .print-header h1 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    color: #111111;
+  }
+
+  .print-header p {
+    margin: 0;
+    font-size: 10px;
+    color: #444444;
+  }
+
+  .result-top-grid {
+    display: grid !important;
+    grid-template-columns: 170px 1fr !important;
+    gap: 14px !important;
+    margin-bottom: 12px;
+  }
+
+  .art-card, .summary-card, .part-card, .compat-panel, .periph-panel, .mini-box, .cost-strip, .periph-item, .compat-row {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #444444 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .build-title, .part-title, .block-title, .cost-value, .part-price, .part-tag, .compat-badge {
+    color: #111111 !important;
+    font-family: "IBM Plex Mono", Consolas, monospace !important;
+  }
+
+  .build-sub, .part-spec, .part-desc, .muted-note, .rank-explain, .theme-line {
+    color: #333333 !important;
+  }
+
+  .hardware-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .compat-list {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  .periph-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .print-disclaimer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #555555;
+    font-size: 9.5px;
+    color: #333333 !important;
+  }
+}

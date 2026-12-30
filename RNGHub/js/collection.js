@@ -1,6 +1,6 @@
 /**
  * RNGHub — Centralized Generator Registry, Search, Category Filter & Random Launcher
- * All 22 independent generators live & available (v2.2.0 Expansion Release).
+ * All 23 independent generators live & available (v2.3.0 Expansion Release).
  * Developer: CONTZ104 | Studio: STARLESS STUDIO
  */
 (function (window, document) {
@@ -346,6 +346,21 @@
       icon: "▲",
       accent: "purple",
       thumbnailPath: "../assassinsCreedRNG/assets/icons/ac-icon.svg",
+    },
+    {
+      id: "pc-rng",
+      name: "PC RNG",
+      description: "RM-budgeted desktop PC build randomizer with 7-point hardware compatibility checks, locks, per-part rerolls, multi-build comparison & 3 PNG/PDF cards.",
+      category: "PC Build Generator",
+      filterGroup: "Artifacts & Gear",
+      folderPath: "../pcRNG/index.html",
+      plannedFolder: "pcRNG/",
+      status: "available",
+      statusLabel: "Available",
+      featured: true,
+      icon: "⚙",
+      accent: "gold",
+      thumbnailPath: "../pcRNG/assets/icons/pc-icon.svg",
     },
   ];
 

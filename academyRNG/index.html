@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACADEMY RNG — Create Your Legacy. Shape Your Academy. | RNGHub</title>
+  <meta name="description" content="ACADEMY RNG (#24) by CONTZ104 / STARLESS STUDIO. Complete fictional academy generator across 12 genres with curriculum, staff, student breakdown, facilities, clubs, factions, events, lore, comparison, AI pixel-art, and PNG/PDF exports." />
+  <link rel="icon" href="assets/icons/academy-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/print.css?v=1.0.0" media="print" />
+</head>
+<body data-theme="dark-academia">
+  <!-- Focused 5-Item Navigation Bar + Back to RNGHub -->
+  <header class="navbar no-print">
+    <div class="navbar-inner">
+      <a href="#dashboardSection" class="brand" aria-label="ACADEMY RNG Home">
+        <img src="assets/icons/academy-icon.svg" alt="ACADEMY RNG crest" width="32" height="32" class="pixel-img" />
+        <span>ACADEMY <span class="gold">RNG</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggleBtn" aria-expanded="false" aria-controls="navLinks">☰ MENU</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Academy RNG Navigation">
+        <button type="button" class="nav-link is-active" data-target="dashboardSection">DASHBOARD</button>
+        <button type="button" class="nav-link" data-target="generatorSection">ACADEMY GENERATOR</button>
+        <button type="button" class="nav-link" data-target="collectionSection">ACADEMY COLLECTION</button>
+        <button type="button" class="nav-link" data-target="comparisonSection">ACADEMY COMPARISON</button>
+        <button type="button" class="nav-link" data-target="settingsSection">SETTINGS</button>
+        <a href="../RNGHub/index.html" class="nav-link nav-hub">← RNGHUB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- 1. MAIN DASHBOARD -->
+    <section id="dashboardSection" class="panel hero-panel no-print" aria-label="Academy RNG Dashboard">
+      <div class="hero-top">
+        <div class="hero-brand-block">
+          <div class="eyebrow">RNGHUB #24 · STARLESS STUDIO · INSTITUTIONAL GENERATOR</div>
+          <h1 class="hero-title">ACADEMY <span class="gold">RNG</span></h1>
+          <p class="hero-tagline">Create Your Legacy. Shape Your Academy.</p>
+          <p class="hero-intro">
+            Generate complete fictional academies across 12 genres—from Modern, Elite, Science, Tech, Arts, and Sports institutions to Fantasy, Magical, Mystery, Futuristic, and Supernatural campuses—with curriculum, faculty rosters, consistent student demographics, facilities, clubs, factions, events, and lore in one unified profile.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="dashGenerateBtn" class="btn btn-primary btn-lg">♜ GENERATE ACADEMY</button>
+            <button type="button" id="dashCollectionBtn" class="btn btn-secondary btn-lg">★ ACADEMY COLLECTION (<span id="dashSavedCount">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Current Academy Preview Card -->
+        <aside class="dash-preview" aria-label="Current Academy Preview">
+          <div class="preview-head">CURRENT ACADEMY REGISTRY</div>
+          <div class="preview-name" id="dashAcademyName">No Academy Generated Yet</div>
+          <div class="preview-grid">
+            <div class="preview-cell">
+              <span class="preview-label">ACADEMY TYPE</span>
+              <span class="preview-val" id="dashType">12 Academy Genres Ready</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">ACADEMY RANK</span>
+              <span class="preview-val gold" id="dashRank">Rank —</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">REPUTATION</span>
+              <span class="preview-val green" id="dashReputation">— / 100</span>
+            </div>
+            <div class="preview-cell">
+              <span class="preview-label">RARITY</span>
+              <span class="preview-val purple" id="dashRarity">—</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Recently Generated Academies -->
+      <div class="recent-wrap">
+        <div class="sub-label">RECENTLY GENERATED ACADEMIES</div>
+        <div id="recentAcademiesList" class="recent-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. COMPLETE ACADEMY GENERATOR -->
+    <section id="generatorSection" class="panel" aria-label="Complete Academy Generator">
+      <div class="section-head no-print">
+        <div>
+          <p class="eyebrow">ONE COMPLETE GENERATOR // 12 INTERCONNECTED SECTIONS</p>
+          <h2 class="section-title">ACADEMY GENERATOR</h2>
+        </div>
+      </div>
+
+      <!-- Primary Generation Controls -->
+      <div class="controls-card no-print">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="typeSelect">ACADEMY TYPE / GENRE</label>
+            <select id="typeSelect" class="input-ctrl"></select>
+          </div>
+          <div class="field">
+            <label for="sizeSelect">ACADEMY SIZE TIER</label>
+            <select id="sizeSelect" class="input-ctrl"></select>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="generateAcademyBtn" class="btn btn-primary">♜ GENERATE ACADEMY</button>
+          <button type="button" id="generateAgainBtn" class="btn btn-secondary requires-result hidden">↻ GENERATE AGAIN</button>
+          <button type="button" id="randomizeAllBtn" class="btn btn-accent">◈ RANDOMIZE ALL</button>
+          <button type="button" id="saveAcademyBtn" class="btn btn-secondary requires-result hidden">★ SAVE ACADEMY</button>
+          <button type="button" id="copyAcademyBtn" class="btn btn-secondary requires-result hidden">⧉ COPY ACADEMY</button>
+          <button type="button" id="resetAcademyBtn" class="btn btn-danger requires-result hidden">↺ RESET ACADEMY</button>
+        </div>
+      </div>
+
+      <!-- Empty State (Shown on Initial Load — Zero Auto-Generation) -->
+      <div id="emptyState" class="empty-state no-print">
+        <img src="assets/placeholders/academy-placeholder.svg" alt="Pixel-art dark-academia campus placeholder" width="144" height="144" class="pixel-img empty-art" />
+        <h3>FOUND YOUR FICTIONAL ACADEMY</h3>
+        <p>Select an Academy Type and Size Tier above—or keep both on <strong>Random</strong>—then press <strong>GENERATE ACADEMY</strong> to build a complete institutional dossier.</p>
+      </div>
+
+      <!-- COMPLETE ACADEMY PROFILE CARD (Hidden Until Generated or Loaded) -->
+      <div class="requires-result hidden">
+        <div class="print-only print-header">
+          <h1>ACADEMY RNG — OFFICIAL INSTITUTIONAL DOSSIER</h1>
+          <p>RNGHub · Developer: CONTZ104 · STARLESS STUDIO</p>
+        </div>
+
+        <!-- Always-Visible Main Identity + Artwork Card -->
+        <div class="result-top-grid">
+          <!-- Left: Pixel Artwork & AI / Upload Controls -->
+          <div class="art-card">
+            <div class="art-frame">
+              <span id="artStatusBadge" class="art-badge no-print">PIXEL PLACEHOLDER</span>
+              <img id="academyArtImg" src="assets/placeholders/academy-placeholder.svg" alt="Generated Academy Campus Illustration" class="academy-art-img pixel-img" />
+            </div>
+
+            <div class="art-controls no-print">
+              <div class="btn-row-wrap">
+                <button type="button" id="genAiImageBtn" class="btn btn-sm btn-primary">✦ GENERATE IMAGE</button>
+                <button type="button" id="regenAiImageBtn" class="btn btn-sm btn-secondary">↻ REGENERATE</button>
+                <button type="button" id="copyPromptBtn" class="btn btn-sm btn-secondary">⧉ COPY PROMPT</button>
+                <label class="btn btn-sm btn-secondary upload-lbl">
+                  ⬆ UPLOAD IMAGE
+                  <input type="file" id="uploadArtInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                </label>
+                <button type="button" id="restoreArtBtn" class="btn btn-sm btn-secondary">↺ DEFAULT</button>
+              </div>
+              <p id="aiCooldownNote" class="micro-note">Pollinations.ai Classic free tier ready (~45s cooldown).</p>
+              <p id="aiStatusMsg" class="micro-note"></p>
+              <p id="uploadQuotaNote" class="micro-note"></p>
+              <label for="aiPromptBox" class="sr-only">Generated AI pixel-art prompt</label>
+              <textarea id="aiPromptBox" class="prompt-box" rows="2" readonly aria-label="Generated pixel-art academy prompt"></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Always-Visible Academy Identity, Metrics & Exports -->
+          <div class="summary-card">
+            <div class="summary-top-row">
+              <div class="summary-badges">
+                <span id="resId" class="id-chip">ACA-000000</span>
+                <span id="resRarity" class="rarity-chip">RARE</span>
+                <span id="resRank" class="rank-chip">RANK A</span>
+              </div>
+              <div class="identity-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="identity" /> LOCK ID</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="name">↻ NAME</button>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="type">↻ TYPE</button>
+              </div>
+            </div>
+
+            <h3 id="resName" class="academy-title">Academy Name</h3>
+            <p id="resFullName" class="academy-sub">Full Institutional Name</p>
+            <blockquote id="resMotto" class="academy-motto">"Motto"</blockquote>
+
+            <div id="resIdentityMeta" class="identity-meta-grid"></div>
+
+            <div id="metricsGrid" class="metrics-grid"></div>
+            <p id="resRankExplain" class="rank-explain"></p>
+
+            <!-- 3 PNG Cards + PDF Export -->
+            <div class="export-strip no-print">
+              <span class="sub-label">EXPORT COLLECTIBLE CARDS &amp; ACADEMIC PDF</span>
+              <div class="btn-row-wrap">
+                <button type="button" id="exportIdentityPngBtn" class="btn btn-sm btn-primary">⬇ IDENTITY CARD PNG</button>
+                <button type="button" id="exportEmblemPngBtn" class="btn btn-sm btn-accent">⬇ EMBLEM CARD PNG</button>
+                <button type="button" id="exportProfilePngBtn" class="btn btn-sm btn-secondary">⬇ FULL PROFILE PNG</button>
+                <button type="button" id="exportPdfBtn" class="btn btn-sm btn-secondary">⎙ PRINT / PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE ACADEMY PROFILE SECTIONS (align-items: start + + OPEN / − HIDE) -->
+        <div class="profile-drawers-grid">
+          <details class="pixel-drawer" open>
+            <summary class="drawer-summary">
+              <span>📜 PHILOSOPHY &amp; HISTORY</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="history" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="history">↻ REROLL HISTORY</button>
+              </div>
+              <div id="secHistoryBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer" open>
+            <summary class="drawer-summary">
+              <span>🛡 EMBLEM &amp; VISUAL IDENTITY</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="emblem" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="emblem">↻ REROLL EMBLEM</button>
+              </div>
+              <div id="secEmblemBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>🎓 ACADEMIC SYSTEM</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="academicSystem" /> LOCK SECTION</label>
+              </div>
+              <div id="secAcademicBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>📚 SUBJECTS &amp; CURRICULUM</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="curriculum" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="curriculum">↻ REROLL CURRICULUM</button>
+              </div>
+              <div id="secCurriculumBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>👩‍🏫 TEACHERS &amp; STAFF ROSTER</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="staff" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="staff">↻ REROLL STAFF</button>
+              </div>
+              <div id="secStaffBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>👥 STUDENT POPULATION</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="students" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="students">↻ REROLL STUDENTS</button>
+              </div>
+              <div id="secStudentsBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>🏛 ACADEMY FACILITIES</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="facilities" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="facilities">↻ REROLL FACILITIES</button>
+              </div>
+              <div id="secFacilitiesBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>🎭 CLUBS &amp; EXTRACURRICULAR ACTIVITIES</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="clubs" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="clubs">↻ REROLL CLUBS</button>
+              </div>
+              <div id="secClubsBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>⚜ FACTIONS &amp; STUDENT ORGANIZATIONS</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="factions" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="factions">↻ REROLL FACTIONS</button>
+              </div>
+              <div id="secFactionsBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer">
+            <summary class="drawer-summary">
+              <span>🗓 ACADEMY EVENTS &amp; FESTIVALS</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="events" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="events">↻ REROLL EVENTS</button>
+              </div>
+              <div id="secEventsBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <details class="pixel-drawer span-2">
+            <summary class="drawer-summary">
+              <span>📖 ACADEMY STORY &amp; LORE</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-tools no-print">
+                <label class="lock-toggle"><input type="checkbox" data-lock-section="lore" /> LOCK SECTION</label>
+                <button type="button" class="btn btn-xs btn-secondary" data-reroll-section="lore">↻ REROLL LORE</button>
+              </div>
+              <div id="secLoreBody" class="sec-content"></div>
+            </div>
+          </details>
+
+          <!-- Customization Drawer (10 Visual Presets + Custom Fields) -->
+          <details class="pixel-drawer span-2 no-print">
+            <summary class="drawer-summary">
+              <span>🎨 ACADEMY CUSTOMIZATION (10 VISUAL PRESETS)</span>
+              <span class="drawer-badge"></span>
+            </summary>
+            <div class="drawer-body">
+              <p class="muted-note">Customize name, motto, visual heraldry, uniform, architecture, and description without regenerating unrelated sections.</p>
+              <div class="custom-grid">
+                <div class="field">
+                  <label for="customPresetSelect">VISUAL PRESET</label>
+                  <select id="customPresetSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="customNameInput">ACADEMY NAME</label>
+                  <input type="text" id="customNameInput" class="input-ctrl" maxlength="60" />
+                </div>
+                <div class="field">
+                  <label for="customMottoInput">ACADEMY MOTTO</label>
+                  <input type="text" id="customMottoInput" class="input-ctrl" maxlength="100" />
+                </div>
+                <div class="field">
+                  <label for="customTypeSelect">ACADEMY TYPE</label>
+                  <select id="customTypeSelect" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="customMainColour">MAIN COLOUR</label>
+                  <select id="customMainColour" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="customSecondaryColour">SECONDARY COLOUR</label>
+                  <select id="customSecondaryColour" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="customAccentColour">ACCENT COLOUR</label>
+                  <select id="customAccentColour" class="input-ctrl"></select>
+                </div>
+                <div class="field">
+                  <label for="customEmblemInput">EMBLEM NAME</label>
+                  <input type="text" id="customEmblemInput" class="input-ctrl" maxlength="70" />
+                </div>
+                <div class="field">
+                  <label for="customUniformInput">UNIFORM THEME</label>
+                  <input type="text" id="customUniformInput" class="input-ctrl" maxlength="90" />
+                </div>
+                <div class="field">
+                  <label for="customArchInput">ARCHITECTURE THEME</label>
+                  <input type="text" id="customArchInput" class="input-ctrl" maxlength="90" />
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="customDescInput">ACADEMY DESCRIPTION</label>
+                <textarea id="customDescInput" class="input-ctrl" rows="2"></textarea>
+              </div>
+              <button type="button" id="applyCustomBtn" class="btn btn-sm btn-primary">✔ APPLY CUSTOMIZATION</button>
+            </div>
+          </details>
+        </div>
+
+        <p class="print-only print-footer">
+          ACADEMY RNG v1.0.0 · RNGHub Expansion #24 · Fictional Institutional Profile · CONTZ104 · STARLESS STUDIO
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. ACADEMY COLLECTION -->
+    <section id="collectionSection" class="panel no-print" aria-label="Saved Academy Collection">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ISOLATED LOCALSTORAGE // ACADEMYRNG_*</p>
+          <h2 class="section-title">ACADEMY COLLECTION</h2>
+        </div>
+        <span id="collectionCount" class="count-pill">0 / 0 saved academy(ies)</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="collectionSearch" class="input-ctrl" placeholder="Search saved academies by name, alias, or ID..." />
+        <select id="filterType" class="input-ctrl" aria-label="Filter by Academy Type"></select>
+        <select id="filterSize" class="input-ctrl" aria-label="Filter by Academy Size"></select>
+        <select id="filterRank" class="input-ctrl" aria-label="Filter by Rank"></select>
+        <select id="filterRarity" class="input-ctrl" aria-label="Filter by Rarity"></select>
+        <select id="sortCollection" class="input-ctrl" aria-label="Sort Collection">
+          <option value="newest">Sort: Date (Newest)</option>
+          <option value="oldest">Sort: Date (Oldest)</option>
+          <option value="reputation_desc">Sort: Academic Reputation</option>
+          <option value="population_desc">Sort: Student Population</option>
+        </select>
+      </div>
+
+      <div class="btn-row-wrap collection-tools">
+        <button type="button" id="exportJsonBtn" class="btn btn-sm btn-secondary">⬇ EXPORT JSON BACKUP</button>
+        <label class="btn btn-sm btn-secondary upload-lbl">
+          ⬆ IMPORT JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" id="clearCollectionBtn" class="btn btn-sm btn-danger">✕ CLEAR COLLECTION</button>
+      </div>
+
+      <div id="collectionGrid" class="collection-grid"></div>
+    </section>
+
+    <!-- 4. ACADEMY COMPARISON -->
+    <section id="comparisonSection" class="panel no-print" aria-label="Multi-Academy Comparison">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">MULTI-INSTITUTION ANALYSIS // 13 DIMENSIONS</p>
+          <h2 class="section-title">ACADEMY COMPARISON</h2>
+        </div>
+        <div class="btn-row-wrap">
+          <label class="lock-toggle"><input type="checkbox" id="compareCurrentToggle" /> INCLUDE CURRENT ACADEMY</label>
+          <button type="button" id="clearCompareBtn" class="btn btn-sm btn-secondary">CLEAR SELECTION</button>
+        </div>
+      </div>
+
+      <p id="comparisonStatus" class="muted-note"></p>
+      <div id="comparisonTableWrap" class="comparison-wrap"></div>
+    </section>
+
+    <!-- 5. SETTINGS -->
+    <section id="settingsSection" class="panel no-print" aria-label="Academy RNG Settings">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PREFERENCES &amp; ISOLATED STORAGE</p>
+          <h2 class="section-title">SETTINGS</h2>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label class="setting-row">
+          <span>Retro Click Sound Effects</span>
+          <input type="checkbox" id="settingSound" checked />
+        </label>
+        <label class="setting-row">
+          <span>UI Hover &amp; Reveal Animations</span>
+          <input type="checkbox" id="settingAnimations" checked />
+        </label>
+        <label class="setting-row">
+          <span>Reduce Motion Accessibility Mode</span>
+          <input type="checkbox" id="settingReduceMotion" />
+        </label>
+        <div class="setting-row">
+          <label for="settingTheme">Academy Archive Theme</label>
+          <select id="settingTheme" class="input-ctrl setting-select">
+            <option value="dark-academia">Dark Academia (Obsidian &amp; Gold)</option>
+            <option value="gilded-obsidian">Gilded Obsidian Sovereign</option>
+            <option value="astral-violet">Astral Violet Spire</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row-wrap settings-actions">
+        <button type="button" id="restoreSettingsBtn" class="btn btn-sm btn-secondary">↺ RESTORE DEFAULT SETTINGS</button>
+        <button type="button" id="clearAllDataBtn" class="btn btn-sm btn-danger">✕ CLEAR LOCAL ACADEMYRNG DATA</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>ACADEMY RNG v1.0.0 · GENERATOR #24</span>
+      <span class="sep">◆</span>
+      <span>DEV: CONTZ104 · STARLESS STUDIO</span>
+      <span class="sep">◆</span>
+      <a href="../RNGHub/index.html">BACK TO RNGHUB</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=1.0.0"></script>
+  <script src="js/generator.js?v=1.0.0"></script>
+  <script src="js/collection.js?v=1.0.0"></script>
+  <script src="js/comparison.js?v=1.0.0"></script>
+  <script src="js/image-generator.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#0B0A12"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <!-- Pixel Academy Spire & Hall (Zero Cross Shapes) -->
+  <rect x="14" y="4" width="4" height="3" fill="#D4AF37"/>
+  <rect x="12" y="7" width="8" height="4" fill="#4B3582"/>
+  <rect x="10" y="11" width="12" height="15" fill="#1D1830"/>
+  <!-- Left & Right Wing Towers -->
+  <rect x="5" y="13" width="5" height="13" fill="#2A2145"/>
+  <rect x="22" y="13" width="5" height="13" fill="#2A2145"/>
+  <rect x="5" y="11" width="5" height="2" fill="#D4AF37"/>
+  <rect x="22" y="11" width="5" height="2" fill="#D4AF37"/>
+  <!-- Warm Gold Illuminated Arched Windows -->
+  <rect x="14" y="13" width="4" height="4" fill="#F0D77B"/>
+  <rect x="7" y="16" width="2" height="3" fill="#D4AF37"/>
+  <rect x="23" y="16" width="2" height="3" fill="#D4AF37"/>
+  <!-- Grand Archway Gate -->
+  <rect x="13" y="20" width="6" height="6" fill="#0B0A12"/>
+  <rect x="13" y="19" width="6" height="1" fill="#D4AF37"/>
+  <!-- Courtyard Base -->
+  <rect x="4" y="26" width="24" height="2" fill="#9E8CE0"/>
+</svg>

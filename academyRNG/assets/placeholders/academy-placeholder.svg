@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" shape-rendering="crispEdges">
+  <rect width="128" height="128" fill="#0B0A12"/>
+  <!-- Twilight Sky Gradient Bands -->
+  <rect x="4" y="4" width="120" height="36" fill="#141026"/>
+  <rect x="4" y="40" width="120" height="34" fill="#1D1635"/>
+  <rect x="4" y="74" width="120" height="50" fill="#110E1E"/>
+  <!-- Outer Gold & Inner Purple Frame -->
+  <rect x="4" y="4" width="120" height="120" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <rect x="8" y="8" width="112" height="112" fill="none" stroke="#412D72" stroke-width="2"/>
+  <!-- Crescent Moon & Starless Stars -->
+  <rect x="22" y="16" width="10" height="10" fill="#F0D77B"/>
+  <rect x="26" y="16" width="6" height="8" fill="#141026"/>
+  <rect x="46" y="18" width="3" height="3" fill="#D4AF37"/>
+  <rect x="88" y="16" width="3" height="3" fill="#B4A3E8"/>
+  <rect x="104" y="26" width="3" height="3" fill="#F0D77B"/>
+  <!-- Central Clocktower Spire (Stepped Pixel Roof — Zero Cross Shapes) -->
+  <rect x="61" y="18" width="6" height="6" fill="#D4AF37"/>
+  <rect x="57" y="24" width="14" height="8" fill="#3B2B63"/>
+  <rect x="52" y="32" width="24" height="12" fill="#291F47"/>
+  <rect x="50" y="44" width="28" height="48" fill="#1B162E"/>
+  <!-- Clock Face (Hollow Circle-Square) -->
+  <rect x="58" y="48" width="12" height="12" fill="#D4AF37"/>
+  <rect x="60" y="50" width="8" height="8" fill="#141026"/>
+  <rect x="63" y="51" width="2" height="4" fill="#F0D77B"/>
+  <rect x="63" y="54" width="4" height="2" fill="#F0D77B"/>
+  <!-- Left & Right Academy Wings -->
+  <rect x="18" y="56" width="32" height="36" fill="#181428"/>
+  <rect x="78" y="56" width="32" height="36" fill="#181428"/>
+  <rect x="16" y="52" width="34" height="4" fill="#D4AF37"/>
+  <rect x="78" y="52" width="34" height="4" fill="#D4AF37"/>
+  <!-- Corner Turrets -->
+  <rect x="18" y="40" width="12" height="12" fill="#2D224C"/>
+  <rect x="21" y="34" width="6" height="6" fill="#D4AF37"/>
+  <rect x="98" y="40" width="12" height="12" fill="#2D224C"/>
+  <rect x="101" y="34" width="6" height="6" fill="#D4AF37"/>
+  <!-- Illuminated Lantern Windows -->
+  <rect x="24" y="64" width="6" height="8" fill="#F0D77B"/>
+  <rect x="36" y="64" width="6" height="8" fill="#F0D77B"/>
+  <rect x="24" y="78" width="6" height="8" fill="#B4A3E8"/>
+  <rect x="36" y="78" width="6" height="8" fill="#F0D77B"/>
+  <rect x="86" y="64" width="6" height="8" fill="#F0D77B"/>
+  <rect x="98" y="64" width="6" height="8" fill="#F0D77B"/>
+  <rect x="86" y="78" width="6" height="8" fill="#F0D77B"/>
+  <rect x="98" y="78" width="6" height="8" fill="#B4A3E8"/>
+  <!-- Grand Archway & Steps -->
+  <rect x="56" y="70" width="16" height="22" fill="#0B0A12"/>
+  <rect x="56" y="68" width="16" height="2" fill="#D4AF37"/>
+  <rect x="12" y="92" width="104" height="6" fill="#291F47"/>
+  <rect x="46" y="98" width="36" height="16" fill="#1F1936"/>
+  <rect x="54" y="98" width="20" height="16" fill="#2F2650"/>
+  <!-- Courtyard Lantern Posts -->
+  <rect x="42" y="96" width="3" height="12" fill="#3B2B63"/>
+  <rect x="41" y="93" width="5" height="4" fill="#F0D77B"/>
+  <rect x="83" y="96" width="3" height="12" fill="#3B2B63"/>
+  <rect x="82" y="93" width="5" height="4" fill="#F0D77B"/>
+</svg>

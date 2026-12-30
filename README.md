@@ -1,17 +1,17 @@
 # RNGHub — Your World. Your Randomness.
 
-**RNGHub** is a unified, free-first, retro pixel-art web platform that brings **twenty-three independent Random Number Generator (RNG) applications** together under one dark-fantasy gaming dashboard. Built entirely with static web technologies, every generator runs directly in your browser with zero logins, zero mandatory backends, and zero paid APIs.
+**RNGHub** is a unified, free-first, retro pixel-art web platform that brings **twenty-four independent Random Number Generator (RNG) applications** together under one dark-fantasy gaming dashboard. Built entirely with static web technologies, every generator runs directly in your browser with zero logins, zero mandatory backends, and zero paid APIs.
 
 - **Tagline:** *Your World. Your Randomness.*
 - **Developer:** CONTZ104
 - **Studio:** STARLESS STUDIO
-- **Version:** 2.3.0 — Expansion Release (All 23 Generators Available)
+- **Version:** 2.4.0 — Expansion Release (All 24 Generators Available)
 - **Live Hosting (GitHub Pages):** [https://contz104.github.io/RNGHub/](https://contz104.github.io/RNGHub/)
 - **Target Cost:** RM0 (Free-First Development)
 
 ---
 
-## Available Generators (23 / 23)
+## Available Generators (24 / 24)
 
 | # | Generator | Category | Status | Live App / Path | Documentation |
 |---|---|---|---|---|---|
@@ -38,12 +38,13 @@
 | 21 | **HOGWARTS RNG** | Fantasy World (Unofficial Fan-Made) | **Available** | [Open HOGWARTS RNG](https://contz104.github.io/RNGHub/hogwartsRNG/) (`hogwartsRNG/index.html`) | [hogwartsRNG/README.md](hogwartsRNG/README.md) |
 | 22 | **ASSASSIN'S CREED RNG** | Characters (Unofficial Fan-Made) | **Available** | [Open ASSASSIN'S CREED RNG](https://contz104.github.io/RNGHub/assassinsCreedRNG/) (`assassinsCreedRNG/index.html`) | [assassinsCreedRNG/README.md](assassinsCreedRNG/README.md) |
 | 23 | **PC RNG** | Artifacts & Gear (PC Builder) | **Available** | [Open PC RNG](https://contz104.github.io/RNGHub/pcRNG/) (`pcRNG/index.html`) | [pcRNG/README.md](pcRNG/README.md) |
+| 24 | **ACADEMY RNG** | Organizations (Academy Builder) | **Available** | [Open ACADEMY RNG](https://contz104.github.io/RNGHub/academyRNG/) (`academyRNG/index.html`) | [academyRNG/README.md](academyRNG/README.md) |
 
 ---
 
 ## Key Platform Features
 
-- **Unified RNGHub Dashboard:** Real-time generator search (by name, category, or description), category filter tabs (`All`, `Characters`, `Fantasy World`, `Creatures`, `Artifacts & Gear`, `Organizations`, `Alternative Life`), a one-click **Random Generator** launcher, and live platform stats (`23 / 23`).
+- **Unified RNGHub Dashboard:** Real-time generator search (by name, category, or description), category filter tabs (`All`, `Characters`, `Fantasy World`, `Creatures`, `Artifacts & Gear`, `Organizations`, `Alternative Life`), a one-click **Random Generator** launcher, and live platform stats (`24 / 24`).
 - **Modular Independence:** Each generator lives in its own self-contained folder with its own HTML, CSS, JS, local datasets, SVG assets, and `README.md`.
 - **Consistent Retro Pixel-Art Aesthetic:** Shared deep black (`#0B0B0B` / `#09070F`), muted gold, and dark purple visual identity with generator-specific color accents, rarity tiers, collapsible `+ OPEN` / `− HIDE` dossiers, and strictly zero cross-shaped icons or placeholders.
 - **Optional Free AI Pixel-Art & Exports:** Powered by **Pollinations.ai Classic** free tier (no API keys, ~45s cooldown, prompt copy & 10-slot FIFO compressed upload fallbacks), HTML5 Canvas PNG collectible cards, and `@media print` PDF sheets.
@@ -58,7 +59,7 @@ Every generator uses **strictly isolated browser `LocalStorage` key prefixes** s
 - **CREATURE RNG:** `rnghub_creature_*` | **ADVENTURER RNG:** `rnghub_adventurer_*` | **LIFE RNG:** `rnghub_life_*` | **RELIC RNG:** `relic_rng_*`
 - **GUILD RNG:** `guild_rng_*` | **MONSTER RNG:** `monsterRNG_*` | **DUNGEON RNG:** `dungeonRNG_*` | **QUEST RNG:** `questRNG_*`
 - **WEAPON RNG:** `weaponRNG_*` | **PLANET RNG:** `planetRNG_*` | **DRAGON RNG:** `dragonRNG_*` | **MAGIC RNG:** `magicRNG_*`
-- **BOSS RNG:** `bossRNG_*` | **BACKSTORY RNG:** `backstoryRNG_*` | **GUN RNG:** `gunRNG_*` | **VTUBER RNG:** `vtuberRNG_*` | **HOGWARTS RNG:** `hogwartsRNG_*` | **ASSASSIN'S CREED RNG:** `assassinsCreedRNG_*` | **PC RNG:** `pcRNG_*`
+- **BOSS RNG:** `bossRNG_*` | **BACKSTORY RNG:** `backstoryRNG_*` | **GUN RNG:** `gunRNG_*` | **VTUBER RNG:** `vtuberRNG_*` | **HOGWARTS RNG:** `hogwartsRNG_*` | **ASSASSIN'S CREED RNG:** `assassinsCreedRNG_*` | **PC RNG:** `pcRNG_*` | **ACADEMY RNG:** `academyRNG_*`
 
 ---
 
@@ -70,7 +71,7 @@ Serve the repository root with any static HTTP server:
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/` (redirects to `RNGHub/index.html`) or open any of the 23 generators directly.
+Then visit `http://localhost:8000/` (redirects to `RNGHub/index.html`) or open any of the 24 generators directly.
 
 ---
 

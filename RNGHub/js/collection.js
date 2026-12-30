@@ -1,6 +1,6 @@
 /**
  * RNGHub — Centralized Generator Registry, Search, Category Filter & Random Launcher
- * All 23 independent generators live & available (v2.3.0 Expansion Release).
+ * All 24 independent generators live & available (v2.4.0 Expansion Release).
  * Developer: CONTZ104 | Studio: STARLESS STUDIO
  */
 (function (window, document) {
@@ -361,6 +361,21 @@
       icon: "⚙",
       accent: "gold",
       thumbnailPath: "../pcRNG/assets/icons/pc-icon.svg",
+    },
+    {
+      id: "academy-rng",
+      name: "ACADEMY RNG",
+      description: "Complete fictional academy generator across 12 genres with curriculum, staff, student demographics, facilities, clubs, factions, comparison & 3 PNG/PDF cards.",
+      category: "Academy Generator",
+      filterGroup: "Organizations",
+      folderPath: "../academyRNG/index.html",
+      plannedFolder: "academyRNG/",
+      status: "available",
+      statusLabel: "Available",
+      featured: true,
+      icon: "♜",
+      accent: "purple",
+      thumbnailPath: "../academyRNG/assets/icons/academy-icon.svg",
     },
   ];
 
